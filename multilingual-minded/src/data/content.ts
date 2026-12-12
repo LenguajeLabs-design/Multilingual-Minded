@@ -354,6 +354,16 @@ export const FAMILY = [
     avoid: "Filling the meeting with school updates and leaving no time for the family.",
   },
   {
+    title: "Ask about earlier support",
+    say: "Every child learns in their own way. Has your child had any extra help before, for example with learning, speech, language or attention, at school or outside school? Was anything helpful that we could continue?",
+    avoid: "Asking for a diagnosis or suggesting one. Let the family use their own words.",
+  },
+  {
+    title: "Invite anything they have wondered about",
+    say: "Sometimes families notice things about how their child learns, at home or at an earlier school. Is there anything you have wondered about, or would like us to keep an eye on? Please share only what feels comfortable.",
+    avoid: "Pressing for details, or expecting school terms. A family may need time, or may prefer to talk with someone they know.",
+  },
+  {
     title: "Agree one small next step",
     say: "We would like to try __ and review it together on __. What would be useful for us to know? What questions would you like us to discuss?",
     avoid: "Asking the family to stop using their home language.",

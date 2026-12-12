@@ -22,6 +22,8 @@ const STAGE_OF: Stage[] = [
   "explore",
   "explore",
   "listen",
+  "listen",
+  "listen",
   "agree",
   "agree",
 ];

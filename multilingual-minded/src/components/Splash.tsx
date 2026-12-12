@@ -1,7 +1,39 @@
 import { useEffect, useRef } from "react";
-import { ArrowDown } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  BookA,
+  BookOpenCheck,
+  Footprints,
+  Image,
+  Lightbulb,
+  ListChecks,
+  MessagesSquare,
+  ScanSearch,
+  TextQuote,
+  type LucideIcon,
+} from "lucide-react";
+import { FAMILY, QUESTIONS, SOURCES } from "../data/content";
+import { STRATEGIES } from "../data/strategies";
 import { useLens, type Lens } from "./Lens";
 import { scrollToSection } from "../lib/scroll";
+
+/** Example supports floating on the Venn: decorative, so hidden from screen readers. */
+const VENN_CHIPS: { label: string; icon: LucideIcon; spot: string; tone: string }[] = [
+  { label: "Word banks", icon: BookA, spot: "lt", tone: "eal" },
+  { label: "Sentence frames", icon: TextQuote, spot: "lb", tone: "eal" },
+  { label: "Visual supports", icon: Image, spot: "mt", tone: "both" },
+  { label: "Chunked steps", icon: ListChecks, spot: "rt", tone: "learning" },
+  { label: "Movement breaks", icon: Footprints, spot: "rb", tone: "learning" },
+];
+
+const LOOK_FORS = QUESTIONS.length;
+const INSIDE: { n: number; label: string; href: string; icon: LucideIcon; tone: string }[] = [
+  { n: STRATEGIES.length, label: "Strategies to try", href: "#/strategies", icon: Lightbulb, tone: "eal" },
+  { n: LOOK_FORS, label: "Look-fors to notice", href: "#/plan-together", icon: ScanSearch, tone: "both" },
+  { n: FAMILY.length, label: "Family starters, 3 languages", href: "#/families", icon: MessagesSquare, tone: "learning" },
+  { n: SOURCES.length, label: "Research sources", href: "#/evidence", icon: BookOpenCheck, tone: "eal" },
+];
 
 /** Opening section on Home: the two-lens Venn motif, which also sets the lens. */
 export function Splash() {
@@ -74,15 +106,44 @@ export function Splash() {
           role="group"
           aria-label="Choose a lens to start with"
         >
-          <svg viewBox="0 0 400 280" aria-hidden="true" focusable="false">
-            <circle className="venn-eal" cx="145" cy="140" r="118" />
-            <circle className="venn-learning" cx="255" cy="140" r="118" />
-          </svg>
-          {lensButton("eal", "Language", "left")}
-          {lensButton("both", "Both", "middle")}
-          {lensButton("learning", "Learning", "right")}
+          <div className="venn-stage">
+            <svg viewBox="0 0 400 280" aria-hidden="true" focusable="false">
+              <circle className="venn-eal" cx="145" cy="140" r="118" />
+              <circle className="venn-learning" cx="255" cy="140" r="118" />
+            </svg>
+            {VENN_CHIPS.map(({ label, icon: Icon, spot, tone }) => (
+              <span
+                key={label}
+                className={`venn-chip chip-${spot} tone-${tone}`}
+                aria-hidden="true"
+              >
+                <Icon size={14} />
+                {label}
+              </span>
+            ))}
+            {lensButton("eal", "Language", "left")}
+            {lensButton("both", "Both", "middle")}
+            {lensButton("learning", "Learning", "right")}
+          </div>
           <p className="venn-caption">Tap a lens to start there.</p>
         </div>
+      </div>
+      <div className="container splash-inside">
+        <p className="mono-tag">// What&rsquo;s inside</p>
+        <ul className="inside-grid">
+          {INSIDE.map(({ n, label, href, icon: Icon, tone }) => (
+            <li key={href}>
+              <a className={`inside-card tone-${tone}`} href={href}>
+                <span className="inside-icon" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                <span className="inside-number">{n}</span>
+                <span className="inside-label">{label}</span>
+                <ArrowRight className="inside-arrow" size={16} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

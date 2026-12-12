@@ -314,3 +314,19 @@ Four starters were added in English, Simplified Chinese and Korean. The Chinese 
 - [ ] Ask what helps at home
 - [ ] Make room for questions and worries
 - [ ] Agree how to stay in touch
+
+## Round 2 research (December 2026): please review before merging
+
+New sources (12): Samson & Lesaux 2009; Morgan et al. 2015; Umansky, Thompson & Díaz 2017; Lesaux & Siegel 2003; Kormos 2017; Richards-Tutor et al. 2016; O'Connor et al. 2019; Restrepo, Morgan & Thompson 2013; Cioè-Peña 2021; Padía, Cioè-Peña & Phuong 2024; Howard, Gibson & Katsos 2021; Sharma, Katsos & Gibson 2022.
+
+Links to double-check by clicking:
+- Samson & Lesaux 2009: DOI 10.1177/0022219408326221 resolves, but the article page couldn't be opened to confirm the title.
+- Lesaux & Siegel 2003: DOI resolves to APA; page not opened.
+
+Caveats to keep visible:
+- Identification studies (Samson & Lesaux, Morgan, Umansky) use US school data and disagree on the pattern.
+- Restrepo et al. is a preschool sample: labelled Indirect for primary.
+- Sharma et al. is correlational, from parent reports.
+- TrUDL (Cioè-Peña; Padía et al.) is conceptual guidance, not trial-tested.
+
+New draft strategy cards (5): act-early, daily-word-routine, plan-trudl, language-load-first, keep-home-language. All marked draft.

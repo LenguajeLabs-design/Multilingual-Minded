@@ -931,6 +931,172 @@ STRATEGIES.push({
   evidence: ["Guidance"],
   reviewStatus: "draft",
 });
+// Round 2 (draft): strategies drawn from the December 2026 research round.
+const ROUND_TWO: Strategy[] = [
+  {
+    id: "act-early",
+    title: "Act early, don’t wait for English",
+    description:
+      "Teach early reading skills now, alongside English, instead of waiting.",
+    needs: ["literacy", "language"],
+    moment: "Reading and writing tasks",
+    steps: [
+      "If a learner isn’t picking up early reading skills, start a short daily small group on sounds and letters now, alongside English learning.",
+      "Check the same skill in the home language where you can, with the family or a colleague who speaks it.",
+      "Keep notes on what you taught and how the learner responded. Raise concerns through school processes; never wait a set time.",
+    ],
+    frame: "Let’s practise these sounds together. Which ones feel easy today?",
+    sayThis: "Let’s practise these sounds together. Which ones feel easy today?",
+    eal: "Early reading skills can develop alongside English, so learners don’t need fluent English first.",
+    support:
+      "Early, explicit teaching helps either way, and a record of how the learner responds gives the team better information.",
+    observe:
+      "Is the gap closing with teaching? How does the skill look in the home language?",
+    sources: ["lesaux-siegel", "richards-tutor", "samson-lesaux"],
+    twoMinute:
+      "Note one early reading skill that isn’t moving and add a short daily practice group now.",
+    example: {
+      grade: "Grade 1",
+      subject: "Literacy",
+      text: "A newcomer still isn’t matching letters to sounds after weeks of class teaching. The teacher adds a daily 10-minute sound group and asks the family how reading is going in Arabic.",
+    },
+    time: "10 min",
+    grades: "K–2; adapt for older beginners",
+    evidence: ["Direct"],
+    reviewStatus: "draft",
+  },
+  {
+    id: "daily-word-routine",
+    title: "A short daily word routine",
+    description:
+      "Return to a few academic words every day so learners keep them.",
+    needs: ["language", "literacy"],
+    moment: "During learning",
+    steps: [
+      "Choose a few useful academic words from the unit for the week.",
+      "Each day, spend 10 to 15 minutes: say the word, show its meaning with a picture and an example, then have learners use it in partner talk and one sentence.",
+      "Come back to the words over the following weeks so learners keep them, not just recognise them.",
+    ],
+    frame: "The word __ means __. I can use it when I say __.",
+    sayThis: "The word __ means __. I can use it when I say __.",
+    eal: "Repeated, interactive use helps learners own academic words.",
+    support:
+      "A predictable routine with plenty of practice suits learners who need more repetition to remember words.",
+    observe:
+      "Can the learner use the word correctly in a new sentence a few weeks later?",
+    sources: ["oconnor", "restrepo"],
+    twoMinute:
+      "Pick tomorrow’s three words and plan one picture and one sentence starter for each.",
+    example: {
+      grade: "Grade 5",
+      subject: "Science",
+      text: "Each morning the class spends 10 minutes on evaporate, condense and cycle: a picture, partner talk, one sentence. On Friday learners use the words to explain a diagram.",
+    },
+    time: "10 min",
+    grades: "Grades 3–8",
+    evidence: ["Direct", "Indirect"],
+    reviewStatus: "draft",
+  },
+  {
+    id: "plan-trudl",
+    title: "Plan with all languages and all ways in",
+    description:
+      "Build language and access options into the lesson from the start.",
+    needs: ["language", "communication"],
+    moment: "Getting started",
+    steps: [
+      "When planning, list the ways learners can take in the information: pictures, demonstration, text and home-language resources.",
+      "Plan at least two ways to show learning, and let learners use any of their languages while thinking and drafting.",
+      "Say clearly which part must be in English, if any, so home languages and the English goal both have a place.",
+    ],
+    frame: "You can plan in any language. Then we’ll share in English together.",
+    sayThis: "You can plan in any language. Then we’ll share in English together.",
+    eal: "Using all their languages lets learners show their thinking while English develops.",
+    support:
+      "Options for taking in and showing learning remove barriers before they appear, instead of adding fixes later.",
+    observe:
+      "Did the options let the learner show more of what they know? Which ones did they choose?",
+    sources: ["cioe-pena", "padia", "cast"],
+    twoMinute:
+      "Look at tomorrow’s task and add one more way in and one more way to show learning.",
+    example: {
+      grade: "Grade 4",
+      subject: "Social studies",
+      text: "For a community project, learners research in English or Chinese, plan with a partner who shares their language, and choose a poster, a recording or a short talk to present.",
+    },
+    time: "10 min",
+    grades: "K–8",
+    evidence: ["Guidance"],
+    reviewStatus: "draft",
+  },
+  {
+    id: "language-load-first",
+    title: "Check the language load first",
+    description:
+      "Before reading behaviour as attention, check what the task asks in English.",
+    needs: ["attention", "language"],
+    moment: "During learning",
+    steps: [
+      "When a learner seems off task, look at what the task asks them to understand in English: instructions, text and talk.",
+      "Lower the language load for a few minutes (show it, chunk it, give a model or home-language support) without changing the learning goal.",
+      "Watch whether attention changes, and note what you saw. Still raise attention concerns through school processes.",
+    ],
+    frame: "Let me show you. Point to where you are now.",
+    sayThis: "Let me show you. Point to where you are now.",
+    eal: "Language that is hard to follow can look like inattention.",
+    support:
+      "If attention stays difficult when the language is accessible, that is useful information for the team.",
+    observe:
+      "Does focus change when the language demand is lower? In which tasks?",
+    sources: ["sharma", "koder"],
+    twoMinute:
+      "Before you redirect, check the instructions: can the learner tell or show you what to do?",
+    example: {
+      grade: "Grade 4",
+      subject: "Maths",
+      text: "A learner keeps drifting during word problems. The teacher reads the problem aloud with a drawing and the learner starts working. The team notes that attention also drifts in hands-on tasks and keeps watching.",
+    },
+    time: "2 min",
+    grades: "K–8",
+    evidence: ["Indirect"],
+    reviewStatus: "draft",
+  },
+  {
+    id: "keep-home-language",
+    title: "Never advise dropping the home language",
+    description:
+      "Give families a clear, consistent message about keeping their languages.",
+    needs: ["communication", "language"],
+    moment: "Discussion",
+    steps: [
+      "If a family asks whether to use only English at home, explain that research has not shown that dropping the home language helps.",
+      "Encourage the language the family is most comfortable in for talking, stories and play.",
+      "If the family is unsure, involve the specialist team and decide together, case by case.",
+    ],
+    frame:
+      "Keep using the language you know best with your child. Research hasn’t shown that switching to English only helps.",
+    sayThis:
+      "Keep using the language you know best with your child. Research hasn’t shown that switching to English only helps.",
+    eal: "The home language keeps family connection and gives a base for learning English.",
+    support:
+      "Families of autistic children often get mixed advice. A consistent school message reduces confusion.",
+    observe:
+      "Which languages does the family use now? Does the learner talk with relatives?",
+    sources: ["howard-parents", "gilhuber", "howard", "bell"],
+    twoMinute:
+      "Before your next family meeting, agree with colleagues on one clear sentence about home languages.",
+    example: {
+      grade: "Grade 3",
+      subject: "Family meeting",
+      text: "A parent says they were advised to speak only English at home. The EAL teacher explains what the research says, and the family decides to keep Korean for stories and play.",
+    },
+    time: "5 min",
+    grades: "All grades",
+    evidence: ["Direct", "Guidance"],
+    reviewStatus: "draft",
+  },
+];
+STRATEGIES.push(...ROUND_TWO);
 // Where each strategy comes from: an editorial mapping of the sources that inform it.
 // It does not claim that these studies tested the strategy itself. Draft: needs review.
 export const SOURCE_MAP: Record<
@@ -1031,6 +1197,38 @@ export const SOURCE_MAP: Record<
     evidence: ["Guidance", "Indirect"],
   },
 };
+Object.assign(SOURCE_MAP, {
+  "act-early": {
+    sources: ["lesaux-siegel", "richards-tutor", "samson-lesaux"],
+    evidence: ["Direct"],
+    sourceNote:
+      "Studies with English learners in kindergarten to grade 2, mostly in North America. Studies of who gets identified disagree on the pattern, but none support waiting for English before teaching early reading.",
+  },
+  "daily-word-routine": {
+    sources: ["oconnor", "restrepo"],
+    evidence: ["Direct", "Indirect"],
+    sourceNote:
+      "Tested with grade 6 students with learning disabilities, more than half of them English learners; results were similar for both groups. The bilingual study was with preschoolers.",
+  },
+  "plan-trudl": {
+    sources: ["cioe-pena", "padia", "cast"],
+    evidence: ["Guidance"],
+    sourceNote:
+      "TrUDL is a teaching approach set out in academic papers. It brings together two established frameworks but has not been tested in trials.",
+  },
+  "language-load-first": {
+    sources: ["sharma", "koder"],
+    evidence: ["Indirect"],
+    sourceNote:
+      "From a parent-report study of 394 UK primary children and a large Norwegian cohort. Neither tested this routine, and lowering the language load cannot rule attention needs in or out.",
+  },
+  "keep-home-language": {
+    sources: ["howard-parents", "gilhuber", "howard", "bell"],
+    evidence: ["Direct", "Guidance"],
+    sourceNote:
+      "Interviews with families in England and Wales, and a review finding no harm from multilingual exposure for autistic children. Most studies left out children with intellectual disability or complex communication needs.",
+  },
+} satisfies typeof SOURCE_MAP);
 for (const s of STRATEGIES) Object.assign(s, SOURCE_MAP[s.id]);
 export const DEFAULT_SOURCE_NOTE =
   "Based on research with related groups and on professional guidance. It has not been tested as a stand-alone strategy with multilingual neurodivergent learners. Try it, and review it with the learner.";

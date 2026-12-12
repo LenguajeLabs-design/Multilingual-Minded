@@ -31,6 +31,7 @@ import {
   STATUSES,
 } from "./data/content";
 import { STRATEGIES, ALL_STRATEGIES } from "./data/strategies";
+import { PUBLIC_RESOURCES } from "./data/library/catalog";
 import { SITUATIONS } from "./data/situations";
 import type { Profile, Status } from "./data/types";
 import { filterStrategies, reflectionToMeeting } from "./lib/state";
@@ -63,6 +64,9 @@ type Toast = {
   kind: "success" | "warning";
   action?: { label: string; view: PlanView };
 };
+// The Library menu item appears once at least one resource is approved.
+// It always shows in local development so editors can review candidates.
+const SHOW_LIBRARY = PUBLIC_RESOURCES.length > 0 || import.meta.env.DEV;
 const navigation = [
   { path: "/", label: "Notice", icon: Home },
   { path: "/strategies", label: "Strategies", icon: BookOpen },
@@ -70,7 +74,7 @@ const navigation = [
   { path: "/families", label: "Families", icon: MessageCircle },
   { path: "/learn", label: "Learn", icon: Languages },
   { path: "/library", label: "Library", icon: LibraryIcon },
-];
+].filter((item) => item.path !== "/library" || SHOW_LIBRARY);
 export default function App() {
   return (
     <LensProvider>

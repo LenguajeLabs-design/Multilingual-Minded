@@ -7,6 +7,7 @@ Practical support where multilingual learning and neurodiversity meet. A shared 
 - 12 classroom situations with language and learning/access perspectives.
 - 24 searchable strategies with steps, example language, both professional lenses, and a review question.
 - Combined filters for area of support, lesson moment, and saved strategies.
+- Separate saved ideas and teaching plans. Save an idea for later, add it to **Want to try** when ready, and use **View plan** to continue.
 - A local teaching plan: want to try, trying, helped in this context, and needs rethinking.
 - Eight reflection questions, optional initials-only profiles, and a copyable summary. No scores, classifications, or diagnostic verdicts.
 - Four family conversation starters and six optional AI planning prompts. The site does not call an AI service.
@@ -43,6 +44,8 @@ The hero’s Language, Learning, and Both controls reveal examples for the selec
 Content is typed and lives in `multilingual-minded/src/data/`. The examples are newly authored; no earlier prototype data was supplied or imported. Strategies carry source links for the principles that informed them, rather than claiming direct evaluation of each example.
 
 The app has no backend, analytics, account system, or third-party font request. Plans and reflection notes are stored as unencrypted JSON under `multilingual-minded.v1` in localStorage. They do not sync or leave the browser through the app. Anyone with access to the browser profile can read them. Use optional initials only; avoid identifying or sensitive notes. Browser data deletion removes saved work. Storage errors leave the app usable for the current session. Clipboard refusals open a manual-copy dialog.
+
+Saved ideas and the plan have their own views and copy actions. Removing a strategy from the plan preserves its saved bookmark. Changes are written before a success confirmation appears; failed writes show session-only feedback and a **Retry saving** action that saves the complete current state. Opening the app alone never rewrites stored data. UI tests cover the full flow, restored state, and recovery from blocked storage.
 
 ## Hosting
 

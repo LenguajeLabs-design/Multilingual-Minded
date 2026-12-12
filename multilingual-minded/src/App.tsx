@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Eye,
   HeartHandshake,
+  Info,
   Languages,
   Layers3,
   Lightbulb,
@@ -30,12 +31,21 @@ import {
 } from "./data/content";
 import { STRATEGIES } from "./data/strategies";
 import { SITUATIONS } from "./data/situations";
-import type { SavedState, Status } from "./data/types";
-import { filterStrategies, readState, writeState } from "./lib/state";
+import type { Status } from "./data/types";
+import { filterStrategies } from "./lib/state";
+import { useSavedState } from "./lib/useSavedState";
 import { Button } from "./components/ui/button";
 import { StrategyCard } from "./components/StrategyCard";
 import { Reflection } from "./components/Reflection";
 import { LensExplorer } from "./components/LensExplorer";
+import { StorageNotice } from "./components/StorageNotice";
+
+type PlanView = "plan" | "saved";
+type Toast = {
+  message: string;
+  kind: "success" | "warning";
+  action?: { label: string; view: PlanView };
+};
 
 const nav = [
   ["Find support", "finder"],
@@ -67,9 +77,7 @@ function Mark() {
   );
 }
 export default function App() {
-  const [initial] = useState(readState);
-  const [state, setState] = useState<SavedState>(initial.state);
-  const [storageAvailable, setStorageAvailable] = useState(initial.available);
+  const { state, storageAvailable, update } = useSavedState();
   const [situationId, setSituationId] = useState(SITUATIONS[0].id);
   const [query, setQuery] = useState("");
   const [need, setNeed] = useState("");
@@ -78,7 +86,8 @@ export default function App() {
   const [opened, setOpened] = useState<string[]>([]);
   const [highlighted, setHighlighted] = useState("");
   const [menu, setMenu] = useState(false);
-  const [toast, setToast] = useState("");
+  const [toast, setToast] = useState<Toast | null>(null);
+  const [planView, setPlanView] = useState<PlanView>("plan");
   const [copyFallback, setCopyFallback] = useState("");
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
@@ -88,10 +97,6 @@ export default function App() {
   );
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
   const fallbackDialog = useRef<HTMLDialogElement>(null);
-  const update = (updater: (s: SavedState) => SavedState) => setState(updater);
-  useEffect(() => {
-    setStorageAvailable(writeState(state));
-  }, [state]);
   useEffect(
     () => () => {
       clearTimeout(toastTimer.current);
@@ -106,10 +111,14 @@ export default function App() {
       fallbackRef.current?.select();
     }
   }, [copyFallback]);
-  function notify(message: string) {
-    setToast(message);
+  function notify(
+    message: string,
+    action?: Toast["action"],
+    kind: Toast["kind"] = "success",
+  ) {
+    setToast({ message, action, kind });
     clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(""), 3500);
+    toastTimer.current = setTimeout(() => setToast(null), 7000);
   }
   async function copy(text: string) {
     try {
@@ -129,6 +138,7 @@ export default function App() {
     state.fav,
   );
   const planCount = STRATEGIES.filter((s) => state.stat[s.id]).length;
+  const savedIdeas = STRATEGIES.filter((s) => state.fav.includes(s.id));
   const firstStrategy = STRATEGIES.find(
     (s) => s.id === situation.strategies[0],
   )!;
@@ -156,24 +166,74 @@ export default function App() {
     highlightTimer.current = setTimeout(() => setHighlighted(""), 3000);
   }
   function save(id: string) {
-    const wasSaved = state.fav.includes(id);
-    update((s) => ({
+    const result = update((s) => ({
       ...s,
-      fav: wasSaved ? s.fav.filter((x) => x !== id) : [...s.fav, id],
+      fav: s.fav.includes(id) ? s.fav.filter((x) => x !== id) : [...s.fav, id],
     }));
+    const added = result.state.fav.includes(id);
     notify(
-      wasSaved
-        ? "Removed from saved strategies."
-        : "Strategy saved on this device.",
+      result.available
+        ? added
+          ? "Idea saved on this device."
+          : "Saved idea removed on this device."
+        : added
+          ? "Idea kept for this session. Couldn’t save on this device."
+          : "Removed for this session. Couldn’t save the change on this device.",
+      { label: "View saved ideas", view: "saved" },
+      result.available ? "success" : "warning",
+    );
+  }
+  function addToPlan(id: string) {
+    const result = update((s) => ({
+      ...s,
+      stat: { ...s.stat, [id]: s.stat[id] || "want" },
+    }));
+    const label = STATUSES.find((s) => s.id === result.state.stat[id])!.label;
+    notify(
+      result.available
+        ? `Added to ${label}. Saved on this device.`
+        : `Added to ${label} for this session. Couldn’t save on this device.`,
+      { label: "View plan", view: "plan" },
+      result.available ? "success" : "warning",
     );
   }
   function status(id: string, value: Status | "") {
-    update((s) => {
+    const result = update((s) => {
       const stat = { ...s.stat };
       if (value) stat[id] = value;
       else delete stat[id];
       return { ...s, stat };
     });
+    notify(
+      result.available
+        ? value
+          ? "Plan updated on this device."
+          : "Removed from plan on this device. Your saved ideas are separate."
+        : "Plan changed for this session. Couldn’t save on this device.",
+      { label: "View plan", view: "plan" },
+      result.available ? "success" : "warning",
+    );
+  }
+  function retrySave() {
+    const result = update((s) => s);
+    notify(
+      result.available
+        ? "Your ideas, plan, and reflections are saved on this device."
+        : "Still unable to save. Keep a copy before leaving or reloading.",
+      undefined,
+      result.available ? "success" : "warning",
+    );
+  }
+  function copyIdeas() {
+    copy(
+      [
+        `${BRAND.name} — saved ideas`,
+        ...savedIdeas.map(
+          (s) =>
+            `${s.title}\n${s.description}\n${s.steps.map((step, i) => `${i + 1}. ${step}`).join("\n")}\nNotice: ${s.observe}`,
+        ),
+      ].join("\n\n"),
+    );
   }
   function copyPlan() {
     copy(
@@ -212,7 +272,7 @@ export default function App() {
           </nav>
           <div className="header-actions">
             <Button variant="outline" asChild className="plan-nav">
-              <a href="#plan">
+              <a href="#plan" onClick={() => setPlanView("plan")}>
                 <Bookmark size={17} /> My plan{" "}
                 <span className="count">{planCount}</span>
               </a>
@@ -404,6 +464,7 @@ export default function App() {
                 help you review what works in context.
               </p>
             </div>
+            {!storageAvailable && <StorageNotice onRetry={retrySave} />}
             <div className="library-controls">
               <div className="search-row">
                 <label className="search-input">
@@ -483,7 +544,8 @@ export default function App() {
                 </button>
               )}
               <span className="muted save-hint">
-                Save an idea. Add a status to put it in your plan.
+                Save ideas for later. Add to your plan when you’re ready to try
+                one.
               </span>
             </div>
             <div className="strategy-grid">
@@ -492,10 +554,13 @@ export default function App() {
                   key={s.id}
                   strategy={s}
                   saved={state.fav.includes(s.id)}
+                  storageAvailable={storageAvailable}
                   status={state.stat[s.id]}
                   open={opened.includes(s.id)}
                   highlighted={highlighted === s.id}
                   onSave={() => save(s.id)}
+                  onAddToPlan={() => addToPlan(s.id)}
+                  onViewPlan={() => setPlanView("plan")}
                   onStatus={(value) => status(s.id, value)}
                   onOpen={(open) =>
                     setOpened((prev) =>
@@ -508,10 +573,15 @@ export default function App() {
             {!filtered.length && (
               <div className="empty-state">
                 <Search size={28} />
-                <h3>No strategies match yet</h3>
+                <h3>
+                  {savedOnly && !savedIdeas.length
+                    ? "No saved ideas yet"
+                    : "No strategies match yet"}
+                </h3>
                 <p>
-                  Try a broader word or remove a filter. Saved strategies appear
-                  here after you bookmark them.
+                  {savedOnly && !savedIdeas.length
+                    ? "Use Save idea on a strategy to keep it for later. You can add it to your plan when you’re ready."
+                    : "Try a broader word or remove a filter."}
                 </p>
                 <Button
                   variant="outline"
@@ -613,7 +683,13 @@ export default function App() {
             </span>
           </p>
         </section>
-        <Reflection state={state} update={update} copy={copy} />
+        <Reflection
+          state={state}
+          update={update}
+          copy={copy}
+          storageAvailable={storageAvailable}
+          onRetry={retrySave}
+        />
         <section id="families" className="section container">
           <div className="section-heading">
             <div>
@@ -684,66 +760,159 @@ export default function App() {
             </div>
             <div>
               <p>
-                Choose a status on any strategy to add it here. Review the
-                support with the learner and team.
+                Save ideas for later. Add one to your plan when you’re ready to
+                try it, then review it with the learner and team.
               </p>
               <Button
                 variant="outline"
-                onClick={copyPlan}
-                disabled={!planCount}
+                onClick={planView === "plan" ? copyPlan : copyIdeas}
+                disabled={planView === "plan" ? !planCount : !savedIdeas.length}
               >
-                <Copy size={17} /> Copy my plan
+                <Copy size={17} />{" "}
+                {planView === "plan" ? "Copy my plan" : "Copy saved ideas"}
               </Button>
             </div>
           </div>
-          <div className="plan-board">
-            {STATUSES.map((column, i) => {
-              const cards = STRATEGIES.filter(
-                (s) => state.stat[s.id] === column.id,
-              );
-              return (
-                <div
-                  className={`plan-column plan-${column.id}`}
-                  key={column.id}
-                >
-                  <div className="plan-column-heading">
-                    <span className={`plan-dot dot-${i}`} />
-                    <h3>{column.label}</h3>
-                    <span>{cards.length}</span>
-                  </div>
-                  {cards.length ? (
-                    cards.map((s) => (
-                      <button
-                        className="plan-item"
-                        key={s.id}
-                        onClick={() => jump(s.id)}
-                      >
-                        <span>{s.title}</span>
-                        <ChevronRight size={16} />
-                      </button>
-                    ))
-                  ) : (
-                    <p className="plan-empty">
-                      {
-                        [
-                          "An idea you want to explore.",
-                          "A support you are testing.",
-                          "Helpful here. Worth reviewing.",
-                          "Useful information for your next try.",
-                        ][i]
-                      }
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+          <div
+            className="plan-views"
+            role="group"
+            aria-label="Your ideas and plan"
+          >
+            <button
+              aria-pressed={planView === "plan"}
+              onClick={() => setPlanView("plan")}
+            >
+              My plan <span>{planCount}</span>
+            </button>
+            <button
+              aria-pressed={planView === "saved"}
+              onClick={() => setPlanView("saved")}
+            >
+              Saved ideas <span>{savedIdeas.length}</span>
+            </button>
           </div>
+          {!storageAvailable && <StorageNotice onRetry={retrySave} />}
+          {planView === "plan" ? (
+            <>
+              {!planCount && (
+                <div className="plan-start">
+                  <p>
+                    <strong>Your plan starts with one strategy.</strong> Choose
+                    Add to plan on a strategy to start in Want to try. You can
+                    change its status any time.
+                  </p>
+                  <Button asChild variant="outline">
+                    <a href="#finder">
+                      Find your first strategy <ChevronRight size={17} />
+                    </a>
+                  </Button>
+                </div>
+              )}
+              <div className="plan-board">
+                {STATUSES.map((column, i) => {
+                  const cards = STRATEGIES.filter(
+                    (s) => state.stat[s.id] === column.id,
+                  );
+                  return (
+                    <div
+                      className={`plan-column plan-${column.id}`}
+                      key={column.id}
+                    >
+                      <div className="plan-column-heading">
+                        <span className={`plan-dot dot-${i}`} />
+                        <h3>{column.label}</h3>
+                        <span>{cards.length}</span>
+                      </div>
+                      {cards.length ? (
+                        cards.map((s) => (
+                          <button
+                            className="plan-item"
+                            key={s.id}
+                            onClick={() => jump(s.id)}
+                          >
+                            <span>{s.title}</span>
+                            <ChevronRight size={16} />
+                          </button>
+                        ))
+                      ) : (
+                        <p className="plan-empty">
+                          {
+                            [
+                              "An idea you want to explore.",
+                              "A support you are testing.",
+                              "Helpful here. Worth reviewing.",
+                              "Useful information for your next try.",
+                            ][i]
+                          }
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <div className="saved-ideas">
+              {savedIdeas.length ? (
+                savedIdeas.map((s) => (
+                  <article className="saved-idea" key={s.id}>
+                    <div className="saved-idea-title">
+                      <span className="small-label">{s.moment}</span>
+                      <h3>{s.title}</h3>
+                      <button className="text-link" onClick={() => jump(s.id)}>
+                        Read strategy <ChevronRight size={16} />
+                      </button>
+                    </div>
+                    <div className="saved-idea-actions">
+                      {state.stat[s.id] ? (
+                        <a
+                          className="text-link"
+                          href="#plan"
+                          onClick={() => setPlanView("plan")}
+                        >
+                          View plan <ChevronRight size={16} />
+                        </a>
+                      ) : (
+                        <Button
+                          variant="outline"
+                          onClick={() => addToPlan(s.id)}
+                          aria-label={`Add to plan: ${s.title}`}
+                        >
+                          Add to plan
+                        </Button>
+                      )}
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => save(s.id)}
+                        aria-label={`Remove saved idea: ${s.title}`}
+                      >
+                        <Bookmark size={18} fill="currentColor" />
+                      </Button>
+                    </div>
+                  </article>
+                ))
+              ) : (
+                <div className="empty-state">
+                  <Bookmark size={28} />
+                  <h3>No saved ideas yet</h3>
+                  <p>
+                    Choose Save idea on any strategy to keep it here. Saving an
+                    idea doesn’t add it to your plan.
+                  </p>
+                  <Button variant="outline" asChild>
+                    <a href="#strategies">Browse strategies</a>
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
           <div className="storage-note" role="status">
             <ShieldCheck size={17} />
             <p>
               {storageAvailable
                 ? "Your plan and reflections stay in this browser. They do not sync between devices and may be cleared with browser data."
-                : "Browser storage is unavailable. You can use the tool this session; copy your plan and reflections before leaving."}
+                : "Latest changes are kept for this session only. Copy your ideas, plan, and reflections before leaving or reloading."}
             </p>
           </div>
         </section>
@@ -838,14 +1007,38 @@ export default function App() {
       </footer>
       <div
         className={`toast ${toast ? "visible" : ""}`}
-        role="status"
-        aria-live="polite"
+        onMouseEnter={() => clearTimeout(toastTimer.current)}
+        onFocusCapture={() => clearTimeout(toastTimer.current)}
+        onMouseLeave={() => {
+          toastTimer.current = setTimeout(() => setToast(null), 7000);
+        }}
       >
+        {toast &&
+          (toast.kind === "warning" ? <Info size={19} /> : <Check size={19} />)}
+        <p role="status" aria-live="polite">
+          {toast?.message}
+        </p>
+        {toast?.action && (
+          <a
+            className="text-link"
+            href="#plan"
+            onClick={() => setPlanView(toast.action!.view)}
+          >
+            {toast.action.label} <ChevronRight size={16} />
+          </a>
+        )}
         {toast && (
-          <>
-            <Check size={18} />
-            {toast}
-          </>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Dismiss notification"
+            onClick={() => {
+              clearTimeout(toastTimer.current);
+              setToast(null);
+            }}
+          >
+            <X size={18} />
+          </Button>
         )}
       </div>
       <dialog

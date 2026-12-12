@@ -4,14 +4,19 @@ import { QUESTIONS } from "../data/content";
 import type { Profile, SavedState } from "../data/types";
 import { reflectionText } from "../lib/state";
 import { Button } from "./ui/button";
+import { StorageNotice } from "./StorageNotice";
 export function Reflection({
   state,
   update,
   copy,
+  storageAvailable,
+  onRetry,
 }: {
   state: SavedState;
   update: (updater: (s: SavedState) => SavedState) => void;
   copy: (text: string) => void;
+  storageAvailable: boolean;
+  onRetry: () => void;
 }) {
   const [initials, setInitials] = useState("");
   const [adding, setAdding] = useState(false);
@@ -69,6 +74,7 @@ export function Reflection({
             guide a conversation; they do not score or classify a learner.
           </p>
         </div>
+        {!storageAvailable && <StorageNotice onRetry={onRetry} />}
         <div className="profile-bar">
           <label htmlFor="profile">Reflection for</label>
           <select
@@ -101,7 +107,10 @@ export function Reflection({
             <Trash2 size={18} />
           </Button>
           <span className="muted profile-privacy">
-            Optional initials only. Saved on this device.
+            Optional initials only.{" "}
+            {storageAvailable
+              ? "Changes save in this browser."
+              : "Latest changes are for this session only."}
           </span>
         </div>
         {adding && (

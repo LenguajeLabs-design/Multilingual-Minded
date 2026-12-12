@@ -279,7 +279,6 @@ export default function App() {
           </div>
           <div className="hero-showcase">
             <div className="showcase-backdrop">
-              <span>ONE LEARNER. A FULLER PICTURE.</span>
               <div className="showcase-orbit" aria-hidden="true" />
             </div>
             <div className="showcase-card">

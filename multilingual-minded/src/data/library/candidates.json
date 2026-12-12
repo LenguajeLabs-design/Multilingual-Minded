@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "wida-assets",
+    "slug": "wida-assets",
+    "title": "Student Assets",
+    "creator": "Marcela Korman, Ludmila Davison and Desi Peña",
+    "publisher": "WIDA",
+    "sourceUrl": "https://player.vimeo.com/video/1109373301?h=0b87f41fb5",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "Vimeo",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": "English",
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Student-Assets-Transcript.pdf",
+    "topics": [
+      "lived-experience",
+      "families",
+      "classroom",
+      "research-practice"
+    ],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Multilingual and neurodivergent perspectives on recognizing learners’ strengths.",
+    "whyItMatters": "Offers a starting point for listening to students before designing support.",
+    "keyTakeaways": ["Consider whose strengths are visible in the task."],
+    "classroomApplications": [
+      "Invite learners to suggest another way to show understanding."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": ["What have we learned directly from the learner?"],
+    "relatedResearchIds": ["wida"],
+    "researchConnectionNote": "This video is part of the WIDA guidance already listed in the research references.",
+    "relatedResourceIds": [
+      "wida-collaboration",
+      "wida-planning-1",
+      "wida-planning-2"
+    ],
+    "collectionIds": [
+      "multilingual-neurodivergent-child",
+      "accessible-classrooms"
+    ],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": true
+  },
+  {
+    "id": "wida-collaboration",
+    "slug": "wida-collaboration",
+    "title": "Collaboration Video",
+    "creator": "Desi Peña",
+    "publisher": "WIDA",
+    "sourceUrl": "https://player.vimeo.com/video/1107424284?h=b20feda902",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "Vimeo",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": "English",
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Collaboration-Video-Transcript.pdf",
+    "topics": ["collaboration", "communication", "families"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Desi Peña discusses collaboration around multilingual learners with disabilities.",
+    "whyItMatters": "Brings language and disability perspectives into a shared conversation.",
+    "keyTakeaways": ["Family knowledge belongs in collaborative planning."],
+    "classroomApplications": [
+      "Agree one question for EAL and learning support to explore together."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": ["Whose perspective is missing from our planning?"],
+    "relatedResearchIds": ["wida", "vembye"],
+    "researchConnectionNote": "The video is part of WIDA’s existing guidance. The Vembye review provides broader context on collaborative instruction, not validation of the practices in this video.",
+    "relatedResourceIds": ["wida-assets", "wida-planning-1", "wida-planning-2"],
+    "collectionIds": ["working-together"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": true
+  },
+  {
+    "id": "wida-planning-1",
+    "slug": "wida-planning-1",
+    "title": "Instructional Planning Rana Part 1",
+    "creator": "Rana Khan",
+    "publisher": "WIDA",
+    "sourceUrl": "https://player.vimeo.com/video/1105833175?h=110836c2cc",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "Vimeo",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": "English",
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Instructional-Planning-Rana-Part-1-Transcript.pdf",
+    "topics": ["classroom", "communication", "udl"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "A teacher introduces instructional planning for language and accessibility.",
+    "whyItMatters": "Provides a classroom perspective to discuss with colleagues.",
+    "keyTakeaways": [
+      "Consider tools alongside the language needed for a task."
+    ],
+    "classroomApplications": [
+      "Review one lesson for a language demand and an access barrier."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": ["What could make participation more independent?"],
+    "relatedResearchIds": ["wida"],
+    "researchConnectionNote": "This video is part of the WIDA guidance already listed in the research references.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "wida-planning-2"
+    ],
+    "collectionIds": ["adhd-multilingual-classroom", "accessible-classrooms"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "wida-planning-2",
+    "slug": "wida-planning-2",
+    "title": "Instructional Planning Rana Part 2",
+    "creator": "Rana Khan",
+    "publisher": "WIDA",
+    "sourceUrl": "https://player.vimeo.com/video/1109805618?h=91e42f8613",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "Vimeo",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": "English",
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Instructional-Planning-Rana-Part-2-Transcript.pdf",
+    "topics": ["classroom", "communication", "research-practice"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "A teacher reflects on planning a personal narratives unit.",
+    "whyItMatters": "Makes a specific classroom example available for shared reflection.",
+    "keyTakeaways": ["A classroom example needs adaptation to each learner."],
+    "classroomApplications": [
+      "Discuss how a familiar narrative task could offer flexible participation."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": ["Which parts of this example fit our context?"],
+    "relatedResearchIds": ["wida"],
+    "researchConnectionNote": "This video is part of the WIDA guidance already listed in the research references.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "wida-planning-1"
+    ],
+    "collectionIds": ["accessible-classrooms"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "wida-planning-team",
+    "slug": "wida-planning-team",
+    "title": "Instructional Planning Team",
+    "creator": null,
+    "publisher": "WIDA",
+    "sourceUrl": "https://player.vimeo.com/video/1106453227?h=f98b6eb993",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "Vimeo",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": "English",
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Instructional-Planning-Team-Video-Transcript.pdf",
+    "topics": ["collaboration", "classroom", "udl"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Two teachers discuss planning for student engagement.",
+    "whyItMatters": "Offers a practical prompt for a collaborative planning conversation.",
+    "keyTakeaways": ["Plan language and access together."],
+    "classroomApplications": [
+      "Ask a colleague to review participation options in one upcoming lesson."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": ["What will each colleague contribute?"],
+    "relatedResearchIds": ["wida", "vembye"],
+    "researchConnectionNote": "The video is part of WIDA’s existing guidance. The Vembye review concerns collaborative instruction in broader school populations; it is contextual further reading and did not test this video or an EAL–learning support model.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "wida-planning-1"
+    ],
+    "collectionIds": ["adhd-multilingual-classroom"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "wida-webinar",
+    "slug": "wida-webinar",
+    "title": "Instruction and Collaboration to Support Multilingual Learners With Disabilities",
+    "creator": null,
+    "publisher": "WIDA",
+    "sourceUrl": "https://wida.wisc.edu/resources/instruction-and-collaboration-support-multilingual-learners-disabilities",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "webinar",
+    "platform": "Vimeo",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": "English",
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/Transcript-WIDA-Webinar-Instruction-Collaboration-Support-MLs-Disabilities.pdf",
+    "topics": ["collaboration", "classroom", "research-practice"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "A recorded WIDA webinar about planning instruction with language development and accessibility in view.",
+    "whyItMatters": "Connects collaborative planning with the intersection of language and disability.",
+    "keyTakeaways": [
+      "Plan for both language development and access.",
+      "Include different professional perspectives."
+    ],
+    "classroomApplications": [
+      "Use a lesson-planning meeting to identify one shared goal."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "How will we know whether the planned change improved participation?"
+    ],
+    "relatedResearchIds": ["wida"],
+    "researchConnectionNote": "The webinar extends the WIDA guidance included in the existing reference list.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "wida-planning-1"
+    ],
+    "collectionIds": ["working-together"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://wida.wisc.edu/resources/instruction-and-collaboration-support-multilingual-learners-disabilities",
+      "note": "Publisher title, description, Vimeo recording link and machine-generated transcript verified. The publisher lists release month November 2025, not an exact publication day, so publicationDate remains null. Playback, captions, duration and reuse permissions require review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cc-language-vs-disability",
+    "slug": "cc-language-vs-disability",
+    "title": "Language vs. disability: Why are students struggling?",
+    "creator": "Debbie Zacarian",
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.colorincolorado.org/video/language-vs-disability-why-are-students-struggling",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["difference-disability", "assessment"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Debbie Zacarian introduces questions to ask when a multilingual student is struggling.",
+    "whyItMatters": "A discussion starter for interpreting difficulties in context.",
+    "keyTakeaways": [
+      "Ask about instruction and language development before drawing a conclusion."
+    ],
+    "classroomApplications": [
+      "Bring observations from different lessons to a team discussion."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "What do we know about this learner’s opportunities to learn?"
+    ],
+    "relatedResearchIds": ["pena"],
+    "researchConnectionNote": "The Peña study examines language-disorder identification in bilingual children. It offers context for this interview’s question, not proof of the interview’s recommendations.",
+    "relatedResourceIds": [
+      "cc-evaluate-home-language",
+      "cc-referral-factors",
+      "cc-collaboration"
+    ],
+    "collectionIds": ["difference-or-difficulty"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video/language-vs-disability-why-are-students-struggling",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": true
+  },
+  {
+    "id": "cc-evaluate-home-language",
+    "slug": "cc-evaluate-home-language",
+    "title": "Should we evaluate students in their home language when possible?",
+    "creator": "Cristina",
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.colorincolorado.org/video/should-we-evaluate-students-their-home-language-when-possible",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["assessment", "difference-disability", "families"],
+    "audiences": ["teachers", "eal", "learning-support", "families"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Cristina discusses the role of language when evaluating students’ needs.",
+    "whyItMatters": "Prompts a conversation about language access in assessment.",
+    "keyTakeaways": ["An assessment language decision needs specialist input."],
+    "classroomApplications": [
+      "Ask the assessment team how each language will be considered."
+    ],
+    "familyApplications": [
+      "Ask how your child’s languages will be considered during assessment."
+    ],
+    "reflectionQuestions": [
+      "What can the family tell us about communication across languages?"
+    ],
+    "relatedResearchIds": ["pena"],
+    "researchConnectionNote": "Peña and colleagues studied bilingual language assessment, the topic raised by this interview. The study is further reading; it did not test the video or this page’s suggested applications.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "cc-language-vs-disability"
+    ],
+    "collectionIds": ["difference-or-difficulty", "dyslexia-across-languages"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video/should-we-evaluate-students-their-home-language-when-possible",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cc-referral-factors",
+    "slug": "cc-referral-factors",
+    "title": "Eliminating other factors before we make a referral",
+    "creator": "Dr. Alba Ortiz",
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.colorincolorado.org/video/eliminating-other-factors-we-make-referral",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["assessment", "difference-disability"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Dr. Alba Ortiz discusses factors to examine when considering a special education referral.",
+    "whyItMatters": "Useful for examining assumptions; the title must not be interpreted as a reason to delay assessment.",
+    "keyTakeaways": [
+      "Consider context while following timely school referral processes."
+    ],
+    "classroomApplications": [
+      "Discuss instructional access and language history alongside any referral concerns."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "Are we investigating context without creating an unnecessary waiting period?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": [
+      "cc-language-vs-disability",
+      "cc-evaluate-home-language",
+      "cc-collaboration"
+    ],
+    "collectionIds": ["difference-or-difficulty"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video/eliminating-other-factors-we-make-referral",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review. Review for referral-delay interpretations and US-specific service terminology before approval.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cc-collaboration",
+    "slug": "cc-collaboration",
+    "title": "Why collaboration matters when talking about ELLs and special education",
+    "creator": "Cristina",
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.youtube.com/watch?v=BFj871IJ6Z0",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": "2017-10-31",
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["collaboration", "assessment"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Cristina discusses collaboration when considering ELLs and special education.",
+    "whyItMatters": "An invitation to compare language and learning support perspectives.",
+    "keyTakeaways": [
+      "Different professional perspectives can inform a fuller discussion."
+    ],
+    "classroomApplications": [
+      "Invite a colleague to compare observations before a support meeting."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "What can each colleague see that the others may miss?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": [
+      "wida-collaboration",
+      "wida-planning-team",
+      "wida-webinar"
+    ],
+    "collectionIds": ["working-together"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video-collection-special-education-and-english-language-learners",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cc-family-role",
+    "slug": "cc-family-role",
+    "title": "What role do multilingual families have in the special education identification process?",
+    "creator": null,
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.youtube.com/watch?v=pF49v83w8jE",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["families", "assessment"],
+    "audiences": ["teachers", "eal", "learning-support", "families"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "An interview clip on multilingual families’ role in identification.",
+    "whyItMatters": "Places family participation alongside professional observations.",
+    "keyTakeaways": ["Make family knowledge part of the conversation."],
+    "classroomApplications": [
+      "Prepare a plain-language question for a family meeting."
+    ],
+    "familyApplications": [
+      "Prepare one example of communication at home to share with the team, if you wish."
+    ],
+    "reflectionQuestions": [
+      "Have families had a meaningful opportunity to contribute?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "cc-language-vs-disability"
+    ],
+    "collectionIds": ["multilingual-neurodivergent-child"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video-collection-special-education-and-english-language-learners",
+      "note": "Individual clip title and exact YouTube embed ID matched on the publisher’s collection page. The source link uses that ID’s standard watch URL. Creator remains null unless separately verified. Playback, captions, duration and exact publication date require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cc-strengths",
+    "slug": "cc-strengths",
+    "title": "Identifying student strengths",
+    "creator": null,
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.youtube.com/watch?v=c0qF0lPeOmg",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["classroom", "assessment"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "An interview clip focused on noticing student strengths.",
+    "whyItMatters": "Helps teams begin with what a learner can do.",
+    "keyTakeaways": ["Describe strengths in concrete contexts."],
+    "classroomApplications": [
+      "Record a successful participation moment to discuss with the learner."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "Where does this learner already participate confidently?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": ["wida-assets", "wida-planning-1", "wida-planning-2"],
+    "collectionIds": [],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video-collection-special-education-and-english-language-learners",
+      "note": "Individual clip title and exact YouTube embed ID matched on the publisher’s collection page. The source link uses that ID’s standard watch URL. Creator remains null unless separately verified. Playback, captions, duration and exact publication date require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cc-over-under",
+    "slug": "cc-over-under",
+    "title": "Over- and under-identification of ELLs with disabilities",
+    "creator": "Debbie Zacarian",
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.youtube.com/watch?v=F0pPZS__G10",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["assessment", "difference-disability"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Debbie Zacarian discusses concerns about both over- and under-identification.",
+    "whyItMatters": "Keeps both kinds of misidentification in view.",
+    "keyTakeaways": [
+      "Avoid assuming that every difficulty is only language or only disability."
+    ],
+    "classroomApplications": [
+      "Ask what evidence is still missing from a support discussion."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "Could an assumption lead us to miss either kind of need?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": [
+      "cc-language-vs-disability",
+      "cc-evaluate-home-language",
+      "cc-referral-factors"
+    ],
+    "collectionIds": [],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video-collection-special-education-and-english-language-learners",
+      "note": "Individual clip title and exact YouTube embed ID matched on the publisher’s collection page. The source link uses that ID’s standard watch URL. Creator remains null unless separately verified. Playback, captions, duration and exact publication date require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cc-being-el",
+    "slug": "cc-being-el",
+    "title": "Being an EL is not a disability",
+    "creator": "Debbie Zacarian",
+    "publisher": "Colorín Colorado",
+    "sourceUrl": "https://www.youtube.com/watch?v=wyjNZh2SEDo",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["difference-disability", "assessment"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Debbie Zacarian distinguishes English learner status from disability.",
+    "whyItMatters": "Clarifies that a service category is not a diagnosis.",
+    "keyTakeaways": [
+      "Keep language learning and disability concepts distinct."
+    ],
+    "classroomApplications": [
+      "Check whether a support discussion treats English proficiency as overall ability."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "Are we describing language experience accurately?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": [
+      "cc-language-vs-disability",
+      "cc-evaluate-home-language",
+      "cc-referral-factors"
+    ],
+    "collectionIds": [],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.colorincolorado.org/video-collection-special-education-and-english-language-learners",
+      "note": "Individual clip title and exact YouTube embed ID matched on the publisher’s collection page. The source link uses that ID’s standard watch URL. Creator remains null unless separately verified. Playback, captions, duration and exact publication date require human review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "british-council-dyslexia",
+    "slug": "british-council-dyslexia",
+    "title": "Your Dyslexia Toolkit",
+    "creator": "Martin Bloomfield",
+    "publisher": "British Council TeachingEnglish",
+    "sourceUrl": "https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teachers/your-dyslexia-toolkit",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "webinar",
+    "platform": null,
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["dyslexia", "classroom"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Martin Bloomfield discusses dyslexia awareness and teaching in an English as a foreign language context.",
+    "whyItMatters": "Connects literacy access with language teaching; individual suggestions need editorial scrutiny.",
+    "keyTakeaways": [
+      "Consider how the language-learning environment affects access."
+    ],
+    "classroomApplications": [
+      "Identify one proposed adaptation to discuss with a learner before trying it."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "Which ideas address our task and which need more evidence?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": ["wida-assets", "wida-planning-1", "wida-planning-2"],
+    "collectionIds": ["dyslexia-across-languages"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teachers/your-dyslexia-toolkit",
+      "note": "Publisher title, presenter and recording date (11 February 2021) verified. A directly hosted recording and a subtitled YouTube option are listed. Caption languages, duration, publication day and playback remain unverified. Screen claims and age fit before approval.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "understood-adhd-executive",
+    "slug": "understood-adhd-executive",
+    "title": "The link between ADHD and executive function explained by a psychologist",
+    "creator": "Dr. Thomas Brown",
+    "publisher": "Understood",
+    "sourceUrl": "https://www.youtube.com/watch?v=mFlaKbiCHHs",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "video",
+    "platform": "YouTube",
+    "publicationDate": "2024-11-08",
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["adhd"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "foundational-knowledge",
+    "description": "Dr. Thomas Brown explains the relationship between ADHD and executive function, with an adult focus.",
+    "whyItMatters": "Background understanding to discuss carefully; this is not a study of multilingual classrooms.",
+    "keyTakeaways": [
+      "Do not infer a diagnosis from classroom task difficulty."
+    ],
+    "classroomApplications": [
+      "Consider how task instructions and organization may interact with language demands."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "Which ideas need adaptation for the learner’s age and languages?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": [],
+    "collectionIds": ["adhd-multilingual-classroom"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.youtube.com/watch?v=mFlaKbiCHHs",
+      "note": "Exact title, publisher, presenter, publication date and adult focus verified in the official publisher-channel search result. Watch-page retrieval and playback were unavailable. Transcript is mentioned but its exact URL and captions were not verified. Needs full human viewing before approval.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "asan-start-here",
+    "slug": "asan-start-here",
+    "title": "Start Here: a guide for parents of autistic kids",
+    "creator": null,
+    "publisher": "Autistic Self Advocacy Network",
+    "sourceUrl": "https://autisticadvocacy.org/book/start-here/",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "guide",
+    "platform": null,
+    "publicationDate": "2021-04-05",
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["lived-experience", "autism", "families"],
+    "audiences": ["teachers", "eal", "learning-support", "families"],
+    "ageGroups": [],
+    "relevance": "foundational-knowledge",
+    "description": "An autistic-led introduction for families, with a free digital edition listed by the publisher.",
+    "whyItMatters": "Adds autistic perspectives to decisions about support.",
+    "keyTakeaways": ["Listen to autistic people when evaluating resources."],
+    "classroomApplications": [
+      "Consider whose preferences shape a support plan."
+    ],
+    "familyApplications": [
+      "Read with your own family’s questions in mind; note what you would like to discuss together."
+    ],
+    "reflectionQuestions": [
+      "How could the child have more say in everyday decisions?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "cc-evaluate-home-language"
+    ],
+    "collectionIds": ["multilingual-neurodivergent-child"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://autisticadvocacy.org/book/start-here/",
+      "note": "Publisher-indexed page verified for exact title, autistic-led authorship context, free PDF option and publication date. A later direct page request failed; record needs a human link and full-text check. No claim of multilingual-specific guidance.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "iris-udl",
+    "slug": "iris-udl",
+    "title": "Universal Design for Learning: Designing Learning Experiences That Engage and Challenge All Students",
+    "creator": null,
+    "publisher": "The IRIS Center, Vanderbilt University",
+    "sourceUrl": "https://iris.peabody.vanderbilt.edu/module/udl/",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "module",
+    "platform": null,
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["udl", "classroom"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "transferable-practice",
+    "description": "An interactive introduction to designing learning experiences for learner variability.",
+    "whyItMatters": "Provides a planning framework to adapt for multilingual learners.",
+    "keyTakeaways": ["Look for barriers in the design of instruction."],
+    "classroomApplications": [
+      "Review one task for flexible ways to engage, access information and respond."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": ["Which barrier belongs to the task design?"],
+    "relatedResearchIds": ["cast"],
+    "researchConnectionNote": "The module explicitly credits collaboration with CAST; the site already lists CAST’s UDL guidelines.",
+    "relatedResourceIds": ["wida-assets", "wida-planning-1", "wida-planning-2"],
+    "collectionIds": ["accessible-classrooms"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://iris.peabody.vanderbilt.edu/module/udl/",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "cast-guidelines",
+    "slug": "cast-guidelines",
+    "title": "CAST UDL Guidelines",
+    "creator": null,
+    "publisher": "CAST",
+    "sourceUrl": "https://udlguidelines.cast.org/",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "guide",
+    "platform": null,
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["udl", "classroom", "research-practice"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "transferable-practice",
+    "description": "CAST’s reference framework for designing flexible learning experiences.",
+    "whyItMatters": "A planning aid for discussing access while retaining a clear learning goal.",
+    "keyTakeaways": [
+      "Consider engagement, representation, and action and expression."
+    ],
+    "classroomApplications": [
+      "Use one guideline to review a familiar lesson with a colleague."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": ["Does the adjustment preserve the learning goal?"],
+    "relatedResearchIds": ["cast"],
+    "researchConnectionNote": "This is the CAST guidelines source already listed in the research and guidance references.",
+    "relatedResourceIds": ["wida-assets", "wida-planning-1", "wida-planning-2"],
+    "collectionIds": ["accessible-classrooms"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://udlguidelines.cast.org/",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "asha-multilingual",
+    "slug": "asha-multilingual",
+    "title": "Multilingual Service Delivery in Audiology and Speech-Language Pathology",
+    "creator": null,
+    "publisher": "American Speech-Language-Hearing Association",
+    "sourceUrl": "https://www.asha.org/practice-portal/professional-issues/multilingual-service-delivery/",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "guide",
+    "platform": null,
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["communication", "assessment", "families"],
+    "audiences": ["teachers", "eal", "learning-support", "families"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "Professional guidance about speech-language and audiology services across languages.",
+    "whyItMatters": "Useful further reading when discussing communication and assessment with specialists.",
+    "keyTakeaways": ["Language use changes across people, settings and tasks."],
+    "classroomApplications": [
+      "Ask a speech-language specialist how language history informs their approach."
+    ],
+    "familyApplications": [
+      "Ask the specialist how your family’s languages and communication priorities will be included."
+    ],
+    "reflectionQuestions": [
+      "Which languages and communication contexts have we considered?"
+    ],
+    "relatedResearchIds": ["asha-multi"],
+    "researchConnectionNote": "This is the multilingual service-delivery guidance already included in the site’s references.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "wida-planning-1"
+    ],
+    "collectionIds": ["multilingual-neurodivergent-child"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.asha.org/practice-portal/professional-issues/multilingual-service-delivery/",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "asha-aac",
+    "slug": "asha-aac",
+    "title": "Augmentative and Alternative Communication (AAC)",
+    "creator": null,
+    "publisher": "American Speech-Language-Hearing Association",
+    "sourceUrl": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "guide",
+    "platform": null,
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["communication", "classroom"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "transferable-practice",
+    "description": "Professional guidance about communication approaches that supplement or provide alternatives to speech.",
+    "whyItMatters": "Provides background for conversations about communication access.",
+    "keyTakeaways": ["Communication can involve different modes and tools."],
+    "classroomApplications": [
+      "Discuss communication access with the learner and a qualified specialist."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "Can the learner communicate in their preferred way throughout the task?"
+    ],
+    "relatedResearchIds": ["asha"],
+    "researchConnectionNote": "This is the AAC guidance already included in the existing reference list.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "wida-planning-1"
+    ],
+    "collectionIds": ["accessible-classrooms"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "mlrc-beijing",
+    "slug": "mlrc-beijing",
+    "title": "Featured Partner: International School of Beijing",
+    "creator": null,
+    "publisher": "Multilingual Learning Research Center",
+    "sourceUrl": "https://mlrc.wisc.edu/featured-partner-international-school-of-beijing/",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "article",
+    "platform": null,
+    "publicationDate": "2025-09-10",
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["collaboration", "research-practice"],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "A school-based account of collaboration around multilingual learner support.",
+    "whyItMatters": "An example of local professional inquiry, not evidence that one staffing model is best.",
+    "keyTakeaways": [
+      "Distinguish an implementation account from evaluated outcomes."
+    ],
+    "classroomApplications": [
+      "Compare the school’s planning questions with your own context."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "What would we need to observe before deciding our change helped?"
+    ],
+    "relatedResearchIds": ["mlrc"],
+    "researchConnectionNote": "This is the MLRC partner account already cited in Multilingual Minded. It reports a local example, not evaluated results.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "wida-planning-2"
+    ],
+    "collectionIds": ["working-together"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://mlrc.wisc.edu/featured-partner-international-school-of-beijing/",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "wida-identification",
+    "slug": "wida-identification",
+    "title": "WIDA Focus Bulletin: Identifying Multilingual Learners With Specific Learning Disabilities",
+    "creator": null,
+    "publisher": "WIDA",
+    "sourceUrl": "https://wida.wisc.edu/sites/default/files/resource/FocusBulletin-Identifying-Multilingual-Learners-Specific-Learning-Disabilities.pdf",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "guide",
+    "platform": null,
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": [
+      "assessment",
+      "difference-disability",
+      "dyslexia",
+      "research-practice"
+    ],
+    "audiences": ["teachers", "eal", "learning-support"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "A focus bulletin offering identification discussions, referral-data templates and school-team scenarios.",
+    "whyItMatters": "A structured prompt for considering language experience and assessment together.",
+    "keyTakeaways": [
+      "Use several sources of information.",
+      "Consider both over- and under-identification."
+    ],
+    "classroomApplications": [
+      "Discuss one of the bulletin’s scenarios with EAL and learning support colleagues."
+    ],
+    "familyApplications": [],
+    "reflectionQuestions": [
+      "What information would change our interpretation?"
+    ],
+    "relatedResearchIds": [],
+    "researchConnectionNote": null,
+    "relatedResourceIds": ["wida-assets", "wida-planning-2", "wida-webinar"],
+    "collectionIds": ["difference-or-difficulty", "dyslexia-across-languages"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://wida.wisc.edu/sites/default/files/resource/FocusBulletin-Identifying-Multilingual-Learners-Specific-Learning-Disabilities.pdf",
+      "note": "Publisher PDF title, introduction, data-template purpose and revision months verified. The PDF lists November 2023 and update June 2025; no exact publication day is asserted. US service and legal contexts require local interpretation. Full editorial review remains pending.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  },
+  {
+    "id": "marcus-bilingualism",
+    "slug": "marcus-bilingualism",
+    "title": "Why speaking two languages at home can actually benefit a child with autism",
+    "creator": null,
+    "publisher": "Marcus Autism Center",
+    "sourceUrl": "https://www.marcus.org/autism-resources/autism-tips-and-resources/autism-and-bilingualism",
+    "embedUrl": null,
+    "thumbnailUrl": null,
+    "resourceType": "article",
+    "platform": null,
+    "publicationDate": null,
+    "durationSeconds": null,
+    "language": null,
+    "captionLanguages": [],
+    "captionStatus": "unverified",
+    "transcriptUrl": null,
+    "topics": ["autism", "families"],
+    "audiences": ["teachers", "eal", "learning-support", "families"],
+    "ageGroups": [],
+    "relevance": "direct-intersection",
+    "description": "A family-facing article discussing autism and bilingual home environments.",
+    "whyItMatters": "Addresses a common family question about maintaining languages at home.",
+    "keyTakeaways": [
+      "Consider relationships and communication across family languages."
+    ],
+    "classroomApplications": [
+      "Ask how a support plan will respect the learner’s family languages."
+    ],
+    "familyApplications": [
+      "Bring your home-language priorities to a conversation with your child’s specialist."
+    ],
+    "reflectionQuestions": ["What communication matters most to this family?"],
+    "relatedResearchIds": ["gilhuber"],
+    "researchConnectionNote": "The article and the Gilhuber review both address language exposure in autistic children. This is thematic further reading; no citation relationship or validation of this article is asserted.",
+    "relatedResourceIds": [
+      "wida-assets",
+      "wida-collaboration",
+      "cc-evaluate-home-language"
+    ],
+    "collectionIds": ["multilingual-neurodivergent-child"],
+    "editorialStatus": "pending-review",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "dateAdded": "2026-12-12",
+    "lastVerified": "2026-12-12",
+    "verification": {
+      "method": "publisher-page",
+      "sourceUrl": "https://www.marcus.org/autism-resources/autism-tips-and-resources/autism-and-bilingualism",
+      "note": "Publisher listing checked for title, attribution and topic. Media playback, captions, duration and permissions still need human review. Editorial notes are drafts based on the publisher description, not a full media review.",
+      "mediaPlaybackVerified": false,
+      "embedPermission": "unverified"
+    },
+    "featured": false
+  }
+]

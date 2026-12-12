@@ -2781,34 +2781,25 @@ h3,
 .venn-stage .venn-label {
   top: 50%;
 }
-.venn-chip {
+.venn-icon {
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: 0 4px 14px rgb(29 29 31 / 0.1);
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--ink);
-  white-space: nowrap;
+  top: 29%;
+  display: grid;
+  place-items: center;
+  color: #fff;
   transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 10px rgb(29 29 31 / 0.18));
   pointer-events: none;
-  animation: chip-float 6s ease-in-out infinite;
 }
-.venn-chip.tone-eal svg { color: var(--eal); }
-.venn-chip.tone-learning svg { color: var(--learning-text); }
-.venn-chip.tone-both svg { color: var(--both); }
-.chip-lt { left: 21%; top: 16%; animation-delay: -1s; }
-.chip-lb { left: 23%; top: 84%; animation-delay: -3s; }
-.chip-mt { left: 50%; top: 27%; animation-delay: -2s; }
-.chip-rt { left: 79%; top: 16%; animation-delay: -4s; }
-.chip-rb { left: 77%; top: 84%; animation-delay: -5s; }
-@keyframes chip-float {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -6px; }
+.venn .venn-icon svg {
+  width: 34px;
+  height: 34px;
+}
+.venn-icon.icon-left { left: 25%; }
+.venn-icon.icon-middle { left: 50%; }
+.venn-icon.icon-right { left: 75%; }
+.venn {
+  max-width: 580px;
 }
 .splash-inner {
   padding-block: clamp(36px, 5vw, 72px) clamp(28px, 4vw, 48px);
@@ -2882,17 +2873,13 @@ h3,
   .inside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
-  .venn-chip { display: none; }
+  .venn { max-width: 340px; }
+  .venn .venn-icon svg { width: 26px; height: 26px; }
 }
 @media (max-width: 480px) {
   .inside-grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .venn-chip { animation: none; }
-}
-.venn .venn-chip svg {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  flex: none;
+@media (min-width: 821px) {
+  .splash-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .venn .venn-icon svg { width: 40px; height: 40px; }
 }

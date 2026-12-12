@@ -2,15 +2,13 @@ import { useEffect, useRef } from "react";
 import {
   ArrowDown,
   ArrowRight,
-  BookA,
   BookOpenCheck,
-  Footprints,
-  Image,
+  Brain,
+  Heart,
+  Languages,
   Lightbulb,
-  ListChecks,
   MessagesSquare,
   ScanSearch,
-  TextQuote,
   type LucideIcon,
 } from "lucide-react";
 import { FAMILY, QUESTIONS, SOURCES } from "../data/content";
@@ -18,13 +16,11 @@ import { STRATEGIES } from "../data/strategies";
 import { useLens, type Lens } from "./Lens";
 import { scrollToSection } from "../lib/scroll";
 
-/** Example supports floating on the Venn: decorative, so hidden from screen readers. */
-const VENN_CHIPS: { label: string; icon: LucideIcon; spot: string; tone: string }[] = [
-  { label: "Word banks", icon: BookA, spot: "lt", tone: "eal" },
-  { label: "Sentence frames", icon: TextQuote, spot: "lb", tone: "eal" },
-  { label: "Visual supports", icon: Image, spot: "mt", tone: "both" },
-  { label: "Chunked steps", icon: ListChecks, spot: "rt", tone: "learning" },
-  { label: "Movement breaks", icon: Footprints, spot: "rb", tone: "learning" },
+/** Large decorative icons inside the Venn: language, care in the middle, the mind. */
+const VENN_ICONS: { icon: LucideIcon; spot: string }[] = [
+  { icon: Languages, spot: "left" },
+  { icon: Heart, spot: "middle" },
+  { icon: Brain, spot: "right" },
 ];
 
 const LOOK_FORS = QUESTIONS.length;
@@ -111,14 +107,9 @@ export function Splash() {
               <circle className="venn-eal" cx="145" cy="140" r="118" />
               <circle className="venn-learning" cx="255" cy="140" r="118" />
             </svg>
-            {VENN_CHIPS.map(({ label, icon: Icon, spot, tone }) => (
-              <span
-                key={label}
-                className={`venn-chip chip-${spot} tone-${tone}`}
-                aria-hidden="true"
-              >
-                <Icon size={14} />
-                {label}
+            {VENN_ICONS.map(({ icon: Icon, spot }) => (
+              <span key={spot} className={`venn-icon icon-${spot}`} aria-hidden="true">
+                <Icon size={34} strokeWidth={1.6} />
               </span>
             ))}
             {lensButton("eal", "Language", "left")}

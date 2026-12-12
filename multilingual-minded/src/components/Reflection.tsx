@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Check, Copy, MessageCircle, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, Check, Copy, MessageCircle, Plus, Trash2 } from "lucide-react";
 import { QUESTIONS } from "../data/content";
 import type { Profile, SavedState } from "../data/types";
-import { reflectionText } from "../lib/state";
+import { ANSWER_LABEL, reflectionText } from "../lib/state";
 import { Button } from "./ui/button";
 import { StorageNotice } from "./StorageNotice";
 import { IconBadge } from "./Visuals";
@@ -33,12 +33,14 @@ export function Reflection({
   copy,
   storageAvailable,
   onRetry,
+  onSendToMeeting,
 }: {
   state: SavedState;
   update: (updater: (s: SavedState) => SavedState) => void;
   copy: (text: string) => void;
   storageAvailable: boolean;
   onRetry: () => void;
+  onSendToMeeting: (profile: Profile) => void;
 }) {
   const [initials, setInitials] = useState("");
   const [adding, setAdding] = useState(false);
@@ -95,10 +97,28 @@ export function Reflection({
           </p>
         </div>
         {!storageAvailable && <StorageNotice onRetry={onRetry} />}
-        <p className="small-note lookfor-update">
-          The look-fors have been updated. Review any previously saved responses
-          with your team.
-        </p>
+        <ol className="lookfor-how">
+          <li>
+            <span className="how-step">1</span>
+            <span>
+              <strong>Talk through a look-for</strong> together, in any order.
+            </span>
+          </li>
+          <li>
+            <span className="how-step">2</span>
+            <span>
+              <strong>Mark where you are:</strong> Discussed, Not yet or Find
+              out more. Add a short note if it helps.
+            </span>
+          </li>
+          <li>
+            <span className="how-step">3</span>
+            <span>
+              <strong>Your summary builds on the right.</strong> Send it to a
+              planning meeting or copy it.
+            </span>
+          </li>
+        </ol>
         <div className="profile-bar">
           <label htmlFor="profile">Reflection for</label>
           <select
@@ -206,6 +226,7 @@ export function Reflection({
                       {(["yes", "no", "unsure"] as const).map((answer) => (
                         <button
                           key={answer}
+                          className={`segment-${answer}`}
                           aria-pressed={profile.answers[q.id] === answer}
                           onClick={() => {
                             const answers = { ...profile.answers };
@@ -214,46 +235,89 @@ export function Reflection({
                             patch({ answers });
                           }}
                         >
-                          {
-                            {
-                              yes: "Explored",
-                              no: "Not yet",
-                              unsure: "Need to check",
-                            }[answer]
-                          }
+                          {ANSWER_LABEL[answer]}
                         </button>
                       ))}
                     </div>
+                    {(profile.answers[q.id] || profile.lookNotes?.[q.id]) && (
+                      <label className="lookfor-note">
+                        <span>Note (optional)</span>
+                        <input
+                          type="text"
+                          maxLength={200}
+                          autoComplete="off"
+                          value={profile.lookNotes?.[q.id] || ""}
+                          placeholder="What did you notice or agree? No names."
+                          onChange={(e) =>
+                            patch({
+                              lookNotes: {
+                                ...profile.lookNotes,
+                                [q.id]: e.target.value,
+                              },
+                            })
+                          }
+                        />
+                      </label>
+                    )}
                   </div>
                 ))}
               </fieldset>
             ))}
           </div>
-          <aside className="reflection-summary">
+          <aside className="reflection-summary" aria-live="polite">
             <span className="icon-tile">
               <MessageCircle size={22} />
             </span>
-            <h3>A shared next step</h3>
-            <p className="summary-intro">
-              Useful support starts with a fuller picture, not a verdict.
-            </p>
-            <p className="summary-message">
-              Start anywhere. Use observations and the learner’s account to
-              agree a next step. No totals or learner scores.
-            </p>
-            <label htmlFor="reflection-notes">Notes & agreed next step</label>
+            <h3>Your summary</h3>
+            {Object.keys(profile.answers).length === 0 ? (
+              <p className="summary-empty">
+                Mark a look-for and it will appear here. There are no totals or
+                scores: this is a conversation, not a verdict.
+              </p>
+            ) : (
+              (["unsure", "no", "yes"] as const).map((status) => {
+                const items = QUESTIONS.filter(
+                  (q) => profile.answers[q.id] === status,
+                );
+                if (!items.length) return null;
+                return (
+                  <div className={`summary-group status-${status}`} key={status}>
+                    <h4>{ANSWER_LABEL[status]}</h4>
+                    <ul>
+                      {items.map((q) => (
+                        <li key={q.id}>
+                          {q.text}
+                          {profile.lookNotes?.[q.id]?.trim() && (
+                            <span className="summary-note">
+                              {profile.lookNotes[q.id]}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })
+            )}
+            <label htmlFor="reflection-notes">Agreed next step</label>
             <p className="summary-hint" id="note-hint">
-              Record supports and observations. Avoid names or identifying
-              details. This browser stores notes as plain text.
+              Avoid names or identifying details. This browser stores notes as
+              plain text.
             </p>
             <textarea
               id="reflection-notes"
               aria-describedby="note-hint"
               value={profile.notes}
               onChange={(e) => patch({ notes: e.target.value })}
-              rows={5}
+              rows={4}
               placeholder="We will try… We will ask… We will review on…"
             />
+            <Button
+              className="summary-send"
+              onClick={() => onSendToMeeting(profile)}
+            >
+              Send to a planning meeting <ArrowRight size={17} />
+            </Button>
             <Button
               variant="outline"
               className="summary-copy"

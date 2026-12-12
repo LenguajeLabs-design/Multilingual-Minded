@@ -34,10 +34,10 @@ it("shows eight optional descriptive look-fors without totals or a score", () =>
   expect(QUESTIONS).toHaveLength(8);
   expect(reflection.querySelector("progress")).toBeNull();
   expect(
-    within(reflection).getAllByRole("button", { name: "Explored" }),
+    within(reflection).getAllByRole("button", { name: "Discussed" }),
   ).toHaveLength(8);
   fireEvent.click(
-    within(reflection).getAllByRole("button", { name: "Explored" })[0],
+    within(reflection).getAllByRole("button", { name: "Discussed" })[0],
   );
   expect(reflection.textContent).not.toMatch(
     /1\s*\/\s*8|1 question|score:\s*\d/i,
@@ -50,8 +50,8 @@ it("shows eight optional descriptive look-fors without totals or a score", () =>
     expect(text).toContain(q.text);
     expect(text).toContain(q.detail);
   }
-  expect(text).toContain("Explored");
-  expect(text).toContain("Need to check");
+  expect(text).toContain("Discussed");
+  expect(text).toContain("Find out more");
   expect(text).toContain(p.notes);
 });
 it("labels every strategy and research finding with an allowed evidence category and keeps source links", () => {

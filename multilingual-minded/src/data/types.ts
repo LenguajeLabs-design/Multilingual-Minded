@@ -70,6 +70,8 @@ export interface Profile {
   initials: string;
   answers: Record<string, "yes" | "no" | "unsure">;
   notes: string;
+  /** Optional short note per look-for, keyed by question id. */
+  lookNotes?: Record<string, string>;
 }
 export interface SavedState {
   fav: string[];

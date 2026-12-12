@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Bookmark,
   BookOpen,
   Check,
   ChevronRight,
-  ClipboardList,
   Copy,
   ExternalLink,
   Eye,
@@ -36,6 +35,7 @@ import { filterStrategies, readState, writeState } from "./lib/state";
 import { Button } from "./components/ui/button";
 import { StrategyCard } from "./components/StrategyCard";
 import { Reflection } from "./components/Reflection";
+import { LensExplorer } from "./components/LensExplorer";
 
 const nav = [
   ["Find support", "finder"],
@@ -44,11 +44,24 @@ const nav = [
   ["Reflect together", "reflect"],
 ];
 function Mark() {
+  const clipId = useId();
   return (
     <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40">
-        <path d="M9 29V12l11 8 11-8v17M20 20v13" />
-        <circle cx="31" cy="8" r="3" />
+      <svg viewBox="0 0 60 40">
+        <defs>
+          <clipPath id={clipId}>
+            <circle cx="21" cy="20" r="18" />
+          </clipPath>
+        </defs>
+        <circle className="mark-language" cx="21" cy="20" r="18" />
+        <circle className="mark-learning" cx="39" cy="20" r="18" />
+        <circle
+          className="mark-both"
+          cx="39"
+          cy="20"
+          r="18"
+          clipPath={`url(#${clipId})`}
+        />
       </svg>
     </span>
   );
@@ -188,12 +201,7 @@ export default function App() {
         <div className="container header-inner">
           <a className="brand" href="#" aria-label={`${BRAND.name} home`}>
             <Mark />
-            <span>
-              Multilingual
-              <span className="wordmark-second">
-                Minded<span className="brand-period">.</span>
-              </span>
-            </span>
+            <span>{BRAND.name}</span>
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
             {nav.map(([label, id]) => (
@@ -250,7 +258,8 @@ export default function App() {
               <br />
               Different minds.
               <br />
-              <span>Learning together.</span>
+              <span className="hero-language">Learning</span>{" "}
+              <span className="hero-learning">together.</span>
             </h1>
             <p className="hero-lead">{BRAND.subtitle}</p>
             <p className="hero-description">
@@ -277,58 +286,11 @@ export default function App() {
               </span>
             </div>
           </div>
-          <div className="hero-showcase">
-            <div className="showcase-backdrop">
-              <div className="showcase-orbit" aria-hidden="true" />
-            </div>
-            <div className="showcase-card">
-              <div className="showcase-top">
-                <span className="small-label">Think through both lenses</span>
-                <span className="mini-dot" />{" "}
-                <span className="muted">In practice</span>
-              </div>
-              <div className="lens-visual">
-                <div className="lens language-lens">
-                  <Languages size={25} />
-                  <span>Language</span>
-                </div>
-                <div className="lens learning-lens">
-                  <Layers3 size={25} />
-                  <span>Learning</span>
-                </div>
-                <span className="lens-center">
-                  <HeartHandshake size={26} />
-                </span>
-              </div>
-              <p className="showcase-caption">
-                Different perspectives. Connected support.
-              </p>
-              <div className="showcase-divider" />
-              <div className="showcase-situation">
-                <span className="small-label">
-                  A moment you might recognize
-                </span>
-                <h2>{situation.title}</h2>
-                <p>{firstStrategy.description}</p>
-                <button
-                  className="showcase-recommendation"
-                  onClick={() => jump(firstStrategy.id)}
-                >
-                  <span className="icon-tile attention">
-                    <Lightbulb size={20} />
-                  </span>
-                  <span>
-                    <span className="small-label">A place to begin</span>
-                    <strong>{firstStrategy.title}</strong>
-                  </span>
-                  <ChevronRight size={18} />
-                </button>
-              </div>
-            </div>
-            <span className="showcase-footnote">
-              Notice the barrier. Open a possibility.
-            </span>
-          </div>
+          <LensExplorer
+            situation={situation}
+            strategy={firstStrategy}
+            onTry={jump}
+          />
         </section>
         <div className="intro-strip">
           <div className="container">
@@ -852,12 +814,7 @@ export default function App() {
         <div className="container footer-top">
           <a className="brand" href="#">
             <Mark />
-            <span>
-              Multilingual
-              <span className="wordmark-second">
-                Minded<span className="brand-period">.</span>
-              </span>
-            </span>
+            <span>{BRAND.name}</span>
           </a>
           <p>Language. Learning. Together.</p>
           <a href="mailto:hello@federicoorozco.co">
@@ -867,6 +824,9 @@ export default function App() {
         <div className="container footer-bottom">
           <span>Made by Federico Orozco</span>
           <span>A teaching aid, not a diagnostic tool.</span>
+          <a href="https://scaffolded.app" target="_blank" rel="noreferrer">
+            From the maker of Scaffold <ExternalLink size={14} />
+          </a>
           <a
             href="https://github.com/LenguajeLabs-design/Multilingual-Minded"
             target="_blank"

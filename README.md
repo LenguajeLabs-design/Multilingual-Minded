@@ -32,7 +32,11 @@ npm run build
 npm run preview
 ```
 
-Built with Vite, React, TypeScript, Tailwind CSS, a shadcn-style button primitive, and Lucide icons. Warm paper, navy, and Instrument Sans connect the visual system to Scaffold. The font is self-hosted; its SIL Open Font License is included with the asset. Branding is centralized in `src/data/content.ts`; the two-line wordmark is also laid out in `src/App.tsx`.
+Built with Vite, React, TypeScript, Tailwind CSS, a shadcn-style button primitive, and Lucide icons. The visual system uses white and light gray, Inter, and three lens colors: blue for language, pink for learning support, and violet for shared support. Inter is self-hosted through `@fontsource-variable/inter`; its license is included with the package. Branding is centralized in `src/data/content.ts`.
+
+The hero’s Language, Learning, and Both controls reveal examples for the selected classroom situation. A brief introductory animation stops automatically and is disabled for reduced-motion preferences. The site footer links to Scaffold as a companion project.
+
+`src/styles.css` defines the palette and darker text variants for tinted surfaces. `src/lib/palette.test.ts` checks normal-text contrast at 4.5:1 and control boundaries at 3:1. Bright pink is reserved for graphics; the text variants preserve the palette while meeting AA. Semantic need categories use blue for language, pink for attention and regulation, and violet for literacy and communication that span both lenses.
 
 ## Content and state
 

@@ -20,6 +20,8 @@ import { SITUATIONS } from "../data/situations";
 import { STRATEGIES } from "../data/strategies";
 import { LensBlocks, LensSwitch } from "./Lens";
 import { Splash } from "./Splash";
+import { TodayGuide } from "./TodayGuide";
+import { scrollToSection } from "../lib/scroll";
 import { IconBadge, NEED_VISUAL } from "./Visuals";
 import { Eye, House as FamilyIcon, Lightbulb } from "lucide-react";
 export const situationIcons = [
@@ -39,9 +41,17 @@ export const situationIcons = [
 export function NoticeHome({
   onStrategy,
   onAll,
+  onGo = () => {},
+  planCount = 0,
+  savedCount = 0,
+  onOpenPlan = () => {},
 }: {
   onStrategy: (id: string) => void;
   onAll?: (id: string) => void;
+  onGo?: (path: string, anchor?: string) => void;
+  planCount?: number;
+  savedCount?: number;
+  onOpenPlan?: () => void;
 }) {
   const [selected, setSelected] = useState(SITUATIONS[0].id);
   const [more, setMore] = useState(false);
@@ -134,6 +144,13 @@ export function NoticeHome({
   return (
     <>
     <Splash />
+    <TodayGuide
+      onNotice={() => scrollToSection("notice-tool", "notice-search")}
+      onGo={onGo}
+      planCount={planCount}
+      savedCount={savedCount}
+      onOpenPlan={onOpenPlan}
+    />
     <section className="notice-home container" id="notice-tool">
       <div className="page-intro">
         <h2 className="tool-title">What are you noticing today?</h2>

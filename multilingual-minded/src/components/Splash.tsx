@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { useLens, type Lens } from "./Lens";
+import { scrollToSection } from "../lib/scroll";
 
 /** Opening section on Home: the two-lens Venn motif, which also sets the lens. */
 export function Splash() {
@@ -8,7 +9,11 @@ export function Splash() {
   const focusTimer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(focusTimer.current), []);
   function start(next?: Lens) {
-    if (next) setLens(next);
+    if (!next) {
+      scrollToSection("today-guide", "intent-first");
+      return;
+    }
+    setLens(next);
     const tool = document.getElementById("notice-tool");
     const reducedMotion =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -56,7 +61,7 @@ export function Splash() {
               className="splash-cta"
               onClick={() => start()}
             >
-              Find a starting point <ArrowDown size={18} aria-hidden="true" />
+              Get started <ArrowDown size={18} aria-hidden="true" />
             </button>
             <a className="text-link" href="#/learn">
               Learn from the other perspective

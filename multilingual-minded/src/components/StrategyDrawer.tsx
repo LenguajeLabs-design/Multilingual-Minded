@@ -1,8 +1,10 @@
-import type { ReactNode } from "react";
-import { Bookmark, Check, Copy, Link, Printer } from "lucide-react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { ArrowRight, Bookmark, Check, Copy, Link, Printer, Users } from "lucide-react";
 import type { Strategy, Status } from "../data/types";
 import { SOURCES, STATUSES } from "../data/content";
-import { DEFAULT_SOURCE_NOTE } from "../data/strategies";
+import { DEFAULT_SOURCE_NOTE, STRATEGIES } from "../data/strategies";
+import { SITUATIONS } from "../data/situations";
+import { IconBadge, NEED_VISUAL } from "./Visuals";
 import { Drawer } from "./Drawer";
 import { LensBlocks } from "./Lens";
 import { EvidenceChip } from "./Evidence";
@@ -37,7 +39,11 @@ export function StrategyDrawer({
   onPrint,
   onViewPlan,
   feedback,
+  onOpenStrategy,
+  onPlanMeeting,
 }: {
+  onOpenStrategy?: (id: string) => void;
+  onPlanMeeting?: () => void;
   strategy: Strategy;
   saved: boolean;
   available: boolean;
@@ -51,9 +57,25 @@ export function StrategyDrawer({
   onViewPlan?: () => void;
   feedback?: ReactNode;
 }) {
+  const top = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    top.current?.scrollIntoView?.({ block: "start" });
+  }, [s.id]);
+  // Other strategies suggested for the same classroom moments.
+  const related = [
+    ...new Set(
+      SITUATIONS.filter((x) => x.strategies.includes(s.id)).flatMap(
+        (x) => x.strategies,
+      ),
+    ),
+  ]
+    .filter((id) => id !== s.id)
+    .map((id) => STRATEGIES.find((x) => x.id === id))
+    .filter((x): x is Strategy => !!x)
+    .slice(0, 3);
   return (
     <Drawer title="Strategy" onClose={onClose}>
-      <div className="drawer-content">
+      <div className="drawer-content" ref={top}>
         <h2>{s.title}</h2>
         <p className="muted">{s.description}</p>
         <div className="badges">
@@ -100,6 +122,45 @@ export function StrategyDrawer({
           <h3>Notice together</h3>
           <p>{s.observe}</p>
         </section>
+        {(onOpenStrategy || onPlanMeeting) && (
+          <section className="what-next" aria-labelledby={`next-${s.id}`}>
+            <h3 id={`next-${s.id}`}>What next?</h3>
+            {onPlanMeeting && (
+              <button type="button" className="next-action" onClick={onPlanMeeting}>
+                <IconBadge icon={Users} tone="learning" size={18} />
+                <span>
+                  <strong>Plan it with a colleague</strong>
+                  <span>Agree who tries it and when you’ll review it.</span>
+                </span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            )}
+            {onOpenStrategy && related.length > 0 && (
+              <>
+                <p className="small-note">Often tried alongside this:</p>
+                {related.map((r) => (
+                  <button
+                    type="button"
+                    key={r.id}
+                    className="next-action"
+                    onClick={() => onOpenStrategy(r.id)}
+                  >
+                    <IconBadge
+                      icon={NEED_VISUAL[r.needs[0]].icon}
+                      tone={NEED_VISUAL[r.needs[0]].tone}
+                      size={18}
+                    />
+                    <span>
+                      <strong>{r.title}</strong>
+                      <span>{r.description}</span>
+                    </span>
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </button>
+                ))}
+              </>
+            )}
+          </section>
+        )}
         <section className="source-section" aria-labelledby={`sources-${s.id}`}>
           <h3 id={`sources-${s.id}`}>Where this comes from</h3>
           <div className="badges">

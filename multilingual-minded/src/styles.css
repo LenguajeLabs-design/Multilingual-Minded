@@ -2423,3 +2423,246 @@ progress {
 .family-card > button {
   align-self: flex-start;
 }
+
+/* ---------- Guided start and wayfinding ---------- */
+.today-guide {
+  padding-block: clamp(36px, 5vw, 64px) 12px;
+  scroll-margin-top: 80px;
+}
+.guide-kicker {
+  color: var(--eal-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+.today-guide h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.guide-lead {
+  color: var(--muted);
+  margin-top: 8px;
+}
+.intent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.intent-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+  padding: 18px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--page);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.intent-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--eal);
+  box-shadow: 0 10px 26px rgb(94 92 230 / 0.12);
+}
+.intent-card.tone-learning:hover {
+  border-color: var(--learning);
+  box-shadow: 0 10px 26px rgb(0 144 192 / 0.12);
+}
+.intent-card[aria-expanded="true"] {
+  border-color: var(--eal);
+  background: var(--eal-tint);
+}
+.intent-text {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.intent-text strong {
+  font-size: 1rem;
+}
+.intent-text span {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.intent-arrow {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.welcome-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--eal-tint);
+  color: var(--eal-text);
+}
+.welcome-back p {
+  flex: 1;
+  min-width: 200px;
+}
+.role-ask {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, var(--eal-tint), #f7f7fb 55%, var(--learning-tint));
+}
+.role-ask h3 {
+  font-size: 1.15rem;
+}
+.role-ask > p {
+  color: #4a4a4f;
+  margin-top: 4px;
+}
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.role-option {
+  display: grid;
+  gap: 4px;
+  min-height: 72px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: 14px;
+  background: var(--page);
+  border: 1px solid var(--line);
+}
+.role-option:hover {
+  border-color: var(--eal);
+}
+.role-option span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+/* Plan together choices */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.choice-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 132px;
+  padding: 18px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--page);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.choice-card:hover {
+  border-color: var(--eal);
+  transform: translateY(-2px);
+}
+.choice-card .icon-badge {
+  margin-bottom: 6px;
+}
+.choice-card span {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.anchor-section,
+#reflect,
+#ai-prompts {
+  scroll-margin-top: 90px;
+}
+/* Families: conversation stages */
+.stage-strip {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.stage-strip li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--section);
+}
+.stage-strip li > span {
+  display: grid;
+  gap: 2px;
+}
+.stage-strip li > span > span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.family-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stage-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--eal-tint);
+  color: var(--eal-text);
+}
+.stage-chip.stage-listen,
+.stage-chip.stage-agree {
+  background: var(--learning-tint);
+  color: var(--learning-text);
+}
+/* Drawer: what next */
+.what-next {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.next-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
+}
+.next-action:hover {
+  border-color: var(--eal);
+}
+.next-action > span:not(.icon-badge) {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.next-action > span:not(.icon-badge) > span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.start-hint {
+  margin: -12px 0 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intent-card,
+  .choice-card {
+    transition: none;
+  }
+  .intent-card:hover,
+  .choice-card:hover {
+    transform: none;
+  }
+}

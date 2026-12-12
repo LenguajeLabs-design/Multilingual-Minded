@@ -34,7 +34,9 @@ import { StorageNotice } from "./components/StorageNotice";
 import { Families } from "./components/Families";
 import { About } from "./components/About";
 import { HowWeKnow } from "./components/HowWeKnow";
-import { PageHero, VennMark } from "./components/Visuals";
+import { scrollToSection } from "./lib/scroll";
+import { IconBadge, PageHero, VennMark, type Tone } from "./components/Visuals";
+import { Bookmark as PlanBookmark, SearchCheck, Sparkles } from "lucide-react";
 import { Lightbulb as HeroLightbulb, Users as HeroUsers } from "lucide-react";
 import { Learn } from "./components/Learn";
 import { Meetings } from "./components/Meetings";
@@ -196,6 +198,11 @@ function Application() {
   function closeStrategy() {
     navigate(returnPage.current, true);
   }
+  /** Move to a page and, once it has rendered, bring a section into view. */
+  function go(path: string, anchor?: string) {
+    navigate(path);
+    if (anchor) window.setTimeout(() => scrollToSection(anchor), 80);
+  }
   function openPlan(view: PlanView = "plan") {
     if (route.strategy) navigate("/strategies", true);
     setPlanView(view);
@@ -273,6 +280,10 @@ function Application() {
       <NoticeHome
         onStrategy={openStrategy}
         onAll={(id) => navigate(`/strategies?situation=${id}`)}
+        onGo={go}
+        planCount={planCount}
+        savedCount={savedIdeas.length}
+        onOpenPlan={() => openPlan()}
       />
     );
   else if (displayPage === "/strategies")
@@ -282,6 +293,16 @@ function Application() {
           "Find a strategy",
           "Choose one support. Try it with the learner, then review what changed.",
         )}
+        <p className="start-hint">
+          Not sure where to start?{" "}
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => go("/", "notice-tool")}
+          >
+            Start from a classroom moment
+          </button>
+        </p>
         <LensSwitch />
         {!storageAvailable && <StorageNotice onRetry={retrySave} />}
         <div className="library-controls">
@@ -429,9 +450,50 @@ function Application() {
             "Plan together",
             "Compare observations. Agree who will try one language support and one access change.",
           )}
-          <Button onClick={() => openPlan()}>
-            Open my plan <ChevronRight size={18} />
-          </Button>
+          <nav className="choice-grid" aria-label="Choose what you need">
+            {[
+              {
+                id: "plan-meeting",
+                icon: HeroUsers,
+                tone: "learning",
+                title: "Run a planning meeting",
+                desc: "Eight short steps to one shared plan.",
+              },
+              {
+                id: "reflect",
+                icon: SearchCheck,
+                tone: "both",
+                title: "Think through one learner",
+                desc: "Eight look-fors to guide the conversation.",
+              },
+              {
+                id: "ai-prompts",
+                icon: Sparkles,
+                tone: "eal",
+                title: "Draft materials with AI",
+                desc: "Copyable prompts with no student details.",
+              },
+              {
+                id: "",
+                icon: PlanBookmark,
+                tone: "eal",
+                title: `Review my plan${planCount ? ` (${planCount})` : ""}`,
+                desc: "See what you’re trying and update it.",
+              },
+            ].map((c) => (
+              <button
+                type="button"
+                key={c.title}
+                className={`choice-card tone-${c.tone}`}
+                onClick={() => (c.id ? scrollToSection(c.id) : openPlan())}
+              >
+                <IconBadge icon={c.icon} tone={c.tone as Tone} size={20} />
+                <strong>{c.title}</strong>
+                <span>{c.desc}</span>
+              </button>
+            ))}
+          </nav>
+          <div id="plan-meeting" className="anchor-section">
           <Meetings
             feedback={<Feedback />}
             onOpenChange={setMeetingOpen}
@@ -439,6 +501,7 @@ function Application() {
             copy={copy}
             print={(title, text) => print({ kind: "text", title, text })}
           />
+          </div>
         </div>
         <Reflection
           state={state}
@@ -447,7 +510,7 @@ function Application() {
           storageAvailable={storageAvailable}
           onRetry={retrySave}
         />
-        <div className="container prompt-section">
+        <div className="container prompt-section" id="ai-prompts">
           <h2>Optional AI planning prompts</h2>
           <p>
             Use task information only in a tool approved by your school. Leave
@@ -592,6 +655,8 @@ function Application() {
           onPrint={(s) => print({ kind: "strategy", strategy: s })}
           onViewPlan={() => openPlan()}
           feedback={<Feedback />}
+          onOpenStrategy={(id) => navigate(`/strategies/${id}`, true)}
+          onPlanMeeting={() => go("/plan-together", "plan-meeting")}
         />
       )}
       {planOpen && (

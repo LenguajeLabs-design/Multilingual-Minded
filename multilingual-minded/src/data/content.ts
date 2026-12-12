@@ -255,6 +255,114 @@ export const SOURCES: {
     kind: "Research",
   },
   {
+    id: "samson-lesaux",
+    org: "Samson & Lesaux (2009)",
+    title: "When language-minority learners are identified for special education",
+    url: "https://doi.org/10.1177/0022219408326221",
+    description:
+      "A large US study: language-minority children were under-identified in kindergarten and grade 1, then over-identified by grade 3.",
+    kind: "Research",
+  },
+  {
+    id: "morgan",
+    org: "Morgan et al. (2015)",
+    title: "Minority and language-minority children in special education",
+    url: "https://doi.org/10.3102/0013189X15591157",
+    description:
+      "Followed US children over time: those from homes speaking another language were less likely to be identified with learning or speech and language needs.",
+    kind: "Research",
+  },
+  {
+    id: "umansky",
+    org: "Umansky, Thompson & Díaz (2017)",
+    title: "Looking at everyone who started school as an English learner",
+    url: "https://doi.org/10.1177/0014402917707470",
+    description:
+      "Current English learners were over-represented in secondary special education, but students who entered school as English learners were under-represented overall.",
+    kind: "Research",
+  },
+  {
+    id: "lesaux-siegel",
+    org: "Lesaux & Siegel (2003)",
+    title: "Early reading for children learning English",
+    url: "https://doi.org/10.1037/0012-1649.39.6.1005",
+    description:
+      "Nearly 1,000 children in Canada: with early screening and support, ESL children matched or passed English-speaking peers on early reading by grade 2.",
+    kind: "Research",
+  },
+  {
+    id: "kormos",
+    org: "Kormos (2017)",
+    title: "Specific learning difficulties and learning another language",
+    url: "https://doi.org/10.1017/S026719051700006X",
+    description:
+      "An open-access review of how learning difficulties affect learning additional languages, and how to identify them in multilingual settings.",
+    kind: "Research",
+  },
+  {
+    id: "richards-tutor",
+    org: "Richards-Tutor et al. (2016)",
+    title: "Reading interventions for English learners at risk",
+    url: "https://exceptionalchildren.org/journal/effectiveness-reading-interventions-english-learners",
+    description:
+      "A review of 12 trials with English learners at risk of or with learning disabilities: explicit teaching of early reading skills worked well in K–1.",
+    kind: "Research",
+  },
+  {
+    id: "oconnor",
+    org: "O’Connor et al. (2019)",
+    title: "A daily academic vocabulary routine",
+    url: "https://escholarship.org/uc/item/1dk0q4j3",
+    description:
+      "About 15 minutes a day of interactive vocabulary teaching for grade 6 students with learning disabilities, more than half of them English learners. Effects were similar for both groups.",
+    kind: "Research",
+  },
+  {
+    id: "restrepo",
+    org: "Restrepo, Morgan & Thompson (2013)",
+    title: "Bilingual vocabulary teaching for children with language impairment",
+    url: "https://doi.org/10.1044/1092-4388(2012/11-0173)",
+    description:
+      "A trial with 202 preschool dual-language learners: bilingual teaching grew both languages; English-only teaching grew English only.",
+    kind: "Research",
+  },
+  {
+    id: "cioe-pena",
+    org: "Cioè-Peña (2021)",
+    title: "TrUDL: translanguaging and Universal Design for Learning together",
+    url: "https://doi.org/10.1002/tesq.3074",
+    description:
+      "Argues for planning that brings learners’ full language repertoire and UDL together, instead of treating language and disability needs separately.",
+    kind: "Guidance",
+  },
+  {
+    id: "padia",
+    org: "Padía, Cioè-Peña & Phuong (2024)",
+    title: "Putting TrUDL into practice",
+    url: "https://doi.org/10.1080/00405841.2024.2355843",
+    description:
+      "Practical tools for planning lessons that support multilingual learners labelled as disabled through translanguaging and culturally responsive UDL.",
+    kind: "Guidance",
+  },
+  {
+    id: "howard-parents",
+    org: "Howard, Gibson & Katsos (2021)",
+    title: "Parents’ decisions about bilingualism and autism",
+    url: "https://doi.org/10.1007/s10803-020-04528-x",
+    description:
+      "Interviews with 16 family members in England and Wales: some were told at diagnosis to use one language; many got no advice at all.",
+    kind: "Research",
+  },
+  {
+    id: "sharma",
+    org: "Sharma, Katsos & Gibson (2022)",
+    title: "Bilingualism, English language skill and attention-related behaviour",
+    url: "https://doi.org/10.1017/S0142716422000108",
+    description:
+      "Parent reports for 394 UK primary children: English structural language skill was the main predictor of ADHD-related behaviour ratings.",
+    kind: "Research",
+  },
+  {
     id: "mlrc",
     org: "MLRC (2025)",
     title: "Featured partner: International School of Beijing",

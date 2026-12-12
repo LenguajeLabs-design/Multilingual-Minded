@@ -31,7 +31,19 @@ export type SourceId =
   | "nair"
   | "koder"
   | "mlrc"
-  | "autism-toolbox";
+  | "autism-toolbox"
+  | "samson-lesaux"
+  | "morgan"
+  | "umansky"
+  | "lesaux-siegel"
+  | "kormos"
+  | "richards-tutor"
+  | "oconnor"
+  | "restrepo"
+  | "cioe-pena"
+  | "padia"
+  | "howard-parents"
+  | "sharma";
 export type Evidence = "Direct" | "Indirect" | "Guidance" | "Illustrative";
 export interface Strategy {
   twoMinute: string;

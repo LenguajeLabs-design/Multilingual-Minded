@@ -128,6 +128,58 @@ export const FINDINGS: Finding[] = [
     ],
   },
   {
+    title: "Language learners can be spotted late, or missed.",
+    text: "One US study found language-minority children under-identified in kindergarten and grade 1, then over-identified by grade 3. Another found them less likely to be identified at all. A third found over-representation only among current English learners in secondary school. The patterns differ, but all three show that language status shapes who gets support, so it can’t stand in for need.",
+    label: "Direct",
+    qualifier: "US data",
+    links: [
+      { title: "Samson & Lesaux 2009", url: "https://doi.org/10.1177/0022219408326221" },
+      { title: "Morgan et al. 2015", url: "https://doi.org/10.3102/0013189X15591157" },
+      { title: "Umansky, Thompson & Díaz 2017", url: "https://doi.org/10.1177/0014402917707470" },
+    ],
+  },
+  {
+    title: "Don’t wait for English before teaching early reading.",
+    text: "With early screening and support, children learning English matched or passed their English-speaking peers on early reading by grade 2. A review of trials found explicit teaching of sounds and letters worked well for English learners at risk in kindergarten and grade 1.",
+    label: "Direct",
+    qualifier: "Grades K–2",
+    links: [
+      { title: "Lesaux & Siegel 2003", url: "https://doi.org/10.1037/0012-1649.39.6.1005" },
+      { title: "Richards-Tutor et al. 2016", url: "https://exceptionalchildren.org/journal/effectiveness-reading-interventions-english-learners" },
+    ],
+  },
+  {
+    title: "A short daily vocabulary routine helped English learners with learning disabilities.",
+    text: "About 15 minutes a day of interactive word teaching helped grade 6 students with learning disabilities learn and keep academic words. Results were similar for English learners and native English speakers.",
+    label: "Direct",
+    qualifier: "Grade 6",
+    links: [{ title: "O’Connor et al. 2019", url: "https://escholarship.org/uc/item/1dk0q4j3" }],
+  },
+  {
+    title: "Some families are still told to drop a language.",
+    text: "In interviews, four families of autistic children were told at diagnosis to use only one language, and seven got no advice. The authors call for training so practitioners, teachers included, stop giving one-language-only advice.",
+    label: "Direct",
+    qualifier: "Qualitative",
+    links: [{ title: "Howard, Gibson & Katsos 2021", url: "https://doi.org/10.1007/s10803-020-04528-x" }],
+  },
+  {
+    title: "Check English language skill before reading behaviour as attention.",
+    text: "In parent reports for 394 UK primary children, stronger English language skill went with lower ADHD-related behaviour ratings. It is one study and does not show cause, but it is a reason to check the language load first.",
+    label: "Indirect",
+    qualifier: "Parent reports",
+    links: [{ title: "Sharma, Katsos & Gibson 2022", url: "https://doi.org/10.1017/S0142716422000108" }],
+  },
+  {
+    title: "Plan for language and access together, not separately.",
+    text: "TrUDL joins translanguaging (using all a learner’s languages) with Universal Design for Learning, so lessons are planned for both from the start.",
+    label: "Guidance",
+    qualifier: "Not trial-tested",
+    links: [
+      { title: "Cioè-Peña 2021", url: "https://doi.org/10.1002/tesq.3074" },
+      { title: "Padía, Cioè-Peña & Phuong 2024", url: "https://doi.org/10.1080/00405841.2024.2355843" },
+    ],
+  },
+  {
     title: "A model of shared planning.",
     text: "At the International School of Beijing, EAL, learning support and speech-language staff trialled a collaborative support plan through MLRC action research.",
     label: "Illustrative",

@@ -1,18 +1,14 @@
+import { HeartHandshake } from "lucide-react";
+import { PageHero } from "./Visuals";
 export function About() {
   return (
     <section className="workspace container">
-      <div className="page-intro about-intro">
-        <h1>
-          Many languages.
-          <br />
-          Different minds.
-          <br />
-          Learning together.
-        </h1>
-        <p>Where EAL and learning support meet.</p>
-      </div>
+      <PageHero
+        icon={HeartHandshake}
+        title="About Multilingual Minded"
+        desc="Many languages. Different minds. Learning together. Where EAL and learning support meet."
+      />
       <article className="reading-column">
-        <h2>About Multilingual Minded</h2>
         <p>
           Multilingual Minded began with a question from nearly 20 years of
           classroom experience: how can EAL and learning support teachers learn

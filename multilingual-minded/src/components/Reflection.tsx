@@ -5,6 +5,28 @@ import type { Profile, SavedState } from "../data/types";
 import { reflectionText } from "../lib/state";
 import { Button } from "./ui/button";
 import { StorageNotice } from "./StorageNotice";
+import { IconBadge } from "./Visuals";
+import {
+  Ear as GEar,
+  Languages as GLang,
+  ListChecks as GList,
+  Search as GSearch,
+  Sparkles,
+  Star,
+  Target,
+  Users as GUsers,
+  type LucideIcon,
+} from "lucide-react";
+const GROUP_ICONS: Record<string, LucideIcon> = {
+  "Start with strengths": Star,
+  "Check access": GEar,
+  "Understand the task": GSearch,
+  "Review access together": GList,
+  "Keep the goal visible": Target,
+  "Listen to the learner and family": GUsers,
+  "Understand the language context": GLang,
+};
+
 export function Reflection({
   state,
   update,
@@ -166,7 +188,10 @@ export function Reflection({
           <div>
             {[...new Set(QUESTIONS.map((q) => q.group))].map((group) => (
               <fieldset className="question-group" key={group}>
-                <legend>{group}</legend>
+                <legend>
+                  <IconBadge icon={GROUP_ICONS[group] || Sparkles} size={16} />
+                  {group}
+                </legend>
                 {QUESTIONS.filter((q) => q.group === group).map((q) => (
                   <div className="question" key={q.id}>
                     <p id={`question-${q.id}`}>

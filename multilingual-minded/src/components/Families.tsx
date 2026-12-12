@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Copy } from "lucide-react";
+import { Ban, Copy, House, Quote } from "lucide-react";
+import { IconBadge, PageHero } from "./Visuals";
 import { FAMILY_TRANSLATIONS } from "../data/familyTranslations";
 import { Button } from "./ui/button";
 export function Families({ copy }: { copy: (s: string) => void }) {
@@ -7,13 +8,12 @@ export function Families({ copy }: { copy: (s: string) => void }) {
     useState<keyof typeof FAMILY_TRANSLATIONS>("en");
   return (
     <section className="workspace container">
-      <div className="page-intro">
-        <h1>Prepare a family conversation</h1>
-        <p>
-          Begin with strengths. Describe a moment and invite another
-          perspective.
-        </p>
-      </div>
+      <PageHero
+        icon={House}
+        tone="eal"
+        title="Prepare a family conversation"
+        desc="Begin with strengths. Describe a moment and invite another perspective."
+      />
       <p>
         Ask which language and interpretation support the family prefers. Ask
         the learner directly in their preferred mode too; either may decline
@@ -37,10 +37,12 @@ export function Families({ copy }: { copy: (s: string) => void }) {
       </div>
       <div className="content-grid" lang={language} aria-live="polite">
         {FAMILY_TRANSLATIONS[language].map((f) => (
-          <article className="plain-card" key={f.title}>
+          <article className="plain-card family-card" key={f.title}>
+            <IconBadge icon={Quote} tone="eal" />
             <h2>{f.title}</h2>
             <blockquote>{f.say}</blockquote>
-            <p className="small-note">
+            <p className="small-note avoid-note">
+              <Ban size={15} aria-hidden="true" />
               {language === "en"
                 ? "Avoid"
                 : language === "ko"

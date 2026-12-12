@@ -1,4 +1,31 @@
 import { useState } from "react";
+import {
+  ChartColumn,
+  Clock,
+  ClipboardList,
+  GraduationCap,
+  House,
+  ListChecks,
+  MessageSquare,
+  Search,
+  Shapes,
+  Tag,
+  Volume2,
+  type LucideIcon,
+} from "lucide-react";
+import { IconBadge, PageHero, VennMark } from "./Visuals";
+const PRIMER_ICONS: Record<string, LucideIcon> = {
+  "wida-levels": ChartColumn,
+  "task-language": Search,
+  "scores-profile": ClipboardList,
+  "home-languages": House,
+  "time-opportunity": Clock,
+  "executive-function": ListChecks,
+  "sensory-load": Volume2,
+  aac: MessageSquare,
+  udl: Shapes,
+  labels: Tag,
+};
 import { PRIMERS } from "../data/primers";
 import { useLens, LensSwitch, type Lens } from "./Lens";
 import { EvidenceChip, EvidenceGuide } from "./Evidence";
@@ -8,6 +35,7 @@ export function Learn() {
   const track = (v: "eal" | "learning") => (
     <section className={`primer-track ${v}`} key={v}>
       <div className="track-heading">
+        <VennMark size={20} />
         <h2>
           {v === "eal"
             ? "Multilingual learning basics"
@@ -22,8 +50,11 @@ export function Learn() {
       {PRIMERS.filter((p) => p.track === v).map((p) => (
         <details className="primer" key={p.id}>
           <summary>
-            {p.title}
-            <span>5-minute planning read</span>
+            <IconBadge icon={PRIMER_ICONS[p.id] || GraduationCap} tone={v} />
+            <span className="primer-summary-text">
+              {p.title}
+              <span>5-minute planning read</span>
+            </span>
           </summary>
           <div>
             {p.evidence.map((e) => (
@@ -58,10 +89,11 @@ export function Learn() {
   );
   return (
     <section className="workspace container">
-      <div className="page-intro">
-        <h1>Learn from the other perspective</h1>
-        <p>Short readings to use with a real lesson and a colleague.</p>
-      </div>
+      <PageHero
+        icon={GraduationCap}
+        title="Learn from the other perspective"
+        desc="Short readings to use with a real lesson and a colleague."
+      />
       <LensSwitch />
       <div className={`primer-tracks ${lens === "both" ? "both" : ""}`}>
         {lens === "both" ? (

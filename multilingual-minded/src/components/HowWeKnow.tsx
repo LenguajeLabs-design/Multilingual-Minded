@@ -1,27 +1,48 @@
 import { SOURCES } from "../data/content";
 import { FINDINGS, MISSING_VOICES } from "../data/research";
 import { EvidenceChip, EvidenceGuide } from "./Evidence";
+import { IconBadge, PageHero, type Tone } from "./Visuals";
+import {
+  BookMarked,
+  Compass,
+  House,
+  Languages,
+  MessagesSquare,
+  Microscope,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 export const LAST_REVIEWED = "December 2026";
 
-const SUMMARY: { title: string; text: string }[] = [
+const SUMMARY: { title: string; text: string; icon: LucideIcon; tone: Tone }[] = [
   {
+    icon: Languages,
+    tone: "eal",
     title: "Take language history seriously.",
     text: "A low English score describes one task in one language. Before you interpret a difficulty, ask about exposure, schooling and chances to use each language. Compare like with like; a shared home language alone is not enough.",
   },
   {
+    icon: House,
+    tone: "eal",
     title: "Keep family languages available.",
     text: "Research with autistic children shows no harm from using more than one language. That is a reason not to impose English-only routines. It does not prescribe how much of each language to use.",
   },
   {
+    icon: Compass,
+    tone: "both",
     title: "Teach the language and keep the thinking demanding.",
     text: "Name the content goal and the language students need. Model one example, teach a few useful words repeatedly, rehearse, then apply the same language to a new task.",
   },
   {
+    icon: MessagesSquare,
+    tone: "learning",
     title: "Separate access from learning.",
     text: "Let the learning goal decide what counts as a response. Keep the learner’s own way of communicating available all lesson. Quiet sitting or a fast transition is not evidence of understanding.",
   },
   {
+    icon: Users,
+    tone: "both",
     title: "Plan together without treating roles as the same.",
     text: "EAL explains language demands and opportunity to learn. Learning support identifies access barriers. The classroom teacher brings the curriculum, and the learner and family bring what they know. Agree one goal, one access change, one language support and a review date.",
   },
@@ -44,21 +65,22 @@ export function HowWeKnow() {
   );
   return (
     <section className="workspace container">
-      <div className="page-intro">
-        <h1>How we know</h1>
-        <p>
-          What the research says, how strong it is, and what it can’t tell us
-          yet. Last reviewed: {LAST_REVIEWED}.
-        </p>
-      </div>
-      <article className="reading-column">
-        <h2>In short</h2>
+      <PageHero
+        icon={Microscope}
+        tone="learning"
+        title="How we know"
+        desc={`What the research says, how strong it is, and what it can’t tell us yet. Last reviewed: ${LAST_REVIEWED}.`}
+      />
+      <h2>In short</h2>
+      <div className="summary-grid">
         {SUMMARY.map((p) => (
-          <p key={p.title}>
-            <strong>{p.title}</strong> {p.text}
-          </p>
+          <article className={`summary-card tone-${p.tone}`} key={p.title}>
+            <IconBadge icon={p.icon} tone={p.tone} size={20} />
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
         ))}
-      </article>
+      </div>
       <EvidenceGuide />
       <h2>What the research says</h2>
       <div className="research-list">
@@ -99,9 +121,14 @@ export function HowWeKnow() {
           Strategy cards link to the sources that inform them. That does not
           mean a study tested the strategy itself.
         </p>
-        <h3>Research</h3>
+        <h3 className="icon-heading">
+          <IconBadge icon={Microscope} tone="learning" size={16} /> Research
+        </h3>
         {list(research)}
-        <h3>Professional guidance</h3>
+        <h3 className="icon-heading">
+          <IconBadge icon={BookMarked} tone="eal" size={16} /> Professional
+          guidance
+        </h3>
         {list(guidance)}
         <p>
           Know a source we should read?{" "}

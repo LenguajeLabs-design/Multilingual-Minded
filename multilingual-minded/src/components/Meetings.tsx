@@ -4,6 +4,7 @@ import { SITUATIONS } from "../data/situations";
 import { meetingText, type Meeting, type useMeetings } from "../lib/meetings";
 import { Drawer } from "./Drawer";
 import { Button } from "./ui/button";
+import { VennMark } from "./Visuals";
 const titles = [
   "Learner strengths",
   "Shared learning goal",
@@ -71,6 +72,9 @@ export function Meetings({
   return (
     <div className="meetings-workspace">
       <div className="meeting-launch">
+        <div className="meeting-art" aria-hidden="true">
+          <VennMark size={40} />
+        </div>
         <div>
           <h2>Make a shared plan</h2>
           <p>

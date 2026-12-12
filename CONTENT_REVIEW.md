@@ -305,3 +305,12 @@ The English, Simplified Chinese and Korean versions in `multilingual-minded/src/
 ## Source verification, 12 December 2026
 
 Publisher/institutional pages were checked for Appendix A citations. Gilhuber, Nair, Kuster, Vembye, Köder, Kim, Howard and MLRC metadata/descriptions resolved; Köder cohort size and Kim’s non-significant overall result were checked in the publisher text. Peña, Barragan and Hunt citation metadata were confirmed through indexed/linked publication records where direct DOI pages restricted access. This is a source check, not a new systematic review or specialist validation. WIDA, Bell, CAST and ASHA guidance was consulted for the primers. No unverified Lim citation or private ChatGPT link is published.
+
+## New family conversation starters (12 December 2026)
+
+Four starters were added in English, Simplified Chinese and Korean. The Chinese and Korean versions need a native-speaker check before wider use.
+
+- [ ] Ask about reading and stories at home
+- [ ] Ask what helps at home
+- [ ] Make room for questions and worries
+- [ ] Agree how to stay in touch

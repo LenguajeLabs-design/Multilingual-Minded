@@ -34,6 +34,8 @@ import { StorageNotice } from "./components/StorageNotice";
 import { Families } from "./components/Families";
 import { About } from "./components/About";
 import { HowWeKnow } from "./components/HowWeKnow";
+import { PageHero, VennMark } from "./components/Visuals";
+import { Lightbulb as HeroLightbulb, Users as HeroUsers } from "lucide-react";
 import { Learn } from "./components/Learn";
 import { Meetings } from "./components/Meetings";
 import { useMeetings } from "./lib/meetings";
@@ -259,10 +261,11 @@ function Application() {
     );
   }
   const heading = (title: string, desc: string) => (
-    <div className="page-intro">
-      <h1>{title}</h1>
-      <p>{desc}</p>
-    </div>
+    <PageHero
+      icon={title === "Plan together" ? HeroUsers : HeroLightbulb}
+      title={title}
+      desc={desc}
+    />
   );
   let page: ReactNode;
   if (displayPage === "/")
@@ -493,7 +496,7 @@ function Application() {
               }}
             >
               <span className="small-mark" aria-hidden="true">
-                <Languages size={20} />
+                <VennMark size={22} />
               </span>
               <span>Multilingual Minded</span>
             </a>
@@ -526,6 +529,7 @@ function Application() {
           {page}
         </main>
         <footer className="site-footer container">
+          <VennMark size={18} />
           <a
             href="#/about"
             onClick={(e) => {

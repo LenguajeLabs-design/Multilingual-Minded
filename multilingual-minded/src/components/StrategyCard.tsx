@@ -1,4 +1,5 @@
-import { Bookmark, Check, ChevronRight, Lightbulb } from "lucide-react";
+import { Bookmark, Check, ChevronRight } from "lucide-react";
+import { IconBadge, NEED_VISUAL } from "./Visuals";
 import { NEEDS, STATUSES } from "../data/content";
 import type { Strategy, Status } from "../data/types";
 import { Button } from "./ui/button";
@@ -44,7 +45,11 @@ export function StrategyCard({
       }}
     >
       <div className="card-top">
-        <Lightbulb size={20} />
+        <IconBadge
+          icon={NEED_VISUAL[s.needs[0]].icon}
+          tone={NEED_VISUAL[s.needs[0]].tone}
+          size={20}
+        />
         <Button
           variant="ghost"
           className="save-idea"
@@ -68,7 +73,7 @@ export function StrategyCard({
       </div>
       <div className="tags">
         {s.needs.map((n) => (
-          <span className="tag" key={n}>
+          <span className={`tag tone-${NEED_VISUAL[n].tone}`} key={n}>
             {NEEDS.find((x) => x.id === n)?.label}
           </span>
         ))}

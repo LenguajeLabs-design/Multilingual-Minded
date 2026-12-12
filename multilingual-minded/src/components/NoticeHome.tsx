@@ -20,6 +20,8 @@ import { SITUATIONS } from "../data/situations";
 import { STRATEGIES } from "../data/strategies";
 import { LensBlocks, LensSwitch } from "./Lens";
 import { Splash } from "./Splash";
+import { IconBadge, NEED_VISUAL } from "./Visuals";
+import { Eye, House as FamilyIcon, Lightbulb } from "lucide-react";
 export const situationIcons = [
   Waypoints,
   Ear,
@@ -257,7 +259,9 @@ export function NoticeHome({
         />
         <div className="notice-detail">
           <div>
-            <h3>Try first</h3>
+            <h3 className="icon-heading">
+              <IconBadge icon={Lightbulb} size={16} /> Try first
+            </h3>
             {situation.strategies.slice(0, 3).map((id) => {
               const s = STRATEGIES.find((s) => s.id === id)!;
               return (
@@ -266,6 +270,11 @@ export function NoticeHome({
                   key={id}
                   onClick={() => onStrategy(id)}
                 >
+                  <IconBadge
+                    icon={NEED_VISUAL[s.needs[0]].icon}
+                    tone={NEED_VISUAL[s.needs[0]].tone}
+                    size={16}
+                  />
                   <span>{s.title}</span>
                   <span className="badge">{s.time}</span>
                   <ArrowRight size={18} />
@@ -284,13 +293,20 @@ export function NoticeHome({
             </button>
           </div>
           <div className="notice-observe">
-            <h3>Watch for</h3>
+            <h3 className="icon-heading">
+              <IconBadge icon={Eye} size={16} /> Watch for
+            </h3>
             <ul>
               <li>{situation.watch}</li>
               <li>Ask what felt easier and what still needs teaching.</li>
             </ul>
-            <h3>Ask the family</h3>
-            <p>{situation.family}</p>
+            <div className="family-ask">
+              <h3 className="icon-heading">
+                <IconBadge icon={FamilyIcon} tone="eal" size={16} /> Ask the
+                family
+              </h3>
+              <p>{situation.family}</p>
+            </div>
           </div>
         </div>
       </div>

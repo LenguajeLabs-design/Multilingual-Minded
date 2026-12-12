@@ -28,7 +28,7 @@ export function EvidenceChip({ label }: { label: Evidence }) {
   return (
     <span
       ref={ref}
-      className="evidence-chip"
+      className={`evidence-chip ev-${label.toLowerCase()}`}
       tabIndex={0}
       aria-label={`${label}: ${EVIDENCE[label]}`}
       aria-describedby={open ? id : undefined}

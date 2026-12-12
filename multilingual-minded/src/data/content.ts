@@ -334,14 +334,34 @@ export const FAMILY = [
     avoid: "Treating English proficiency as a measure of overall ability.",
   },
   {
+    title: "Ask about reading and stories at home",
+    say: "Does your child read, write or listen to stories in another language? What feels easy for them, and what feels harder?",
+    avoid: "Assuming a difficulty in English means the same difficulty in every language.",
+  },
+  {
+    title: "Ask what helps at home",
+    say: "What helps your child settle, focus or feel calm at home? Is there anything we could try at school too?",
+    avoid: "Assuming that what works at school will work at home, or the other way round.",
+  },
+  {
     title: "Describe a moment, invite a perspective",
     say: "During __, we noticed __. We tried __, and this is what changed. Does this sound familiar, or is it different at home?",
     avoid: "Turning one classroom observation into a label or a conclusion.",
   },
   {
+    title: "Make room for questions and worries",
+    say: "Is there anything about school that worries you or your child? What would you like us to understand better?",
+    avoid: "Filling the meeting with school updates and leaving no time for the family.",
+  },
+  {
     title: "Agree one small next step",
     say: "We would like to try __ and review it together on __. What would be useful for us to know? What questions would you like us to discuss?",
     avoid: "Asking the family to stop using their home language.",
+  },
+  {
+    title: "Agree how to stay in touch",
+    say: "How would you like us to stay in touch, and in which language? Would an interpreter be helpful next time?",
+    avoid: "Asking the child to interpret for the family.",
   },
 ];
 export const PROMPTS = [

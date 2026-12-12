@@ -2,3 +2,7 @@
 node_modules/
 dist/
 *.tsbuildinfo
+# Private working documents never belong in the repo
+*.docx
+*review*.docx
+evidence-matrix*

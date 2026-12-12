@@ -30,23 +30,23 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Read a description of language, not ability",
-        text: "A proficiency level helps you plan language support. It does not describe intelligence, subject knowledge or an overall learning profile. Look at the relevant language domain and grade band with the EAL teacher, rather than turning one overall level into a ceiling.",
+        text: "A WIDA level describes a learner’s English, not their ability. It says nothing about intelligence, subject knowledge or how they learn. Check the level for the skill you need, such as reading or speaking, with the EAL teacher. Don’t treat one overall level as a ceiling.",
       },
       {
         title: "Start with what the learner can do",
-        text: "Use the WIDA Can Do Descriptors to discuss a real lesson. At levels 2–3, possibilities vary by domain and age. Examples below are planning adaptations, not a checklist of what every learner at a level must do. Choose the descriptors that fit the learner and task.",
+        text: "WIDA’s Can Do Descriptors list what learners can do with English at each level. At levels 2–3, this varies by skill and by age. Use them to talk about a real lesson, not as a checklist every learner must match.",
       },
       {
         title: "Use a specific grade-band example",
-        text: "In WIDA’s Grades 4–5 Recount writing examples, Level 2 includes listing procedural steps; Level 3 includes using key words for main ideas and concrete details. These are end-of-level illustrations, not an overall learner profile. In a fictional science task, a teacher might model listing investigation steps, then help expand an observation with a useful detail.",
+        text: "WIDA’s Grades 4–5 recount writing examples: at Level 2, learners can list the steps of a procedure. At Level 3, they can use key words for main ideas and add concrete details. These describe the end of each level, not one learner. In a fictional science task, you might model listing the investigation steps, then help add one useful detail.",
       },
       {
         title: "Make an idea visible before judging its English",
-        text: "Fictional Grade 4 science example: a learner labels a diagram with familiar words and images, then builds a short explanation using a model. Ask what this reveals about the idea, which English choices need teaching and which response demands can change.",
+        text: "Fictional Grade 4 science example: a learner labels a diagram with familiar words and pictures, then builds a short explanation from a model. Ask three questions. What does this show about the idea? Which English needs teaching? Which part of the response could change?",
       },
       {
         title: "Plan the next language step together",
-        text: "An EAL colleague can help select a useful language move, such as explaining a cause. Keep the conceptual goal visible, model the needed words and provide accessible rehearsal. Review the actual response with the learner; avoid assuming that a level prescribes one support.",
+        text: "An EAL colleague can help you choose one useful language move, such as explaining a cause. Keep the science goal visible. Model the words and give the learner a low-pressure chance to rehearse. Then look at what the learner actually produced. A level does not prescribe one support.",
       },
     ],
     tryThis:
@@ -66,23 +66,22 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Read the instruction as a learner",
-        text: "A task carries language before any response begins. Notice verbs such as compare or justify, references such as this one, and assumptions about topic knowledge. Say the action plainly while keeping an important academic term and teaching what it means.",
+        text: "Every task asks for language before the learner even starts. Look for verbs such as compare or justify, words like “this one” that point somewhere, and topic knowledge you assume. Say the action plainly. Keep the important academic word and teach what it means.",
       },
       {
         title: "Look at the language of the answer",
-        text: "Knowing a topic and composing the expected response make different demands. Decide whether learners need to describe, explain a relationship or support a claim. Model how the language expresses the thinking, rather than handing out a starter without discussing its meaning.",
+        text: "Knowing the topic is different from writing the expected answer. Decide what the answer must do: describe, explain a link, or support a claim. Model how the language shows that thinking. Don’t hand out a sentence starter without talking about what it means.",
       },
       {
         title: "Try one change in a real lesson",
-        text: "Fictional Grade 7 geography example: the teacher models a comparison of two settlements, naming the shared feature and one difference. Learners plan with a map, any useful language and an optional word bank before constructing their own comparison.",
+        text: "Fictional Grade 7 geography example: the teacher models comparing two settlements, naming one thing they share and one difference. Learners plan with a map, any language that helps and an optional word bank. Then they write their own comparison.",
       },
       {
         title: "Check the goal and the support separately",
-        text: "Ask whether the learner can show the comparison and whether the language support was understood. A clear first action is useful information, but beginning a task does not establish that the whole demand is accessible. Keep looking at the reasoning the lesson is teaching.",
+        text: "Check two things separately: can the learner show the comparison, and did they understand the support? A quick start is worth noticing, but it doesn’t prove the whole task is accessible. Keep watching the thinking the lesson is teaching.",
       },
     ],
-    tryThis:
-      "Underline instruction verbs and response language in one task. Model one decision and leave a short reference available.",
+    tryThis: "In one task, underline the instruction verbs and the language the answer needs. Model one choice and leave a short reminder in view.",
     ask: "Which words and sentence patterns are part of the learning goal, and which are hidden barriers?",
     source: wida,
     evidence: ["Guidance"],
@@ -95,19 +94,19 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Separate the questions",
-        text: "An English result addresses particular language demands under particular conditions. It cannot describe everything a learner knows or explain why a task is hard. Plan language teaching and access together while the team gathers a fuller picture.",
+        text: "An English score shows how a learner handled certain language, on certain tasks, on one occasion. It can’t show everything they know or explain why a task is hard. Keep planning language teaching and access while the team gathers more information.",
       },
       {
         title: "Compare opportunities with care",
-        text: "Consider the actual teaching, familiarity with the task, schooling and literacy experience. If the team compares peers, similar exposure and opportunities matter. Differences still need interpretation; one comparison should not decide the explanation.",
+        text: "Look at what was taught, how familiar the task was, and the learner’s schooling and reading experience. If you compare with other learners, choose ones with similar exposure and opportunities. Even then, differences need interpreting. One comparison should not settle the explanation.",
       },
       {
         title: "Gather descriptive examples",
-        text: "Fictional Grade 6 mathematics example: a learner explains a pattern through objects but needs help interpreting the written question. The team records the task, cue and response, then plans both mathematical challenge and explicit task-language teaching.",
+        text: "Fictional Grade 6 maths example: a learner explains a pattern using objects but struggles with the written question. The team writes down the task, the support and the response. Then they plan both the maths challenge and explicit teaching of the question language.",
       },
       {
         title: "Use qualified interpretation",
-        text: "Bring concerns through school processes and involve appropriately qualified colleagues. Classroom response to support informs the next lesson; it cannot diagnose or rule out disability. A strength in one language also does not rule out a learning or communication need.",
+        text: "Raise concerns through your school’s process and involve qualified colleagues. How a learner responds to classroom support helps you plan the next lesson. It cannot diagnose a disability or rule one out. Doing well in one language doesn’t rule out a learning or communication need either.",
       },
     ],
     tryThis:
@@ -124,19 +123,19 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Invite, rather than prescribe",
-        text: "Ask which languages and modes help the learner think, connect and communicate. The useful choice may change with the topic and audience. Avoid assuming language use from a label or asking the family to replace a home language with English.",
+        text: "Ask which languages and ways of communicating help the learner think and connect. The best choice may change with the topic and the audience. Don’t assume from a label. Never ask a family to replace their home language with English.",
       },
       {
         title: "Separate planning from the final audience",
-        text: "Notes, discussion, sketches and familiar-language resources can help make ideas available for a task. Then explicitly teach language for the intended audience. Keep the original thinking in view while building the next version.",
+        text: "Notes, talk, sketches and home-language resources help learners get their ideas down. Then teach the English needed for the final audience. Keep the original thinking in view while building the English version.",
       },
       {
         title: "Try an accessible planning route",
-        text: "Fictional Grade 5 history example: a learner plans a sequence with bilingual notes and pictures, then works with a model to explain a cause for the class audience. The teacher checks the historical reasoning alongside the language being taught.",
+        text: "Fictional Grade 5 history example: a learner plans a sequence of events with bilingual notes and pictures. Then, using a model, they explain one cause to the class. The teacher checks both the history thinking and the English being taught.",
       },
       {
         title: "Ask whose resources are available",
-        text: "A learner should not have to act as an interpreter for a sensitive family meeting. Ask about interpretation support and use school processes. Invite family knowledge without assuming the family can provide teaching or translation at home.",
+        text: "A learner should never interpret at a sensitive family meeting. Ask about interpreter support and use your school’s process. Welcome what families know, but don’t assume they can teach or translate at home.",
       },
     ],
     tryThis:
@@ -153,23 +152,22 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Ask what has been taught",
-        text: "Before interpreting a difficulty, make the lesson demand and the teaching visible. Familiarity with a task, access to instruction and literacy experience shape what a response can show. Avoid treating time in an English-medium school as a complete account of opportunity.",
+        text: "Before reading meaning into a difficulty, look at what the lesson asked for and what was actually taught. Task familiarity, access to teaching and reading experience all shape what a learner can show. Time in an English-medium school is only part of the picture.",
       },
       {
         title: "Ask about schooling without requiring a personal history",
-        text: "Invite relevant information about experiences and resources in a respectful conversation. Learners and families may decline sensitive questions. Record the classroom implications and supports rather than detailed personal or health information.",
+        text: "Ask about past schooling in a respectful conversation, and only ask what is relevant. Learners and families can decline sensitive questions. Write down what it means for the classroom and the support, not personal or health details.",
       },
       {
         title: "Look across accessible contexts",
-        text: "Fictional Grade 8 science example: a learner explains a familiar process in discussion but finds an unfamiliar written report difficult. Colleagues compare the topic, language, prior modelling and response demands before agreeing the next support.",
+        text: "Fictional Grade 8 science example: a learner explains a familiar process well in discussion but struggles with an unfamiliar written report. Colleagues compare the topic, the language, the modelling given and what the response asked for. Then they agree the next support.",
       },
       {
         title: "Support now and review together",
-        text: "Agree one language support, one access change and a review date. Check that each support was understood and actually available. Never wait a fixed number of weeks before discussing a concern through school processes.",
+        text: "Agree one language support, one access change and a review date. Check that each support was understood and actually available to use. Never wait a set number of weeks before raising a concern through your school’s process.",
       },
     ],
-    tryThis:
-      "For one task, record the demand, teaching offered and response mode. Ask what opportunity to learn is still missing.",
+    tryThis: "For one task, note what it asked for, what teaching was given and how the learner responded. Ask what they haven’t yet had a fair chance to learn.",
     ask: "What has the learner had a fair opportunity to learn or use, and what needs explicit teaching now?",
     source: bell,
     evidence: ["Guidance"],
@@ -182,24 +180,24 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Look at the sequence in the task",
-        text: "Starting, choosing materials, keeping steps in mind and returning after an interruption are distinct classroom demands. Describe the demand you can observe instead of assigning a cause from one difficult lesson.",
+        text: "Executive function means the skills of planning, starting, keeping steps in mind and switching between tasks. In class, these are separate demands: getting started, choosing materials, remembering steps and coming back after an interruption. Describe the demand you see. Don’t decide on a cause from one hard lesson.",
       },
       {
         title: "Keep the goal while making the route visible",
-        text: "Offer a short sequence, a worked example or a first-action cue. Check that it means something to the learner. An extra checklist can itself add demand, so ask whether it is useful and change or fade it together.",
+        text: "Offer a short list of steps, a worked example or a cue for the first action. Check that it makes sense to the learner. A checklist can add work too, so ask whether it helps. Change it or fade it together.",
       },
       {
         title: "Try a visible reference",
-        text: "Fictional Grade 7 science example: the teacher keeps the full investigation goal visible and models locating the first material. A three-step reference remains in reach while the learner decides which cue to use.",
+        text: "Fictional Grade 7 science example: the teacher keeps the whole investigation goal visible and models finding the first material. A three-step reminder stays within reach, and the learner decides which cue to use.",
       },
       {
         title: "Review more than task starting",
-        text: "Notice the reasoning, participation and use of support after the first action. Ask which part became easier and which learning goal still needs teaching. Treat the result as information for planning, not an assessment of a diagnosis.",
+        text: "Look beyond whether the learner got started. Notice their thinking, participation and use of the support after the first step. Ask which part got easier and what still needs teaching. Use what you see to plan, not to judge a diagnosis.",
       },
     ],
     tryThis:
       "Choose one task demand and offer one visible cue. Ask the learner whether to keep, change or remove it.",
-    ask: "Which demand is blocking access here, and how can we make the next action visible without reducing the goal?",
+    ask: "Which demand is getting in the way, and how can we show the next step without lowering the goal?",
     source: cast,
     evidence: ["Guidance"],
     reviewStatus: "draft",
@@ -211,19 +209,19 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Ask about this space",
-        text: "Noise, light, crowded displays and movement can be relevant to access. Do not assume what someone needs from a label. Ask the learner in their preferred mode which part of the environment helps or makes participation harder.",
+        text: "Noise, light, busy displays and movement can all affect access. Don’t assume what someone needs from a label. Ask the learner, in the way they communicate best, what in the room helps or gets in the way.",
       },
       {
         title: "Offer an ordinary choice",
-        text: "A quieter seat or a less cluttered reference can be offered voluntarily. Support should not be earned through compliance or depend on naming an emotion. Keep instruction, communication and peer participation accessible in the alternative space.",
+        text: "Offer a quieter seat or a less cluttered reference as a normal choice. Learners should never have to earn support, or name an emotion to get it. In the quieter space, keep teaching, communication and contact with peers available.",
       },
       {
         title: "Change one condition together",
-        text: "Fictional Grade 6 English example: a learner chooses a quieter seat with the same text and an agreed partner check-in. The teacher makes the explanation available there too rather than moving the learner away from the lesson.",
+        text: "Fictional Grade 6 English example: a learner chooses a quieter seat, with the same text and an agreed partner check-in. The teacher brings the explanation to them instead of moving them away from the lesson.",
       },
       {
         title: "Review comfort and learning separately",
-        text: "Ask whether the change feels helpful and whether it creates another barrier. A comfortable option may still need better access to the content; finishing work does not establish comfort. Review both with the learner.",
+        text: "Ask whether the change feels better, and whether it creates a new barrier. A comfortable seat may still need better access to the content. Finishing the work doesn’t prove the learner felt comfortable. Review both with the learner.",
       },
     ],
     tryThis:
@@ -240,19 +238,19 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Recognize the learner’s established system",
-        text: "AAC can include gestures, signs, boards and speech-generating devices. Learn how the learner already communicates with qualified colleagues and the learner themselves. Do not replace an established system with a new symbol because it looks simpler to an adult.",
+        text: "AAC (augmentative and alternative communication) means ways of communicating beyond speech, such as gestures, signs, picture boards and speech-generating devices. Learn how the learner already communicates, from them and from qualified colleagues. Don’t swap their system for a new symbol because it looks simpler to you.",
       },
       {
         title: "Keep it available for the whole lesson",
-        text: "Communication is needed for asking, refusing, pausing and joining as well as answering the teacher. Keep the learner’s AAC or established communication system available throughout the lesson. Speech should never be a condition of inclusion.",
+        text: "Learners need to communicate to ask, refuse, pause and join in, not just to answer. Keep their AAC or usual way of communicating available for the whole lesson. Speech must never be a condition for taking part.",
       },
       {
         title: "Offer a demanding idea in an accessible mode",
-        text: "Fictional Grade 4 science example: the learner selects a detail and uses their established communication system to explain why it supports an idea. Selecting a card alone does not reveal the reasoning, so offer an accessible follow-up.",
+        text: "Fictional Grade 4 science example: the learner picks a detail and uses their communication system to explain why it supports an idea. Picking a card alone doesn’t show their reasoning, so give them an accessible way to follow up.",
       },
       {
         title: "Plan access with the right people",
-        text: "Ask how to make the task’s vocabulary and turn-taking accessible without changing the learner’s system on your own. Follow the learner’s communication preferences and specialist guidance. Review participation and the learning goal separately.",
+        text: "Ask how to make the task’s vocabulary and turn-taking accessible, but don’t change the learner’s system on your own. Follow the learner’s preferences and specialist advice. Review participation and the learning goal separately.",
       },
     ],
     tryThis:
@@ -272,19 +270,19 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Start with meaningful participation",
-        text: "CAST UDL 3.0 invites teachers to plan options for engagement, representation, and action and expression. Use the framework to examine the lesson and environment, rather than expecting one design to suit every learner.",
+        text: "Universal Design for Learning (UDL) is a framework for planning lessons that work for a wide range of learners. CAST’s UDL 3.0 asks you to plan options for engagement, for how information is shown and for how learners respond. Use it to look at the lesson and the room. No single design suits everyone.",
       },
       {
         title: "Name the goal before changing the route",
-        text: "Choose what the task should reveal. When the goal allows, vary how information is presented or how a response is made. If reading, speech or writing is the skill being taught, teach and assess it separately instead of assuming another format measures that skill.",
+        text: "Decide what the task should show. When the goal allows, vary how information is presented or how learners respond. If reading, speaking or writing is the skill you’re teaching, teach and assess it directly. Another format doesn’t measure that skill.",
       },
       {
         title: "Offer a small, usable choice",
-        text: "Fictional Grade 6 geography example: learners can examine a map alongside an accessible explanation, then show a settlement pattern through annotation and an explanation in their preferred mode. The reasoning remains central.",
+        text: "Fictional Grade 6 geography example: learners study a map alongside an accessible explanation. They show a settlement pattern by annotating the map and explaining in their preferred way. The thinking stays at the centre.",
       },
       {
         title: "Review the design with the learner",
-        text: "Ask what felt useful, tiring or conspicuous. Keep the useful option available and revise the barrier. A framework is guidance for design; it does not guarantee that a particular classroom adaptation will help every learner.",
+        text: "Ask the learner what felt useful, tiring or too noticeable. Keep the useful option and fix the barrier. UDL is design guidance. It doesn’t guarantee that any one change will help every learner.",
       },
     ],
     tryThis:
@@ -301,19 +299,19 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Describe the context first",
-        text: "A label does not choose a classroom strategy. Begin with a specific task and the learner’s account. Look at language, sensory load, instruction and planning demands before deciding what to change.",
+        text: "A label doesn’t tell you which classroom strategy to use. Start with a specific task and what the learner tells you. Look at language, sensory load, teaching and planning demands before deciding what to change.",
       },
       {
         title: "Use language with care",
-        text: "Use the learner’s preferred identity-first or person-first wording when known. EAL, SEND and US special education are service categories, not synonyms for neurodivergence or a diagnosis. Avoid treating those categories as interchangeable.",
+        text: "Use the learner’s preferred wording when you know it, such as “autistic learner” or “learner with autism”. EAL, SEND and US special education are service categories. They don’t mean the same as neurodivergent or a diagnosis, and they aren’t interchangeable.",
       },
       {
         title: "Plan a reviewable adaptation",
-        text: "Fictional Grade 7 history example: the learner says a public prompt feels tiring. The team offers a private cue while keeping the same evidence-and-reasoning goal, and agrees when to ask the learner about the change.",
+        text: "Fictional Grade 7 history example: a learner says being prompted in front of the class is tiring. The team offers a private cue instead, keeps the same evidence-and-reasoning goal, and agrees when to ask the learner how it’s going.",
       },
       {
         title: "Keep the learner’s account distinct",
-        text: "Ask the learner directly, in their preferred mode, and invite family knowledge too. Neither account substitutes for the other. Either may decline sensitive questions. A classroom review informs planning and does not rule a need in or out.",
+        text: "Ask the learner directly, in their preferred way, and ask the family too. One view doesn’t replace the other, and either can decline sensitive questions. A classroom review helps you plan. It doesn’t confirm or rule out a need.",
       },
     ],
     tryThis:

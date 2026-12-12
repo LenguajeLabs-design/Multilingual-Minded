@@ -931,6 +931,109 @@ STRATEGIES.push({
   evidence: ["Guidance"],
   reviewStatus: "draft",
 });
+// Where each strategy comes from: an editorial mapping of the sources that inform it.
+// It does not claim that these studies tested the strategy itself. Draft: needs review.
+export const SOURCE_MAP: Record<
+  string,
+  Pick<Strategy, "sources" | "evidence"> & { sourceNote?: string }
+> = {
+  "first-step": { sources: ["cast", "wwc"], evidence: ["Indirect", "Guidance"] },
+  "show-and-say": { sources: ["wwc", "cast"], evidence: ["Indirect", "Guidance"] },
+  "preview-words": {
+    sources: ["wwc", "nair", "wida"],
+    evidence: ["Indirect", "Guidance"],
+    sourceNote:
+      "Vocabulary teaching has the clearest research support for bilingual learners with DLD, and indirect support from K–8 English-learner research. This short routine has not been tested on its own.",
+  },
+  rehearse: { sources: ["wwc", "bell"], evidence: ["Indirect", "Guidance"] },
+  "think-any-language": {
+    sources: ["gilhuber", "howard", "bell", "wida"],
+    evidence: ["Direct", "Guidance"],
+    sourceNote:
+      "Research with autistic children found no harm from using more than one language, though most studies left out children with intellectual disability or complex communication needs. The classroom routine itself has not been tested.",
+  },
+  "worked-example": { sources: ["wwc", "cast"], evidence: ["Indirect"] },
+  "response-choice": {
+    sources: ["cast", "pope", "asha"],
+    evidence: ["Indirect", "Guidance"],
+    sourceNote:
+      "AAC research supports aided communication for autistic children with minimal speech. It studied specific interventions, not every response format suggested here.",
+  },
+  "quiet-choice": { sources: ["dyer", "cast"], evidence: ["Indirect", "Guidance"] },
+  "wait-time": { sources: ["cast", "bell"], evidence: ["Guidance"] },
+  "task-checklist": {
+    sources: ["cast", "yegencik"],
+    evidence: ["Indirect", "Guidance"],
+  },
+  "chunk-text": { sources: ["wwc", "denton", "vaughn"], evidence: ["Indirect"] },
+  "flexible-frame": { sources: ["wwc", "bell"], evidence: ["Indirect", "Guidance"] },
+  "partner-roles": { sources: ["wwc", "bell"], evidence: ["Indirect", "Guidance"] },
+  "check-meaning": { sources: ["cast", "bell"], evidence: ["Guidance"] },
+  "word-revisit": {
+    sources: ["wwc", "nair", "cast"],
+    evidence: ["Indirect", "Guidance"],
+    sourceNote:
+      "Repeated, meaningful vocabulary teaching has the clearest support for bilingual learners with DLD and indirect support from K–8 English-learner research. This routine has not been tested on its own.",
+  },
+  "movement-choice": {
+    sources: ["yegencik", "cast"],
+    evidence: ["Indirect", "Guidance"],
+  },
+  "preview-change": {
+    sources: ["kim", "dyer", "cast"],
+    evidence: ["Indirect"],
+    sourceNote:
+      "A 2026 meta-analysis found no significant overall effect of transition interventions. Treat previews and timers as options to test with the learner.",
+  },
+  "organize-ideas": { sources: ["wwc", "cast"], evidence: ["Indirect"] },
+  "repair-phrase": { sources: ["asha", "bell"], evidence: ["Guidance"] },
+  "visual-anchor": { sources: ["cast", "autism-toolbox"], evidence: ["Guidance"] },
+  "learner-checkin": {
+    sources: ["howard", "dyer", "bell"],
+    evidence: ["Direct", "Guidance"],
+    sourceNote:
+      "Interviews with bilingual autistic pupils show why their own account matters. Asking the learner what helped is professional guidance, not a tested intervention.",
+  },
+  "shared-observation": {
+    sources: ["pena", "barragan", "bell", "wida", "mlrc"],
+    evidence: ["Direct", "Guidance", "Illustrative"],
+    sourceNote:
+      "Assessment research shows why one test or one setting can mislead. Comparing observations is professional guidance; the Beijing example shows a team trying it, with no results reported.",
+  },
+  "supported-reread": {
+    sources: ["wwc", "kuster", "cast"],
+    evidence: ["Indirect"],
+  },
+  "exact-instructions": {
+    sources: ["wwc", "wida", "cast"],
+    evidence: ["Indirect", "Guidance"],
+  },
+  "text-navigation": {
+    sources: ["kuster", "cast"],
+    evidence: ["Indirect"],
+    sourceNote:
+      "A special dyslexia font did not improve reading for children with or without dyslexia. Layout choices are offered as options, not as a reading intervention.",
+  },
+  "language-move": { sources: ["wwc", "yeung"], evidence: ["Indirect"] },
+  "goal-check": {
+    sources: ["cast", "pope", "asha"],
+    evidence: ["Indirect", "Guidance"],
+  },
+  "teach-script": {
+    sources: ["yeung", "denton", "vaughn"],
+    evidence: ["Indirect"],
+    sourceNote:
+      "Most decoding research comes from young Spanish–English learners. A small Hong Kong study shows that Chinese and English reading draw on different knowledge, so teach the skills that fit the language and script.",
+  },
+  "family-knowledge": { sources: ["bell", "wida", "howard"], evidence: ["Guidance"] },
+  "review-conditions": {
+    sources: ["bell", "wida", "vembye"],
+    evidence: ["Guidance", "Indirect"],
+  },
+};
+for (const s of STRATEGIES) Object.assign(s, SOURCE_MAP[s.id]);
+export const DEFAULT_SOURCE_NOTE =
+  "Based on research with related groups and on professional guidance. It has not been tested as a stand-alone strategy with multilingual neurodivergent learners. Try it, and review it with the learner.";
 // Keep historical bookmarks and statuses readable without changing the saved schema or silently rewriting them.
 export const LEGACY_STRATEGIES: Strategy[] = [
   { ...STRATEGIES.find((s) => s.id === "preview-change")!, id: "now-next" },

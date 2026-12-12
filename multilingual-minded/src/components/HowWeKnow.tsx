@@ -1,0 +1,119 @@
+import { SOURCES } from "../data/content";
+import { FINDINGS, MISSING_VOICES } from "../data/research";
+import { EvidenceChip, EvidenceGuide } from "./Evidence";
+
+export const LAST_REVIEWED = "December 2026";
+
+const SUMMARY: { title: string; text: string }[] = [
+  {
+    title: "Take language history seriously.",
+    text: "A low English score describes one task in one language. Before you interpret a difficulty, ask about exposure, schooling and chances to use each language. Compare like with like; a shared home language alone is not enough.",
+  },
+  {
+    title: "Keep family languages available.",
+    text: "Research with autistic children shows no harm from using more than one language. That is a reason not to impose English-only routines. It does not prescribe how much of each language to use.",
+  },
+  {
+    title: "Teach the language and keep the thinking demanding.",
+    text: "Name the content goal and the language students need. Model one example, teach a few useful words repeatedly, rehearse, then apply the same language to a new task.",
+  },
+  {
+    title: "Separate access from learning.",
+    text: "Let the learning goal decide what counts as a response. Keep the learner’s own way of communicating available all lesson. Quiet sitting or a fast transition is not evidence of understanding.",
+  },
+  {
+    title: "Plan together without treating roles as the same.",
+    text: "EAL explains language demands and opportunity to learn. Learning support identifies access barriers. The classroom teacher brings the curriculum, and the learner and family bring what they know. Agree one goal, one access change, one language support and a review date.",
+  },
+];
+
+export function HowWeKnow() {
+  const research = SOURCES.filter((s) => s.kind === "Research");
+  const guidance = SOURCES.filter((s) => s.kind === "Guidance");
+  const list = (items: typeof SOURCES) => (
+    <ul className="reference-list">
+      {items.map((s) => (
+        <li key={s.id}>
+          <a href={s.url} target="_blank" rel="noreferrer">
+            {s.org}
+          </a>
+          . <em>{s.title}.</em> {s.description}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section className="workspace container">
+      <div className="page-intro">
+        <h1>How we know</h1>
+        <p>
+          What the research says, how strong it is, and what it can’t tell us
+          yet. Last reviewed: {LAST_REVIEWED}.
+        </p>
+      </div>
+      <article className="reading-column">
+        <h2>In short</h2>
+        {SUMMARY.map((p) => (
+          <p key={p.title}>
+            <strong>{p.title}</strong> {p.text}
+          </p>
+        ))}
+      </article>
+      <EvidenceGuide />
+      <h2>What the research says</h2>
+      <div className="research-list">
+        {FINDINGS.map((f) => (
+          <article className="research-finding" key={f.title}>
+            <EvidenceChip label={f.label} />
+            {f.qualifier && <span className="small-note">{f.qualifier}</span>}
+            <p>
+              <strong>{f.title}</strong> {f.text}
+            </p>
+            <div className="research-links">
+              {f.links.map((l) => (
+                <a
+                  key={l.url}
+                  className="text-link"
+                  href={l.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {l.title}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <aside className="missing-voices">
+        <h2>What the research can’t tell us yet</h2>
+        <p>{MISSING_VOICES}</p>
+        <p>
+          Most studies involve primary-age learners. For ages 11–18, treat
+          suggestions as adaptations to review with students.
+        </p>
+      </aside>
+      <section className="reading-column">
+        <h2>References</h2>
+        <p className="small-note">
+          Strategy cards link to the sources that inform them. That does not
+          mean a study tested the strategy itself.
+        </p>
+        <h3>Research</h3>
+        {list(research)}
+        <h3>Professional guidance</h3>
+        {list(guidance)}
+        <p>
+          Know a source we should read?{" "}
+          <a
+            className="text-link"
+            href="mailto:hello@federicoorozco.co?subject=Multilingual%20Minded%3A%20suggested%20source"
+          >
+            Suggest a source
+          </a>{" "}
+          (hello@federicoorozco.co).
+        </p>
+      </section>
+    </section>
+  );
+}

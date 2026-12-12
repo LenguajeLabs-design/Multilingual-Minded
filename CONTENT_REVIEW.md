@@ -2,6 +2,54 @@
 
 All content below is draft material for Federico and specialist/educator review. Every classroom example is fictional. Data records have `reviewStatus: "draft"`; the site does not show a review-status badge.
 
+## Where each strategy comes from (draft)
+
+Editorial mapping in `SOURCE_MAP` (`multilingual-minded/src/data/strategies.ts`). A source informs the strategy; it does not mean a study tested the strategy itself. Check each row, ideally with a learning support colleague. This table supersedes the `evidence:` line in each strategy entry below.
+
+Default note: “Based on research with related groups and on professional guidance. It has not been tested as a stand-alone strategy with multilingual neurodivergent learners. Try it, and review it with the learner.”
+
+| Strategy | Sources | Evidence | Note |
+|---|---|---|---|
+| Make the first step visible (`first-step`) | CAST (2024); Baker et al. (2014), What Works Clearinghouse | Indirect + Guidance | Default note |
+| Show it as you say it (`show-and-say`) | Baker et al. (2014), What Works Clearinghouse; CAST (2024) | Indirect + Guidance | Default note |
+| Preview a few useful words (`preview-words`) | Baker et al. (2014), What Works Clearinghouse; Nair et al. (2023); WIDA | Indirect + Guidance | Own note |
+| Rehearse before sharing (`rehearse`) | Baker et al. (2014), What Works Clearinghouse; The Bell Foundation (2024) | Indirect + Guidance | Default note |
+| Plan in any language (`think-any-language`) | Gilhuber, Raulston & Galley (2023); Howard, Katsos & Gibson (2019); The Bell Foundation (2024); WIDA | Direct + Guidance | Own note |
+| Keep a worked example nearby (`worked-example`) | Baker et al. (2014), What Works Clearinghouse; CAST (2024) | Indirect | Default note |
+| Let learners answer without speaking aloud (`response-choice`) | CAST (2024); Pope, Light & Laubscher (2025); ASHA | Indirect + Guidance | Own note |
+| Offer a quieter space and a way to signal needs (`quiet-choice`) | Dyer et al. (2026); CAST (2024) | Indirect + Guidance | Default note |
+| Make thinking time part of the routine (`wait-time`) | CAST (2024); The Bell Foundation (2024) | Guidance | Default note |
+| Build a small task checklist (`task-checklist`) | CAST (2024); Yegencik, Bell & Deniz (2025) | Indirect + Guidance | Default note |
+| Read a small section for a purpose (`chunk-text`) | Baker et al. (2014), What Works Clearinghouse; Denton et al. (2008); Vaughn et al. (2006) | Indirect | Default note |
+| Offer a frame, with room to move (`flexible-frame`) | Baker et al. (2014), What Works Clearinghouse; The Bell Foundation (2024) | Indirect + Guidance | Default note |
+| Make partner roles explicit (`partner-roles`) | Baker et al. (2014), What Works Clearinghouse; The Bell Foundation (2024) | Indirect + Guidance | Default note |
+| Check meaning through action (`check-meaning`) | CAST (2024); The Bell Foundation (2024) | Guidance | Default note |
+| Revisit words in a new context (`word-revisit`) | Baker et al. (2014), What Works Clearinghouse; Nair et al. (2023); CAST (2024) | Indirect + Guidance | Own note |
+| Plan an accessible movement pause (`movement-choice`) | Yegencik, Bell & Deniz (2025); CAST (2024) | Indirect + Guidance | Default note |
+| Preview what comes next (`preview-change`) | Kim et al. (2026); Dyer et al. (2026); CAST (2024) | Indirect | Own note |
+| Sort ideas before writing (`organize-ideas`) | Baker et al. (2014), What Works Clearinghouse; CAST (2024) | Indirect | Default note |
+| Teach a way to ask for clarification (`repair-phrase`) | ASHA; The Bell Foundation (2024) | Guidance | Default note |
+| Build one useful visual anchor (`visual-anchor`) | CAST (2024); Autism Toolbox | Guidance | Default note |
+| Ask the learner what helped (`learner-checkin`) | Howard, Katsos & Gibson (2019); Dyer et al. (2026); The Bell Foundation (2024) | Direct + Guidance | Own note |
+| Compare observations with a colleague (`shared-observation`) | Peña et al. (2020); Barragan et al. (2018); The Bell Foundation (2024); WIDA; MLRC (2025) | Direct + Guidance + Illustrative | Own note |
+| Read, listen, and revisit (`supported-reread`) | Baker et al. (2014), What Works Clearinghouse; Kuster et al. (2018); CAST (2024) | Indirect | Default note |
+| Say exactly what the task requires (`exact-instructions`) | Baker et al. (2014), What Works Clearinghouse; WIDA; CAST (2024) | Indirect + Guidance | Default note |
+| Make the text easier to navigate (`text-navigation`) | Kuster et al. (2018); CAST (2024) | Indirect | Own note |
+| Teach one useful language move through several tasks (`language-move`) | Baker et al. (2014), What Works Clearinghouse; Yeung et al. (2023) | Indirect | Default note |
+| Separate the goal from the response format (`goal-check`) | CAST (2024); Pope, Light & Laubscher (2025); ASHA | Indirect + Guidance | Default note |
+| Teach reading skills for the language and script (`teach-script`) | Yeung et al. (2023); Denton et al. (2008); Vaughn et al. (2006) | Indirect | Own note |
+| Bring family knowledge into the next lesson (`family-knowledge`) | The Bell Foundation (2024); WIDA; Howard, Katsos & Gibson (2019) | Guidance | Default note |
+| Review who a support helped and when (`review-conditions`) | The Bell Foundation (2024); WIDA; Vembye, Weiss & Bhat (2024) | Guidance + Indirect | Default note |
+
+- [ ] Mapping reviewed
+- [ ] Strategy-specific notes reviewed (think-any-language, preview-words, word-revisit, response-choice, preview-change, learner-checkin, shared-observation, text-navigation, teach-script)
+- [ ] Lim, Wong & Kamarudin (2026) is not cited: its DOI has not been confirmed.
+
+## Primers: plain-language pass (December 2026)
+
+All ten primers were rewritten in shorter sentences, with AAC, UDL and executive function explained on first use. Every evidence caveat was kept. Re-read them for accuracy and tone.
+
+
 ## Strategy drafts
 
 Review the steps, intellectual challenge, age fit, both lenses, sources, evidence calibration and review question in `multilingual-minded/src/data/strategies.ts`. Grade ranges and time badges are editorial planning estimates, not research findings.

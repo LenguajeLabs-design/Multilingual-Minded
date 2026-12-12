@@ -33,6 +33,7 @@ import { Reflection } from "./components/Reflection";
 import { StorageNotice } from "./components/StorageNotice";
 import { Families } from "./components/Families";
 import { About } from "./components/About";
+import { HowWeKnow } from "./components/HowWeKnow";
 import { Learn } from "./components/Learn";
 import { Meetings } from "./components/Meetings";
 import { useMeetings } from "./lib/meetings";
@@ -94,7 +95,8 @@ function Application() {
   useEffect(() => () => clearTimeout(toastTimer.current), []);
   useEffect(() => {
     const name =
-      navigation.find((n) => n.path === route.page)?.label || "About";
+      navigation.find((n) => n.path === route.page)?.label ||
+      (route.page === "/evidence" ? "How we know" : "About");
     document.title = `${drawerStrategy?.title || name} · ${BRAND.name}`;
     if (!route.strategy && previousPage.current !== route.page) {
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -464,6 +466,7 @@ function Application() {
     );
   else if (displayPage === "/families") page = <Families copy={copy} />;
   else if (displayPage === "/learn") page = <Learn />;
+  else if (displayPage === "/evidence") page = <HowWeKnow />;
   else page = <About />;
   return (
     <>
@@ -530,7 +533,16 @@ function Application() {
               navigate("/about");
             }}
           >
-            About & sources
+            About
+          </a>
+          <a
+            href="#/evidence"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/evidence");
+            }}
+          >
+            How we know
           </a>
           <a href="mailto:hello@federicoorozco.co">hello@federicoorozco.co</a>
           <a href="mailto:hello@federicoorozco.co?subject=Multilingual%20Minded%20feedback">

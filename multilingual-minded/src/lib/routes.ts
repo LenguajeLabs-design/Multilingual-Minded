@@ -6,6 +6,7 @@ export const PAGES = [
   "/families",
   "/learn",
   "/about",
+  "/evidence",
 ] as const;
 export function parseRoute(hash: string) {
   const path = hash.replace(/^#/, "") || "/";

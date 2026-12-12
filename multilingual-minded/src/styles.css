@@ -280,6 +280,7 @@ dialog {
 .desktop-nav a[aria-current] {
   font-weight: 650;
   color: var(--eal-text);
+  box-shadow: inset 0 -2px 0 var(--eal);
 }
 .plan-nav {
   margin-left: auto;
@@ -879,6 +880,7 @@ progress {
   .bottom-nav a[aria-current] {
     color: var(--eal-text);
     font-weight: 650;
+    box-shadow: inset 0 2px 0 var(--eal);
   }
   .app-shell {
     padding-bottom: 80px;
@@ -1083,6 +1085,10 @@ progress {
 }
 .notice-chips svg {
   flex-shrink: 0;
+  color: var(--eal);
+}
+.notice-chips button[aria-pressed="true"] svg {
+  color: inherit;
 }
 .lens-sticky {
   position: sticky;
@@ -1110,6 +1116,13 @@ progress {
 .lens-switch button[aria-pressed="true"] {
   background: var(--both);
   color: var(--page);
+}
+.lens-switch button[data-lens="eal"][aria-pressed="true"] {
+  background: var(--eal);
+}
+/* Darker cyan keeps white text at WCAG AA. */
+.lens-switch button[data-lens="learning"][aria-pressed="true"] {
+  background: var(--learning-text);
 }
 .lens-blocks {
   display: grid;
@@ -1414,16 +1427,35 @@ progress {
   width: 100%;
   margin-top: 8px;
 }
-.source-links {
-  font-size: 0.78rem;
+.source-section {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.source-section > p {
+  font-size: 0.86rem;
+}
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 12px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.82rem;
   color: var(--muted);
 }
-.source-links a {
-  display: inline-block;
-  min-height: 44px;
-  padding: 10px 12px 10px 0;
+.source-list a,
+.source-section .small-note a,
+.reference-list a {
   text-decoration: underline;
   color: var(--eal-text);
+  font-weight: 600;
+}
+/* Padding enlarges the tap area without breaking the line. */
+.source-list a {
+  padding-block: 12px;
+}
+.source-list li {
+  line-height: 1.5;
 }
 .drag-handle {
   display: none;

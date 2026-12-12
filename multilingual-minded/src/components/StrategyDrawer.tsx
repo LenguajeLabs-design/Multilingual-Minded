@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Bookmark, Check, Copy, Link, Printer } from "lucide-react";
 import type { Strategy, Status } from "../data/types";
 import { SOURCES, STATUSES } from "../data/content";
+import { DEFAULT_SOURCE_NOTE } from "../data/strategies";
 import { Drawer } from "./Drawer";
 import { LensBlocks } from "./Lens";
 import { EvidenceChip } from "./Evidence";
@@ -17,6 +18,10 @@ export function strategyText(s: Strategy) {
     `Two-minute version: ${s.twoMinute}`,
     `Fictional example — ${s.example.grade} ${s.example.subject}: ${s.example.text}`,
     `Notice together: ${s.observe}`,
+    `Where this comes from (${s.evidence.join(" + ")}): ${s.sourceNote || DEFAULT_SOURCE_NOTE} Sources: ${s.sources
+      .map((id) => SOURCES.find((x) => x.id === id)?.org)
+      .filter(Boolean)
+      .join("; ")}`,
   ].join("\n\n");
 }
 export function StrategyDrawer({
@@ -95,20 +100,32 @@ export function StrategyDrawer({
           <h3>Notice together</h3>
           <p>{s.observe}</p>
         </section>
-        <div className="source-links">
-          {s.sources.map((id) => {
-            const source = SOURCES.find((x) => x.id === id)!;
-            return (
-              <a key={id} href={source.url} target="_blank" rel="noreferrer">
-                {source.org}
-              </a>
-            );
-          })}
-          <p>
-            Sources inform principles. These classroom examples have not been
-            evaluated as interventions.
+        <section className="source-section" aria-labelledby={`sources-${s.id}`}>
+          <h3 id={`sources-${s.id}`}>Where this comes from</h3>
+          <div className="badges">
+            {s.evidence.map((label) => (
+              <EvidenceChip key={label} label={label} />
+            ))}
+          </div>
+          <p>{s.sourceNote || DEFAULT_SOURCE_NOTE}</p>
+          <ul className="source-list">
+            {s.sources.map((id) => {
+              const source = SOURCES.find((x) => x.id === id)!;
+              return (
+                <li key={id}>
+                  <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.org}
+                  </a>
+                  <span> · {source.kind}.</span> {source.description}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="small-note">
+            Classroom examples are fictional and have not been evaluated as
+            interventions. <a href="#/evidence">How we know</a>
           </p>
-        </div>
+        </section>
         {feedback}
         <div className="drawer-actions">
           {status ? (

@@ -44,6 +44,7 @@ describe("tool palette contrast", () => {
     ["ink", "eal-tint"],
     ["ink", "learning-tint"],
     ["page", "eal"],
+    ["page", "learning-text"],
   ];
   it.each(textPairs)(
     "%s text on %s meets AA for normal text",

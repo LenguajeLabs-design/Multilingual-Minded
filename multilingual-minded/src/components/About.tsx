@@ -1,5 +1,3 @@
-import { FINDINGS, GUIDANCE_LINKS, MISSING_VOICES } from "../data/research";
-import { EvidenceChip, EvidenceGuide } from "./Evidence";
 export function About() {
   return (
     <section className="workspace container">
@@ -35,51 +33,19 @@ export function About() {
           synonyms for neurodivergence or diagnosis.
         </p>
       </article>
-      <EvidenceGuide />
-      <h2>What the research says</h2>
-      <div className="research-list">
-        {FINDINGS.map((f) => (
-          <article className="research-finding" key={f.title}>
-            <EvidenceChip label={f.label} />
-            {f.qualifier && <span className="small-note">{f.qualifier}</span>}
-            <p>
-              <strong>{f.title}</strong> {f.text}
-            </p>
-            <div className="research-links">
-              {f.links.map((l) => (
-                <a
-                  key={l.url}
-                  className="text-link"
-                  href={l.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {l.title}
-                </a>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
-      <aside className="missing-voices">
-        <h2>Missing voices</h2>
-        <p>{MISSING_VOICES}</p>
-      </aside>
-      <section className="guidance-list">
-        <h2>Professional guidance</h2>
-        <EvidenceChip label="Guidance" />
-        {GUIDANCE_LINKS.map((l) => (
-          <a
-            className="text-link"
-            key={l.url}
-            href={l.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {l.title}
+      <article className="reading-column">
+        <h2>Where the ideas come from</h2>
+        <p>
+          Each strategy shows its sources and how strong the evidence is. The
+          research summary, evidence labels and full reference list are on one
+          page.
+        </p>
+        <p>
+          <a className="text-link" href="#/evidence">
+            Read How we know
           </a>
-        ))}
-      </section>
+        </p>
+      </article>
     </section>
   );
 }

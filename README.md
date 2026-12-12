@@ -9,7 +9,8 @@ Practical support where multilingual learning and neurodiversity meet. A shared 
 - **Plan together:** eight optional descriptive look-fors, separate reflections, an eight-step planning meeting, saved meeting summaries and optional copyable AI planning prompts. No learner scores or diagnostic conclusions.
 - **Families:** four conversation starters in English, Simplified Chinese and Korean. Translations require native-speaker review.
 - **Learn:** two tracks of five source-linked primers, with classroom adaptations, Try this week and Ask your colleague.
-- **About:** project story, the Appendix A research findings and their qualifiers, evidence guidance, sources and missing voices.
+- **About:** project story and a link to the evidence.
+- **How we know (`#/evidence`):** a plain-language research summary, evidence labels, research findings, missing voices and the full reference list, grouped into research and guidance. Every strategy drawer has a "Where this comes from" section with its sources, labels and an honest note on what the evidence does and doesn't show.
 
 The shared EAL / Both / Learning lens persists between pages and reloads. Strategies open from Home in one or two taps. Hash routes, including `#/strategies/<id>`, work with GitHub Pages. The header plan drawer is available from every page; phone navigation uses five bottom tabs.
 

@@ -8,7 +8,30 @@ export type Moment =
   | "Transitions";
 export type Status = "want" | "trying" | "worked" | "rethink";
 export type SourceId =
-  "wida" | "bell" | "cast" | "asha" | "wwc" | "kuster" | "kim";
+  | "wida"
+  | "bell"
+  | "cast"
+  | "asha"
+  | "asha-multi"
+  | "wwc"
+  | "kuster"
+  | "kim"
+  | "gilhuber"
+  | "pena"
+  | "barragan"
+  | "hunt"
+  | "yeung"
+  | "denton"
+  | "vaughn"
+  | "howard"
+  | "pope"
+  | "dyer"
+  | "yegencik"
+  | "vembye"
+  | "nair"
+  | "koder"
+  | "mlrc"
+  | "autism-toolbox";
 export type Evidence = "Direct" | "Indirect" | "Guidance" | "Illustrative";
 export interface Strategy {
   twoMinute: string;
@@ -30,6 +53,8 @@ export interface Strategy {
   support: string;
   observe: string;
   sources: SourceId[];
+  /** Optional strategy-specific sentence on what the evidence does and doesn't tell us. */
+  sourceNote?: string;
 }
 export interface Situation {
   id: string;

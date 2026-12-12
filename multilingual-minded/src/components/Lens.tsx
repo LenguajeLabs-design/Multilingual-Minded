@@ -44,6 +44,7 @@ export function LensSwitch() {
         {(["eal", "both", "learning"] as const).map((v, i, all) => (
           <button
             key={v}
+            data-lens={v}
             aria-pressed={v === lens}
             onClick={() => setLens(v)}
             onKeyDown={(e) => {

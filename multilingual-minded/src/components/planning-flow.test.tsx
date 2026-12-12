@@ -209,7 +209,7 @@ describe("saving ideas and making a teaching plan", () => {
     ).toBeTruthy();
     fireEvent.click(screen.getAllByRole("link", { name: "Plan together" })[0]);
     fireEvent.change(
-      screen.getByRole("textbox", { name: "Notes & agreed next step" }),
+      screen.getByRole("textbox", { name: "Agreed next step" }),
       { target: { value: "Review the visual cue together." } },
     );
     expect(stored).toBeNull();

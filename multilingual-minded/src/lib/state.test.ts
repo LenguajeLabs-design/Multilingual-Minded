@@ -128,9 +128,9 @@ describe("local-only state resilience", () => {
     p.answers = { strengths: "yes", family: "no", team: "unsure" };
     p.notes = "Review on Friday.";
     const text = reflectionText(p);
-    expect(text).toContain("Explored");
+    expect(text).toContain("Discussed");
     expect(text).toContain("Not yet");
-    expect(text).toContain("Need to check");
+    expect(text).toContain("Find out more");
     expect(text).toContain("Not answered");
     expect(text).toContain(p.notes);
     expect(text).not.toMatch(/likely|points beyond|verdict|score:/i);
@@ -149,5 +149,27 @@ describe("content relationships", () => {
       for (const id of s.sources)
         expect(SOURCES.some((s) => s.id === id)).toBe(true);
     }
+  });
+});
+describe("reflection to meeting", () => {
+  it("carries look-for notes into the right meeting fields without scores", async () => {
+    const { reflectionToMeeting } = await import("./state");
+    const p = emptyState().profs[0];
+    p.initials = "AB";
+    p.answers = { strengths: "yes", interests: "unsure", family: "yes" };
+    p.lookNotes = {
+      strengths: "Strong at drawing to explain",
+      family: "Reads with grandma in Korean",
+      settings: "Quieter in pairs",
+    };
+    p.notes = "Try a visual cue";
+    const m = reflectionToMeeting(p);
+    expect(m.initials).toBe("AB");
+    expect(m.strengths).toBe("Strong at drawing to explain");
+    expect(m.family).toBe("Reads with grandma in Korean");
+    expect(m.observe).toContain("Find out more: Can the learner access the information?");
+    expect(m.observe).toContain("Quieter in pairs");
+    expect(m.observe).toContain("Agreed next step: Try a visual cue");
+    expect(JSON.stringify(m)).not.toMatch(/score|\/\s*8/i);
   });
 });

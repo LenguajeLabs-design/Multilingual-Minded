@@ -2884,3 +2884,118 @@ h3,
   .splash-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .venn .venn-icon svg { width: 40px; height: 40px; }
 }
+/* Look-fors: how-it-works steps, per-look-for notes and a live summary. */
+.lookfor-how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+}
+.lookfor-how li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.how-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--eal-tint);
+  color: var(--eal-text);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.segments button.segment-unsure[aria-pressed="true"] {
+  background: var(--learning-text);
+  border-color: var(--learning-text);
+}
+.segments button.segment-no[aria-pressed="true"] {
+  background: var(--page);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.segments button.segment-yes[aria-pressed="true"] {
+  background: var(--eal-text);
+  border-color: var(--eal-text);
+}
+.lookfor-note {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.lookfor-note input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--page);
+}
+.summary-empty {
+  color: var(--muted);
+}
+.summary-group {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--section);
+}
+.summary-group.status-unsure { background: var(--learning-tint); }
+.summary-group.status-yes { background: var(--eal-tint); }
+.summary-group h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.summary-group.status-unsure h4 { color: var(--learning-text); }
+.summary-group.status-yes h4 { color: var(--eal-text); }
+.summary-group ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.summary-group li + li { margin-top: 6px; }
+.summary-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.summary-send {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.summary-copy {
+  width: 100%;
+}
+.meeting-notice {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--learning-tint);
+  color: var(--learning-text);
+  font-size: 0.9rem;
+}
+@media (max-width: 820px) {
+  .lookfor-how { grid-template-columns: minmax(0, 1fr); }
+}

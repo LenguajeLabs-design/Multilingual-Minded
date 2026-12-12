@@ -21,22 +21,34 @@ export function Meetings({
   print,
   feedback,
   onOpenChange,
+  openRequest,
 }: {
   model: ReturnType<typeof useMeetings>;
   copy: (s: string) => void;
   print: (title: string, text: string) => void;
   feedback?: ReactNode;
   onOpenChange?: (open: boolean) => void;
+  /** Bump `n` to open the meeting from elsewhere, with an optional notice. */
+  openRequest?: { n: number; notice: string };
 }) {
   const [open, setOpen] = useState(false),
     [step, setStep] = useState(0),
     [summary, setSummary] = useState(false),
-    [message, setMessage] = useState("");
+    [message, setMessage] = useState(""),
+    [notice, setNotice] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     onOpenChange?.(open);
     return () => onOpenChange?.(false);
   }, [open, onOpenChange]);
+  useEffect(() => {
+    if (!openRequest?.n) return;
+    setStep(0);
+    setSummary(false);
+    setMessage("");
+    setNotice(openRequest.notice);
+    setOpen(true);
+  }, [openRequest]);
   useEffect(() => {
     if (open) heading.current?.focus();
   }, [step, summary, open]);
@@ -46,6 +58,7 @@ export function Meetings({
     setStep(0);
     setSummary(false);
     setMessage("");
+    setNotice("");
     setOpen(true);
   }
   const field = (
@@ -179,6 +192,11 @@ export function Meetings({
             ) : (
               <>
                 <p className="small-note">Step {step + 1} of 8</p>
+                {notice && step === 0 && (
+                  <p className="meeting-notice" role="status">
+                    {notice}
+                  </p>
+                )}
                 <h2 ref={heading} tabIndex={-1}>
                   {titles[step]}
                 </h2>

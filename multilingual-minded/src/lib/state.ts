@@ -1,6 +1,12 @@
 import type { Profile, SavedState, Status, Strategy } from "../data/types";
 import { QUESTIONS } from "../data/content";
 export const STORAGE_KEY = "multilingual-minded.v1";
+/** Plain-language labels for where a team is with each look-for. */
+export const ANSWER_LABEL = {
+  yes: "Discussed",
+  no: "Not yet",
+  unsure: "Find out more",
+} as const;
 export const emptyState = (): SavedState => ({
   fav: [],
   stat: {},
@@ -32,7 +38,19 @@ export function sanitizeState(value: unknown): SavedState {
         profiles.some((p) => p.id === raw.id)
       )
         continue;
+      const lookNotes =
+        raw.lookNotes && typeof raw.lookNotes === "object"
+          ? Object.fromEntries(
+              Object.entries(raw.lookNotes as Record<string, unknown>).filter(
+                (entry): entry is [string, string] =>
+                  QUESTIONS.some((q) => q.id === entry[0]) &&
+                  typeof entry[1] === "string" &&
+                  entry[1].trim() !== "",
+              ),
+            )
+          : {};
       profiles.push({
+        ...(Object.keys(lookNotes).length ? { lookNotes } : {}),
         id: raw.id,
         initials:
           typeof raw.initials === "string"
@@ -119,11 +137,51 @@ export function reflectionText(profile: Profile): string {
       : "Learner: not specified",
     "This is a planning conversation, not an assessment or diagnostic result.",
     "",
-    ...QUESTIONS.map(
-      (q) =>
-        `${q.text}\n${q.detail}\n${({ yes: "Explored", no: "Not yet", unsure: "Need to check" } as const)[profile.answers[q.id]] || "Not answered"}`,
-    ),
+    ...QUESTIONS.map((q) => {
+      const status = profile.answers[q.id];
+      const note = profile.lookNotes?.[q.id]?.trim();
+      return [
+        q.text,
+        q.detail,
+        status ? ANSWER_LABEL[status] : "Not answered",
+        note ? `Note: ${note}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    }),
     "",
     `Notes and shared next step:\n${profile.notes || "No notes added."}`,
   ].join("\n");
+}
+
+/** Fields a reflection can pre-fill in a planning meeting draft. */
+export function reflectionToMeeting(profile: Profile): {
+  initials: string;
+  strengths: string;
+  family: string;
+  observe: string;
+} {
+  const note = (id: string) => profile.lookNotes?.[id]?.trim() || "";
+  const findOut = QUESTIONS.filter((q) => profile.answers[q.id] === "unsure").map(
+    (q) => `Find out more: ${q.text}${note(q.id) ? ` (${note(q.id)})` : ""}`,
+  );
+  const noted = QUESTIONS.filter(
+    (q) =>
+      !["strengths", "family"].includes(q.id) &&
+      profile.answers[q.id] !== "unsure" &&
+      note(q.id),
+  ).map((q) => `${q.text} ${note(q.id)}`);
+  const observe = [
+    ...findOut,
+    ...noted,
+    profile.notes.trim() ? `Agreed next step: ${profile.notes.trim()}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return {
+    initials: profile.initials,
+    strengths: note("strengths"),
+    family: note("family"),
+    observe,
+  };
 }

@@ -32,8 +32,8 @@ import {
 } from "./data/content";
 import { STRATEGIES, ALL_STRATEGIES } from "./data/strategies";
 import { SITUATIONS } from "./data/situations";
-import type { Status } from "./data/types";
-import { filterStrategies } from "./lib/state";
+import type { Profile, Status } from "./data/types";
+import { filterStrategies, reflectionToMeeting } from "./lib/state";
 import { useSavedState } from "./lib/useSavedState";
 import { useHashRoute } from "./lib/routes";
 import { Button } from "./components/ui/button";
@@ -55,7 +55,7 @@ import { Bookmark as PlanBookmark, SearchCheck, Sparkles } from "lucide-react";
 import { Lightbulb as HeroLightbulb, Users as HeroUsers } from "lucide-react";
 import { Learn } from "./components/Learn";
 import { Meetings } from "./components/Meetings";
-import { useMeetings } from "./lib/meetings";
+import { emptyMeeting, useMeetings } from "./lib/meetings";
 import { EvidenceGuide } from "./components/Evidence";
 const Library = lazy(() => import("./components/Library"));
 type Toast = {
@@ -88,6 +88,30 @@ function Application() {
     [savedOnly, setSavedOnly] = useState(false),
     [showAll, setShowAll] = useState(false);
   const [meetingOpen, setMeetingOpen] = useState(false);
+  const [meetingRequest, setMeetingRequest] = useState({ n: 0, notice: "" });
+  function sendToMeeting(profile: Profile) {
+    const from = reflectionToMeeting(profile);
+    if (meetings.draft.id) meetings.start();
+    const d = meetings.draft.id ? emptyMeeting() : meetings.draft;
+    const join = (a: string, b: string) => [a.trim(), b].filter(Boolean).join("\n");
+    meetings.patch({
+      initials: d.initials || from.initials,
+      strengths: join(d.strengths, from.strengths),
+      family: join(d.family, from.family),
+      observe: join(d.observe, from.observe),
+    });
+    const filled = [
+      from.strengths && "Strengths (step 1)",
+      from.observe && "What the classroom teacher will observe (step 6)",
+      from.family && "What the family said (step 7)",
+    ].filter(Boolean);
+    setMeetingRequest((r) => ({
+      n: r.n + 1,
+      notice: filled.length
+        ? `Your look-for notes are in: ${filled.join(", ")}. Check and edit them as you go.`
+        : "Nothing to carry over yet. Mark look-fors or add notes, or plan from here.",
+    }));
+  }
   const [planOpen, setPlanOpen] = useState(false),
     [planView, setPlanView] = useState<PlanView>("plan");
   const [toast, setToast] = useState<Toast | null>(null),
@@ -519,6 +543,7 @@ function Application() {
           <Meetings
             feedback={<Feedback />}
             onOpenChange={setMeetingOpen}
+            openRequest={meetingRequest}
             model={meetings}
             copy={copy}
             print={(title, text) => print({ kind: "text", title, text })}
@@ -531,6 +556,7 @@ function Application() {
           copy={copy}
           storageAvailable={storageAvailable}
           onRetry={retrySave}
+          onSendToMeeting={sendToMeeting}
         />
         <div className="container prompt-section" id="ai-prompts">
           <h2>Optional AI planning prompts</h2>

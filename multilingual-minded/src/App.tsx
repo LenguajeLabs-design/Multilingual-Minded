@@ -37,7 +37,8 @@ import { useSavedState } from "./lib/useSavedState";
 import { Button } from "./components/ui/button";
 import { StrategyCard } from "./components/StrategyCard";
 import { Reflection } from "./components/Reflection";
-import { LensExplorer } from "./components/LensExplorer";
+import { NoticeHome } from "./components/NoticeHome";
+import { LensProvider, LensSwitch } from "./components/Lens";
 import { StorageNotice } from "./components/StorageNotice";
 
 type PlanView = "plan" | "saved";
@@ -76,7 +77,8 @@ function Mark() {
     </span>
   );
 }
-export default function App() {
+export default function App() { return <LensProvider><Application /></LensProvider>; }
+function Application() {
   const { state, storageAvailable, update } = useSavedState();
   const [situationId, setSituationId] = useState(SITUATIONS[0].id);
   const [query, setQuery] = useState("");
@@ -139,9 +141,6 @@ export default function App() {
   );
   const planCount = STRATEGIES.filter((s) => state.stat[s.id]).length;
   const savedIdeas = STRATEGIES.filter((s) => state.fav.includes(s.id));
-  const firstStrategy = STRATEGIES.find(
-    (s) => s.id === situation.strategies[0],
-  )!;
   function jump(id: string) {
     setQuery("");
     setNeed("");
@@ -310,48 +309,7 @@ export default function App() {
         )}
       </header>
       <main id="main">
-        <section className="hero container">
-          <div className="hero-copy">
-            <p className="eyebrow">EAL + learning support</p>
-            <h1>
-              Many languages.
-              <br />
-              Different minds.
-              <br />
-              <span className="hero-language">Learning</span>{" "}
-              <span className="hero-learning">together.</span>
-            </h1>
-            <p className="hero-lead">{BRAND.subtitle}</p>
-            <p className="hero-description">
-              Two areas of expertise. One shared learner. Find something to try,
-              understand why it may help, and bring a new perspective to your
-              next lesson.
-            </p>
-            <div className="hero-buttons">
-              <Button asChild>
-                <a href="#finder">
-                  Find a starting point <ChevronRight size={17} />
-                </a>
-              </Button>
-              <a className="text-link" href="#perspectives">
-                Learn from the other perspective <ArrowUpRight size={17} />
-              </a>
-            </div>
-            <div className="trust-row">
-              <span>
-                <ShieldCheck size={16} /> A teaching aid, not a diagnosis
-              </span>
-              <span>
-                <Check size={16} /> No account needed
-              </span>
-            </div>
-          </div>
-          <LensExplorer
-            situation={situation}
-            strategy={firstStrategy}
-            onTry={jump}
-          />
-        </section>
+        <NoticeHome onStrategy={jump} />
         <div className="intro-strip">
           <div className="container">
             <span>
@@ -465,6 +423,7 @@ export default function App() {
               </p>
             </div>
             {!storageAvailable && <StorageNotice onRetry={retrySave} />}
+            <LensSwitch />
             <div className="library-controls">
               <div className="search-row">
                 <label className="search-input">

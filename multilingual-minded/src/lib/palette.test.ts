@@ -2,8 +2,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const colors = Object.fromEntries(
-  [...css.matchAll(/--([\w-]+):\s*(#[\da-f]{6});/gi)].map((m) => [m[1], m[2]]),
+  [...tokens.matchAll(/--([\w-]+):\s*(#[\da-f]{6});/gi)].map((m) => [m[1], m[2]]),
 );
 
 function luminance(hex: string) {
@@ -26,29 +27,12 @@ function contrast(first: string, second: string) {
   return (high + 0.05) / (low + 0.05);
 }
 
-describe("direction A color contrast", () => {
+describe("tool palette contrast", () => {
   const textPairs = [
-    ["ink", "page"],
-    ["ink", "section"],
-    ["muted", "page"],
-    ["muted", "section"],
-    ["ink", "blue-tint"],
-    ["ink", "pink-tint"],
-    ["ink", "violet-tint"],
-    ["page", "blue"],
-    ["page", "blue-ink"],
-    ["page", "violet"],
-    ["blue", "page"],
-    ["pink-text", "page"],
-    ["blue-ink", "page"],
-    ["blue-ink", "section"],
-    ["blue-ink", "blue-tint"],
-    ["pink-ink", "page"],
-    ["pink-ink", "section"],
-    ["pink-ink", "pink-tint"],
-    ["violet-ink", "page"],
-    ["violet-ink", "section"],
-    ["violet-ink", "violet-tint"],
+    ["ink","page"],["ink","section"],["muted","page"],["muted","section"],
+    ["eal-text","eal-tint"],["learning-text","learning-tint"],
+    ["eal-text","page"],["learning-text","page"],["page","both"],
+    ["ink","eal-tint"],["ink","learning-tint"],["page","eal"],
   ];
   it.each(textPairs)(
     "%s text on %s meets AA for normal text",
@@ -66,10 +50,6 @@ describe("direction A color contrast", () => {
       ).toBeGreaterThanOrEqual(3);
     },
   );
-  it("does not reuse the bright graphic pink for body text", () => {
-    expect(contrast(colors.pink, colors.page)).toBeLessThan(4.5);
-    expect(css).not.toMatch(/color:\s*var\(--pink\)/);
-  });
   it("disables the introductory motion for reduced-motion preferences", () => {
     expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*reduce\)/);
     expect(css).toContain("animation: none !important");

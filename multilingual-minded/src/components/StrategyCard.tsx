@@ -3,11 +3,10 @@ import {
   Check,
   ChevronDown,
   Eye,
-  Languages,
-  Layers3,
 } from "lucide-react";
 import { NEEDS, SOURCES, STATUSES } from "../data/content";
 import type { Strategy, Status } from "../data/types";
+import { LensBlocks, LensSummary } from "./Lens";
 import { Button } from "./ui/button";
 export function StrategyCard({
   strategy: s,
@@ -66,6 +65,7 @@ export function StrategyCard({
           </span>
         ))}
       </div>
+      <LensSummary eal={s.eal} learning={s.support} />
       <div className="strategy-bottom">
         <button
           className="disclosure"
@@ -86,16 +86,7 @@ export function StrategyCard({
             <blockquote>
               <span className="small-label">Language to use</span>“{s.frame}”
             </blockquote>
-            <div className="lens-explanation">
-              <h4>
-                <Languages size={16} /> EAL perspective
-              </h4>
-              <p>{s.eal}</p>
-              <h4>
-                <Layers3 size={16} /> Learning support perspective
-              </h4>
-              <p>{s.support}</p>
-            </div>
+            <LensBlocks eal={s.eal} learning={s.support} />
             <p className="observe">
               <Eye size={17} />
               <span>

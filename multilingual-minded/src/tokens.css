@@ -1,0 +1,29 @@
+:root {
+  --page: #ffffff;
+  --section: #f5f5f7;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --control-line: #85858b;
+  --eal: #5e5ce6;
+  --eal-tint: #f1f0ff;
+  --eal-text: #3d3aa8;
+  --learning: #0090c0;
+  --learning-tint: #e6f6fb;
+  --learning-text: #00739a;
+  --both: #1d1d1f;
+  --focus: #5e5ce6;
+  --blue: var(--eal);
+  --blue-ink: var(--eal-text);
+  --blue-tint: var(--eal-tint);
+  --pink: var(--learning);
+  --pink-text: var(--learning-text);
+  --pink-ink: var(--learning-text);
+  --pink-tint: var(--learning-tint);
+  --violet: var(--both);
+  --violet-ink: var(--ink);
+  --violet-tint: var(--section);
+  --radius: 16px;
+  --shadow: 0 3px 16px rgb(29 29 31 / 0.025);
+  --backdrop: rgb(29 29 31 / .32);
+}

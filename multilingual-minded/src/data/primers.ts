@@ -37,12 +37,12 @@ export const PRIMERS: Primer[] = [
         text: "WIDA’s Can Do Descriptors list what learners can do with English at each level. At levels 2–3, this varies by skill and by age. Use them to talk about a real lesson, not as a checklist every learner must match.",
       },
       {
-        title: "Use a specific grade-band example",
-        text: "WIDA’s Grades 4–5 recount writing examples: at Level 2, learners can list the steps of a procedure. At Level 3, they can use key words for main ideas and add concrete details. These describe the end of each level, not one learner. In a fictional science task, you might model listing the investigation steps, then help add one useful detail.",
+        title: "Use an example for the learner’s grade",
+        text: "Recount writing tells what happened. WIDA’s Grades 4–5 examples: at Level 2, learners can list the steps of a procedure. At Level 3, they can use key words for main ideas and add concrete details. These describe the end of each level, not one learner. In a fictional science task, you might model listing the investigation steps, then help add one useful detail.",
       },
       {
         title: "Make an idea visible before judging its English",
-        text: "Fictional Grade 4 science example: a learner labels a diagram with familiar words and pictures, then builds a short explanation from a model. Ask three questions. What does this show about the idea? Which English needs teaching? Which part of the response could change?",
+        text: "Fictional Grade 4 science example: a learner labels a diagram with familiar words and pictures. They then use a model to build a short explanation. Ask three questions. What does this show about the idea? Which English needs teaching? Which part of the response could change?",
       },
       {
         title: "Plan the next language step together",
@@ -50,8 +50,8 @@ export const PRIMERS: Primer[] = [
       },
     ],
     tryThis:
-      "Bring one task and the appropriate grade-band Can Do Descriptors to a colleague. Choose one language support and one way to check meaning.",
-    ask: "What can this learner already do in this domain, and what language would help them show the next idea?",
+      "Bring one task and the Can Do Descriptors for the learner’s grade to a colleague. Choose one language support and one way to check meaning.",
+    ask: "What can this learner already do with this skill? What words or sentence patterns would help them show their next idea?",
     source: {
       label: "WIDA Can Do, Grades 4–5: Recount writing",
       url: "https://wida.wisc.edu/sites/default/files/resource/CanDo-KeyUses-Gr-4-5.pdf#page=5",
@@ -66,7 +66,7 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Read the instruction as a learner",
-        text: "Every task asks for language before the learner even starts. Look for verbs such as compare or justify, words like “this one” that point somewhere, and topic knowledge you assume. Say the action plainly. Keep the important academic word and teach what it means.",
+        text: "Every task asks for language before the learner even starts. Look for verbs such as compare or justify. Notice words like “this one” that point somewhere. Check what topic knowledge you assume. Say the action plainly. Keep the important academic word and teach what it means.",
       },
       {
         title: "Look at the language of the answer",
@@ -81,7 +81,8 @@ export const PRIMERS: Primer[] = [
         text: "Check two things separately: can the learner show the comparison, and did they understand the support? A quick start is worth noticing, but it doesn’t prove the whole task is accessible. Keep watching the thinking the lesson is teaching.",
       },
     ],
-    tryThis: "In one task, underline the instruction verbs and the language the answer needs. Model one choice and leave a short reminder in view.",
+    tryThis:
+      "In one task, underline the instruction verbs and the language the answer needs. Model one choice and leave a short reminder in view.",
     ask: "Which words and sentence patterns are part of the learning goal, and which are hidden barriers?",
     source: wida,
     evidence: ["Guidance"],
@@ -131,7 +132,7 @@ export const PRIMERS: Primer[] = [
       },
       {
         title: "Try an accessible planning route",
-        text: "Fictional Grade 5 history example: a learner plans a sequence of events with bilingual notes and pictures. Then, using a model, they explain one cause to the class. The teacher checks both the history thinking and the English being taught.",
+        text: "Fictional Grade 5 history example: a learner plans a sequence of events with notes in two languages and pictures. Then, using a model, they explain one cause to the class. The teacher checks both the history thinking and the English being taught.",
       },
       {
         title: "Ask whose resources are available",
@@ -139,7 +140,7 @@ export const PRIMERS: Primer[] = [
       },
     ],
     tryThis:
-      "Offer planning in any useful language or mode in one task, then ask the learner which part helped.",
+      "For one task, offer planning in any useful language or way of communicating. Then ask the learner which part helped.",
     ask: "How can we connect this learner’s existing language resources to the new language of the lesson?",
     source: wida,
     evidence: ["Guidance"],
@@ -160,14 +161,15 @@ export const PRIMERS: Primer[] = [
       },
       {
         title: "Look across accessible contexts",
-        text: "Fictional Grade 8 science example: a learner explains a familiar process well in discussion but struggles with an unfamiliar written report. Colleagues compare the topic, the language, the modelling given and what the response asked for. Then they agree the next support.",
+        text: "Fictional Grade 8 science example: a learner explains a familiar process well in discussion. They struggle with an unfamiliar written report. Colleagues compare the topic, the language, the modelling given and what the response asked for. Then they agree the next support.",
       },
       {
         title: "Support now and review together",
         text: "Agree one language support, one access change and a review date. Check that each support was understood and actually available to use. Never wait a set number of weeks before raising a concern through your school’s process.",
       },
     ],
-    tryThis: "For one task, note what it asked for, what teaching was given and how the learner responded. Ask what they haven’t yet had a fair chance to learn.",
+    tryThis:
+      "For one task, note what it asked for, what teaching was given and how the learner responded. Ask what they haven’t yet had a fair chance to learn.",
     ask: "What has the learner had a fair opportunity to learn or use, and what needs explicit teaching now?",
     source: bell,
     evidence: ["Guidance"],
@@ -209,7 +211,7 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Ask about this space",
-        text: "Noise, light, busy displays and movement can all affect access. Don’t assume what someone needs from a label. Ask the learner, in the way they communicate best, what in the room helps or gets in the way.",
+        text: "Sensory load means the sounds, light and other sensations a learner has to manage. Noise, light, busy displays and movement can all affect participation. Don’t assume what someone needs from a label. Ask the learner, in the way they communicate best, what in the room helps or gets in the way.",
       },
       {
         title: "Offer an ordinary choice",
@@ -217,7 +219,7 @@ export const PRIMERS: Primer[] = [
       },
       {
         title: "Change one condition together",
-        text: "Fictional Grade 6 English example: a learner chooses a quieter seat, with the same text and an agreed partner check-in. The teacher brings the explanation to them instead of moving them away from the lesson.",
+        text: "Fictional Grade 6 English example: a learner chooses a quieter seat. They keep the same text and an agreed partner check-in. The teacher brings the explanation to them instead of moving them away from the lesson.",
       },
       {
         title: "Review comfort and learning separately",
@@ -225,7 +227,7 @@ export const PRIMERS: Primer[] = [
       },
     ],
     tryThis:
-      "Invite one voluntary environmental choice, then ask what to keep or adjust.",
+      "Offer a choice about the room or workspace. Let the learner decline, then ask what to keep or adjust.",
     ask: "How can we change this condition while keeping instruction and relationships within reach?",
     source: cast,
     evidence: ["Guidance"],
@@ -238,7 +240,7 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Recognize the learner’s established system",
-        text: "AAC (augmentative and alternative communication) means ways of communicating beyond speech, such as gestures, signs, picture boards and speech-generating devices. Learn how the learner already communicates, from them and from qualified colleagues. Don’t swap their system for a new symbol because it looks simpler to you.",
+        text: "AAC means augmentative and alternative communication. It includes ways to communicate alongside speech or instead of it. Examples include gestures, signs, picture boards and speech-generating devices. Learn how the learner already communicates, from them and from qualified colleagues. Don’t swap their system for a new symbol because it looks simpler to you.",
       },
       {
         title: "Keep it available for the whole lesson",
@@ -246,7 +248,7 @@ export const PRIMERS: Primer[] = [
       },
       {
         title: "Offer a demanding idea in an accessible mode",
-        text: "Fictional Grade 4 science example: the learner picks a detail and uses their communication system to explain why it supports an idea. Picking a card alone doesn’t show their reasoning, so give them an accessible way to follow up.",
+        text: "Fictional Grade 4 science example: the learner picks a detail. Using their communication system, they explain why it supports an idea. Picking a card alone doesn’t show their reasoning, so give them an accessible way to follow up.",
       },
       {
         title: "Plan access with the right people",
@@ -254,7 +256,7 @@ export const PRIMERS: Primer[] = [
       },
     ],
     tryThis:
-      "Check that communication remains in reach in every part of a lesson, including a break or transition.",
+      "Check that communication remains in reach in every part of a lesson, including a break or change of activity.",
     ask: "How does this learner ask, refuse and pause, and what must remain available for them to do that?",
     source: {
       label: "ASHA AAC Practice Portal",
@@ -270,7 +272,7 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Start with meaningful participation",
-        text: "Universal Design for Learning (UDL) is a framework for planning lessons that work for a wide range of learners. CAST’s UDL 3.0 asks you to plan options for engagement, for how information is shown and for how learners respond. Use it to look at the lesson and the room. No single design suits everyone.",
+        text: "Universal Design for Learning (UDL) helps teachers plan lessons for a wide range of learners. CAST’s UDL 3.0 offers choices. These cover staying involved, how information is shown and how learners respond. Use it to look at the lesson and the room. No single design suits everyone.",
       },
       {
         title: "Name the goal before changing the route",
@@ -278,7 +280,7 @@ export const PRIMERS: Primer[] = [
       },
       {
         title: "Offer a small, usable choice",
-        text: "Fictional Grade 6 geography example: learners study a map alongside an accessible explanation. They show a settlement pattern by annotating the map and explaining in their preferred way. The thinking stays at the centre.",
+        text: "Fictional Grade 6 geography example: learners study a map alongside an accessible explanation. They add notes to show a settlement pattern on the map. They explain it in their preferred way. The thinking stays at the centre.",
       },
       {
         title: "Review the design with the learner",
@@ -307,7 +309,7 @@ export const PRIMERS: Primer[] = [
       },
       {
         title: "Plan a reviewable adaptation",
-        text: "Fictional Grade 7 history example: a learner says being prompted in front of the class is tiring. The team offers a private cue instead, keeps the same evidence-and-reasoning goal, and agrees when to ask the learner how it’s going.",
+        text: "Fictional Grade 7 history example: a learner says being prompted in front of the class is tiring. The team offers a private cue and keeps the same evidence-and-reasoning goal. They agree when to ask the learner how it’s going.",
       },
       {
         title: "Keep the learner’s account distinct",

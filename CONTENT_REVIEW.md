@@ -49,6 +49,8 @@ Default note: “Based on research with related groups and on professional guida
 
 All ten primers were rewritten in shorter sentences, with AAC, UDL and executive function explained on first use. Every evidence caveat was kept. Re-read them for accuracy and tone.
 
+- [ ] Follow-up plain-language edits (12 December 2026): split the eight remaining sentences of 20 words or more. Explain or replace recount writing, sensory load, domain, mode and annotating. Automated checks now keep every primer sentence below 20 words and protect key evidence caveats. All primer content remains draft.
+
 
 ## Strategy drafts
 

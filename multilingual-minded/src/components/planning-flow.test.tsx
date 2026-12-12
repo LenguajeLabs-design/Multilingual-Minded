@@ -25,10 +25,14 @@ const mount = () =>
   );
 
 beforeEach(() => {
-  window.history.replaceState(null,"","#/strategies");
-  HTMLDialogElement.prototype.showModal=function(){this.setAttribute("open","");};
-  HTMLDialogElement.prototype.close=function(){this.removeAttribute("open");};
-  vi.spyOn(window,"scrollTo").mockImplementation(()=>{});
+  window.history.replaceState(null, "", "#/strategies");
+  HTMLDialogElement.prototype.showModal = function () {
+    this.setAttribute("open", "");
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.removeAttribute("open");
+  };
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   stored = null;
   write = vi.fn((_key: string, value: string) => {
     stored = value;
@@ -203,7 +207,7 @@ describe("saving ideas and making a teaching plan", () => {
         "Added to Want to try for this session. Couldn’t save on this device.",
       ),
     ).toBeTruthy();
-    fireEvent.click(screen.getAllByRole("link",{name:"Plan together"})[0]);
+    fireEvent.click(screen.getAllByRole("link", { name: "Plan together" })[0]);
     fireEvent.change(
       screen.getByRole("textbox", { name: "Notes & agreed next step" }),
       { target: { value: "Review the visual cue together." } },
@@ -224,7 +228,7 @@ describe("saving ideas and making a teaching plan", () => {
     expect(restored.stat).toEqual({ "first-step": "want" });
     expect(restored.profs[0].notes).toBe("Review the visual cue together.");
     expect(screen.queryByRole("button", { name: "Retry saving" })).toBeNull();
-    fireEvent.click(screen.getAllByRole("link",{name:"Strategies"})[0]);
+    fireEvent.click(screen.getAllByRole("link", { name: "Strategies" })[0]);
     expect(
       within(firstCard()).getByRole("button", { name: /^Saved idea:/ }),
     ).toBeTruthy();
@@ -232,11 +236,15 @@ describe("saving ideas and making a teaching plan", () => {
 
   it("explains empty collections and offers an immediate route to a strategy", () => {
     mount();
-    fireEvent.click(screen.getByRole("button", {name:"Plan 0"}));
-    expect(screen.getByRole("button", {name:"Find your first strategy"})).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", {name:"Saved ideas 0"}));
-    expect(screen.getByRole("heading", {name:"No saved ideas yet"})).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", {name:"Browse strategies"}));
+    fireEvent.click(screen.getByRole("button", { name: "Plan 0" }));
+    expect(
+      screen.getByRole("button", { name: "Find your first strategy" }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Saved ideas 0" }));
+    expect(
+      screen.getByRole("heading", { name: "No saved ideas yet" }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Browse strategies" }));
     expect(window.location.hash).toBe("#/strategies");
   });
 });

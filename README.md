@@ -1,21 +1,19 @@
 # Multilingual Minded
 
-Practical support where multilingual learning and neurodiversity meet. A shared resource for EAL and learning support teachers, created by Federico Orozco.
+Practical support where multilingual learning and neurodiversity meet. A shared tool for EAL and learning support teachers, created by Federico Orozco.
 
-## The prototype
+## What the prototype does
 
-- 12 classroom situations with language and learning/access perspectives.
-- 24 searchable strategies with steps, example language, both professional lenses, and a review question.
-- Combined filters for area of support, lesson moment, and saved strategies.
-- Separate saved ideas and teaching plans. Save an idea for later, add it to **Want to try** when ready, and use **View plan** to continue.
-- A local teaching plan: want to try, trying, helped in this context, and needs rethinking.
-- Eight reflection questions, optional initials-only profiles, and a copyable summary. No scores, classifications, or diagnostic verdicts.
-- Four family conversation starters and six optional AI planning prompts. The site does not call an AI service.
-- Links to original WIDA, The Bell Foundation, and CAST guidance. Classroom examples are editorial adaptations, not independently evaluated interventions.
+- **Notice:** search 12 classroom situations and 30 strategies, or choose a situation for three starting points, two perspectives, look-fors and a family question.
+- **Strategies:** combined filters, nine initial cards, concrete strategy drawers, Say this, two-minute versions, fictional classroom examples, evidence labels, saved ideas and plan statuses.
+- **Plan together:** eight optional descriptive look-fors, separate reflections, an eight-step planning meeting, saved meeting summaries and optional copyable AI planning prompts. No learner scores or diagnostic conclusions.
+- **Families:** four conversation starters in English, Simplified Chinese and Korean. Translations require native-speaker review.
+- **Learn:** two tracks of five source-linked primers, with classroom adaptations, Try this week and Ask your colleague.
+- **About:** project story, the Appendix A research findings and their qualifiers, evidence guidance, sources and missing voices.
 
-This is a teaching aid, not a diagnostic tool. The first content collection is a draft for educator review and is written mainly around school classroom tasks. Adapt for age, context, communication preferences, and individual goals. Translated family phrases are deferred pending language review.
+The shared EAL / Both / Learning lens persists between pages and reloads. Strategies open from Home in one or two taps. Hash routes, including `#/strategies/<id>`, work with GitHub Pages. The header plan drawer is available from every page; phone navigation uses five bottom tabs.
 
-## Run locally
+## Run and check
 
 Requires Node.js 22 or later.
 
@@ -23,36 +21,43 @@ Requires Node.js 22 or later.
 cd multilingual-minded
 npm ci
 npm run dev
-```
-
-Open the local URL printed by Vite, including `/Multilingual-Minded/`.
-
-```sh
 npm test
 npm run build
 npm run preview
 ```
 
-Built with Vite, React, TypeScript, Tailwind CSS, a shadcn-style button primitive, and Lucide icons. The visual system uses white and light gray, Inter, and three lens colors: blue for language, pink for learning support, and violet for shared support. Inter is self-hosted through `@fontsource-variable/inter`; its license is included with the package. Branding is centralized in `src/data/content.ts`.
+Open the Vite URL including `/Multilingual-Minded/`. Tests cover filtering, stored-data resilience, lens persistence, drawers and focus, hash routing and deep links, saved ideas and plan statuses, meeting summaries, the look-fors, evidence categories, printing selection and palette contrast.
 
-The hero’s Language, Learning, and Both controls reveal examples for the selected classroom situation. A brief introductory animation stops automatically and is disabled for reduced-motion preferences. The site footer links to Scaffold as a companion project.
+Built with Vite, React, TypeScript, Tailwind CSS, a shadcn-style button primitive and Lucide icons. `src/tokens.css` holds the palette: white/light gray, indigo for EAL, cyan for learning support and near-black for shared actions. Inter is self-hosted with its license in `public/fonts/Inter-OFL.txt`. No stock imagery or remote fonts are loaded. QR codes are generated locally by `qrcode-generator`, pinned to **1.4.4**. Print card selects one strategy and includes both lenses, Say this, steps and a QR link. Plans and meeting summaries have separate print outputs for normal A4/Letter printing.
 
-`src/styles.css` defines the palette and darker text variants for tinted surfaces. `src/lib/palette.test.ts` checks normal-text contrast at 4.5:1 and control boundaries at 3:1. Bright pink is reserved for graphics; the text variants preserve the palette while meeting AA. Semantic need categories use blue for language, pink for attention and regulation, and violet for literacy and communication that span both lenses.
+## Content and review
 
-## Content and state
+Typed content lives in `multilingual-minded/src/data/`. All strategy examples and primers are drafts; every classroom example is fictional. See [CONTENT_REVIEW.md](CONTENT_REVIEW.md) for every strategy, primer and translation requiring review. `reviewStatus` stays in data and is not displayed publicly. Time and grade badges are editorial planning estimates, not research findings. Evidence labels describe the relationship of a source to the claim; Direct does not mean proven. Research wording and limitations follow the supplied Appendix A.
 
-Content is typed and lives in `multilingual-minded/src/data/`. The examples are newly authored; no earlier prototype data was supplied or imported. Strategies carry source links for the principles that informed them, rather than claiming direct evaluation of each example.
+Before a wider launch, ask these people to review:
 
-The app has no backend, analytics, account system, or third-party font request. Plans and reflection notes are stored as unencrypted JSON under `multilingual-minded.v1` in localStorage. They do not sync or leave the browser through the app. Anyone with access to the browser profile can read them. Use optional initials only; avoid identifying or sensitive notes. Browser data deletion removes saved work. Storage errors leave the app usable for the current session. Clipboard refusals open a manual-copy dialog.
+- A multilingual speech-language specialist, particularly for DLD, interpretation and AAC wording.
+- Multilingual learners and families, including secondary students and AAC users.
+- EAL and learning support teachers from two contrasting schools.
 
-Saved ideas and the plan have their own views and copy actions. Removing a strategy from the plan preserves its saved bookmark. Changes are written before a success confirmation appears; failed writes show session-only feedback and a **Retry saving** action that saves the complete current state. Opening the app alone never rewrites stored data. UI tests cover the full flow, restored state, and recovery from blocked storage.
+Use school processes for concerns. No fixed waiting period is required before discussion. Use the learner’s preferred identity-first or person-first language when known. EAL, SEND and US special education are service categories, not synonyms for neurodivergence or diagnosis. Source organizations do not endorse this project.
+
+## Local work and privacy
+
+The app has no backend, accounts, analytics or AI service. Copy buttons write only the selected text; Share explicitly copies a strategy link. Clipboard refusals open a manual-copy dialog. Opening a strategy does not copy anything.
+
+- Existing bookmarks, statuses and reflections keep their original `multilingual-minded.v1` JSON shape `{fav, stat, profs, cur}`. The historical `now-next` ID remains readable, including saved statuses and deep links, with the merged preview content.
+- Lens preference uses `mm.lens`.
+- Meeting summaries use `mm.meetings.v1`; the current meeting draft uses `mm.meeting-draft.v1`. Draft changes autosave; the final Save action adds or updates a saved meeting.
+
+All storage access is guarded. Success feedback follows a successful write. Failures retain session state and offer retry/copy options. Opening the app alone does not rewrite saved work. Existing look-for response IDs remain valid; because wording changed, the app asks teachers to review previous responses.
+
+Notes are unencrypted in the browser profile. They do not sync or leave the browser through the app, and browser data deletion removes them. Anyone with profile access can read them. Use optional initials and roles, never names or identifying, health or sensitive details. Learners and families may decline sensitive questions.
 
 ## Hosting
 
-GitHub Pages is deployed by `.github/workflows/deploy.yml` after tests and a production build pass on `main`. Pull requests run checks without publishing. Vite's base path is `/Multilingual-Minded/`, matching the repository name. If the repository or hosting path changes, update `vite.config.ts`.
+Live prototype: [Multilingual Minded](https://lenguajelabs-design.github.io/Multilingual-Minded/).
 
-Expected project URL: https://lenguajelabs-design.github.io/Multilingual-Minded/
+This is a Vite build deployed by `.github/workflows/deploy.yml` after tests and production build checks on `main`. GitHub Pages uses **Settings → Pages → Source: GitHub Actions**. Pull requests run checks without publishing. Vite's base is `/Multilingual-Minded/`; change it if the repository path changes.
 
-## Editorial review before a wider launch
-
-Ask EAL and learning support colleagues to review the examples together, then try the core flow with teachers from both groups. Invite neurodivergent educator and learner perspectives where appropriate. Review language accessibility, age/context fit, and the distinction between observed participation and inferred explanations. The source organizations do not endorse this project.
+If publication fails, check the latest Actions run, Pages source, `dist/index.html`, the Vite base and the asset paths. Hash routes avoid server-side route 404s. Implementation phases and UX rationale are recorded in [V2_IMPLEMENTATION.md](multilingual-minded/docs/V2_IMPLEMENTATION.md).

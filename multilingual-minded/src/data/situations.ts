@@ -109,7 +109,7 @@ export const SITUATIONS: Situation[] = [
       "The explanation of what is changing may not be fully accessible.",
     learning:
       "Uncertainty, a disrupted routine, or unfamiliar sensory demands may add difficulty.",
-    strategies: ["preview-change", "now-next", "learner-checkin"],
+    strategies: ["preview-change", "quiet-choice", "learner-checkin"],
     watch:
       "Ask what information is missing. Compare transitions with advance explanation and a familiar support route.",
     family:

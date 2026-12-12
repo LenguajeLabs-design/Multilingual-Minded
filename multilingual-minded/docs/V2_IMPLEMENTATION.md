@@ -22,3 +22,13 @@ Flow: notice a classroom moment → explore both lenses → open a concrete stra
 5. Appendix A content, optional descriptive look-fors, research labels, translated conversation starters, review inventory.
 
 Each phase is checked and committed independently. Production publication follows the final checks. Draft content is tracked in CONTENT_REVIEW.md.
+
+## Completed review
+
+All five phases are implemented. The visible library contains 30 strategy drafts; the historical `now-next` identifier remains accessible only for existing saved work and deep links. New meeting storage is separate from the original saved-state shape.
+
+Manual browser checks covered Home search, inline situation selection, strategy access, save → add → view plan, status persistence after reload, lens persistence, drawer Escape and focus return, meeting Back/Next/summary, primers, language switching and all routes at 375, 768 and 1280px. No horizontal overflow remained, including focused evidence tooltips. No browser errors were observed. Copy-on-open and print selection/QR contents are covered by automated tests.
+
+Two mobile issues found during review were corrected: confirmations covering drawer actions, and tooltip text extending past the viewport. Drawer feedback now sits inline; tooltips use bounded viewport positioning and dismiss with Escape. Situation chip labels are shorter on phones while their full accessible names remain available.
+
+Heuristic UX review (1–5, not an accessibility certification): clarity 4; visual hierarchy 4; usefulness 4; polish 4; accessibility 4; responsiveness 5; microcopy 4; consistency 4. Content quality still depends on the specialist, educator and native-speaker review listed in CONTENT_REVIEW.md.

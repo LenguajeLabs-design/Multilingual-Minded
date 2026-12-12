@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const colors = Object.fromEntries(
-  [...tokens.matchAll(/--([\w-]+):\s*(#[\da-f]{6});/gi)].map((m) => [m[1], m[2]]),
+  [...tokens.matchAll(/--([\w-]+):\s*(#[\da-f]{6});/gi)].map((m) => [
+    m[1],
+    m[2],
+  ]),
 );
 
 function luminance(hex: string) {
@@ -29,10 +32,18 @@ function contrast(first: string, second: string) {
 
 describe("tool palette contrast", () => {
   const textPairs = [
-    ["ink","page"],["ink","section"],["muted","page"],["muted","section"],
-    ["eal-text","eal-tint"],["learning-text","learning-tint"],
-    ["eal-text","page"],["learning-text","page"],["page","both"],
-    ["ink","eal-tint"],["ink","learning-tint"],["page","eal"],
+    ["ink", "page"],
+    ["ink", "section"],
+    ["muted", "page"],
+    ["muted", "section"],
+    ["eal-text", "eal-tint"],
+    ["learning-text", "learning-tint"],
+    ["eal-text", "page"],
+    ["learning-text", "page"],
+    ["page", "both"],
+    ["ink", "eal-tint"],
+    ["ink", "learning-tint"],
+    ["page", "eal"],
   ];
   it.each(textPairs)(
     "%s text on %s meets AA for normal text",

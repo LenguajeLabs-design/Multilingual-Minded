@@ -13,17 +13,7 @@
   --learning-text: #00739a;
   --both: #1d1d1f;
   --focus: #5e5ce6;
-  --blue: var(--eal);
-  --blue-ink: var(--eal-text);
-  --blue-tint: var(--eal-tint);
-  --pink: var(--learning);
-  --pink-text: var(--learning-text);
-  --pink-ink: var(--learning-text);
-  --pink-tint: var(--learning-tint);
-  --violet: var(--both);
-  --violet-ink: var(--ink);
-  --violet-tint: var(--section);
   --radius: 16px;
   --shadow: 0 3px 16px rgb(29 29 31 / 0.025);
-  --backdrop: rgb(29 29 31 / .32);
+  --backdrop: rgb(29 29 31 / 0.32);
 }

@@ -10,20 +10,28 @@ export const NEEDS: { id: Need; label: string; short: string }[] = [
     label: "Attention & planning",
     short: "Attention & planning",
   },
-  { id: "language", label: "Language & vocabulary", short: "Language" },
+  {
+    id: "language",
+    label: "Language & vocabulary",
+    short: "Language & vocabulary",
+  },
   {
     id: "communication",
     label: "Social communication",
-    short: "Communication",
+    short: "Social communication",
   },
-  { id: "literacy", label: "Reading & writing", short: "Literacy" },
-  { id: "regulation", label: "Regulation & sensory", short: "Regulation" },
+  { id: "literacy", label: "Reading & writing", short: "Reading & writing" },
+  {
+    id: "regulation",
+    label: "Regulation & sensory",
+    short: "Regulation & sensory",
+  },
 ];
 export const MOMENTS: Moment[] = [
   "Getting started",
   "During learning",
   "Discussion",
-  "Reading & writing",
+  "Reading and writing tasks",
   "Transitions",
 ];
 export const STATUSES: { id: Status; label: string }[] = [
@@ -51,7 +59,7 @@ export const SOURCES: {
     id: "bell",
     org: "The Bell Foundation",
     title: "A fuller picture of the learner",
-    url: "https://www.bell-foundation.org.uk/resources/guidance/schools-and-leaders/learners-with-special-educational-needs-or-disabilities/",
+    url: "https://www.bell-foundation.org.uk/app/uploads/2024/02/The-Bell-Foundation_EAL-SEND.pdf",
     description:
       "Guidance on integrated EAL and SEND provision, including observation, family knowledge, and collaboration between specialists.",
   },
@@ -64,46 +72,94 @@ export const SOURCES: {
       "The Universal Design for Learning Guidelines offer considerations for engagement, representation, and action and expression.",
   },
 ];
+SOURCES.push(
+  {
+    id: "asha",
+    org: "ASHA",
+    title: "Communication access",
+    url: "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/",
+    description: "Professional guidance on AAC and communication access.",
+  },
+  {
+    id: "wwc",
+    org: "WWC",
+    title: "Academic content and literacy",
+    url: "https://ies.ed.gov/ncee/wwc/PracticeGuide/19",
+    description:
+      "2014 practice guide for elementary and middle-school English learners; indirect evidence for this intersection.",
+  },
+  {
+    id: "kuster",
+    org: "Kuster et al. (2018)",
+    title: "Font choices and reading",
+    url: "https://doi.org/10.1007/s11881-017-0154-6",
+    description: "Study of Dyslexie font, not a multilingual intervention.",
+  },
+  {
+    id: "kim",
+    org: "Kim et al. (2026)",
+    title: "Transition interventions",
+    url: "https://doi.org/10.1177/01454455261421144",
+    description:
+      "Targeted review of transition interventions in disability populations; indirect evidence.",
+  },
+);
 export const QUESTIONS = [
   {
     id: "strengths",
     group: "Start with strengths",
-    text: "Have we asked the learner what helps them participate and show what they know?",
+    text: "Where is the learner already successful?",
+    detail:
+      "Which part of the task became easier, and which goal are we still teaching?",
   },
   {
     id: "interests",
-    group: "Start with strengths",
-    text: "Do we have examples of strengths, interests, and successful learning situations?",
-  },
-  {
-    id: "languages",
-    group: "Understand the language context",
-    text: "Do we know which languages the learner uses, with whom, and for which activities?",
+    group: "Check access",
+    text: "Can the learner access the information?",
+    detail:
+      "Follow up on hearing and vision with the right team, but don’t record health details. Check that the signal is noticeable and understood. Change one access condition where you can.",
   },
   {
     id: "opportunity",
-    group: "Understand the language context",
-    text: "Have we considered prior schooling, access to teaching, and familiarity with this task?",
+    group: "Understand the task",
+    text: "What language and learning opportunities sit behind the task?",
+    detail:
+      "Make the lesson’s actual demand and the teaching given visible. If you compare with peers, choose similar exposure, literacy instruction and schooling. Differences still need interpretation.",
   },
   {
-    id: "supports",
-    group: "Explore access together",
-    text: "Have we tried explicit language support alongside an accessible way to take part?",
+    id: "languages",
+    group: "Understand the task",
+    text: "What do we know about the skill across languages?",
+    detail:
+      "Consider the skill where the learner has had the opportunity to learn or use it. A strength in one language does not rule out a learning or communication need. Formal assessment needs qualified interpretation.",
   },
   {
     id: "settings",
-    group: "Explore access together",
-    text: "Have we gathered observations across tasks, settings, and languages where possible?",
+    group: "Review access together",
+    text: "What changes across tasks and settings?",
+    detail:
+      "Success with peers does not rule out unmet need in group instruction. Observe language, sensory load and planning demands, not behaviour in isolation.",
   },
   {
-    id: "family",
-    group: "Bring perspectives together",
-    text: "Have we invited family knowledge, using an interpreter if needed?",
+    id: "supports",
+    group: "Review access together",
+    text: "What happens when support is taught and used consistently?",
+    detail:
+      "Check that the support was within reach and understood, and what changed beyond starting the task. Agree a review date. Never wait a set number of weeks before discussing a concern.",
   },
   {
     id: "team",
-    group: "Bring perspectives together",
-    text: "Have EAL, learning support, and classroom colleagues agreed a shared next step?",
+    group: "Keep the goal visible",
+    text: "Does the response format hide what the learner knows?",
+    detail:
+      "Picking a card does not show reasoning on its own, so offer an accessible follow-up. If reading, speech or writing is the skill being taught, assess it separately.",
+  },
+  {
+    id: "family",
+    group: "Listen to the learner and family",
+    text: "What do the learner and family notice over time?",
+    detail:
+      "Ask the learner directly, in their preferred mode, and don’t substitute the family’s view for theirs. Either may decline sensitive questions. Ask where a support feels tiring or stigmatising.",
   },
 ];
 export const FAMILY = [

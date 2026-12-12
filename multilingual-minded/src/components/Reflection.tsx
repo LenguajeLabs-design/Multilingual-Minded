@@ -29,8 +29,6 @@ export function Reflection({
         p.id === profile.id ? { ...p, ...changes } : p,
       ),
     }));
-  const answered = QUESTIONS.filter((q) => profile.answers[q.id]).length;
-  const gaps = QUESTIONS.filter((q) => profile.answers[q.id] !== "yes");
   function addProfile() {
     const value = initials
       .replace(/[^a-z]/gi, "")
@@ -67,14 +65,18 @@ export function Reflection({
         <div className="section-heading">
           <div>
             <p className="eyebrow">A fuller picture</p>
-            <h2>Stay curious. Look together.</h2>
+            <h2>Explore eight look-fors</h2>
           </div>
           <p>
-            Gather perspectives before drawing conclusions. These questions
-            guide a conversation; they do not score or classify a learner.
+            These optional, descriptive look-fors guide a conversation; they do
+            not score or classify a learner.
           </p>
         </div>
         {!storageAvailable && <StorageNotice onRetry={onRetry} />}
+        <p className="small-note lookfor-update">
+          The look-fors have been updated. Review any previously saved responses
+          with your team.
+        </p>
         <div className="profile-bar">
           <label htmlFor="profile">Reflection for</label>
           <select
@@ -167,7 +169,10 @@ export function Reflection({
                 <legend>{group}</legend>
                 {QUESTIONS.filter((q) => q.group === group).map((q) => (
                   <div className="question" key={q.id}>
-                    <p id={`question-${q.id}`}>{q.text}</p>
+                    <p id={`question-${q.id}`}>
+                      <strong>{q.text}</strong>
+                    </p>
+                    <p className="lookfor-detail">{q.detail}</p>
                     <div
                       className="segments"
                       role="group"
@@ -207,33 +212,10 @@ export function Reflection({
             <p className="summary-intro">
               Useful support starts with a fuller picture, not a verdict.
             </p>
-            <div aria-live="polite">
-              <div className="progress-label">
-                <span>Reflection progress</span>
-                <span>
-                  {answered} / {QUESTIONS.length}
-                </span>
-              </div>
-              <progress
-                value={answered}
-                max={QUESTIONS.length}
-                aria-label="Questions considered"
-              />
-              <p className="summary-message">
-                {answered === 0
-                  ? "Start anywhere. Notice what you already know and what you could explore together."
-                  : gaps.length === 0
-                    ? "You have considered all eight areas. Bring the examples together with the learner, family, and team, then agree a support and review date."
-                    : `${answered} question${answered === 1 ? " has" : "s have"} been considered. Choose one information gap to explore next.`}
-              </p>
-            </div>
-            {answered > 0 && gaps.length > 0 && (
-              <p className="next-question">
-                <strong>One place to return to</strong>
-                <br />
-                {gaps[0].text}
-              </p>
-            )}
+            <p className="summary-message">
+              Start anywhere. Use observations and the learner’s account to
+              agree a next step. No totals or learner scores.
+            </p>
             <label htmlFor="reflection-notes">Notes & agreed next step</label>
             <p className="summary-hint" id="note-hint">
               Record supports and observations. Avoid names or identifying

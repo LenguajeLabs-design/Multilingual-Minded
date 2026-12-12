@@ -4,14 +4,15 @@ export type Moment =
   | "Getting started"
   | "During learning"
   | "Discussion"
-  | "Reading & writing"
+  | "Reading and writing tasks"
   | "Transitions";
 export type Status = "want" | "trying" | "worked" | "rethink";
-export type SourceId = "wida" | "bell" | "cast";
+export type SourceId =
+  "wida" | "bell" | "cast" | "asha" | "wwc" | "kuster" | "kim";
 export type Evidence = "Direct" | "Indirect" | "Guidance" | "Illustrative";
 export interface Strategy {
   twoMinute: string;
-  example: {grade: string; subject: string; text: string};
+  example: { grade: string; subject: string; text: string };
   sayThis: string;
   time: "2 min" | "5 min" | "10 min";
   grades: string;

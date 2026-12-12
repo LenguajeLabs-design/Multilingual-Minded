@@ -121,7 +121,7 @@ export function reflectionText(profile: Profile): string {
     "",
     ...QUESTIONS.map(
       (q) =>
-        `${q.text}\n${({ yes: "Explored", no: "Not yet", unsure: "Need to check" } as const)[profile.answers[q.id]] || "Not answered"}`,
+        `${q.text}\n${q.detail}\n${({ yes: "Explored", no: "Not yet", unsure: "Need to check" } as const)[profile.answers[q.id]] || "Not answered"}`,
     ),
     "",
     `Notes and shared next step:\n${profile.notes || "No notes added."}`,

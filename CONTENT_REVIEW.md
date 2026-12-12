@@ -243,3 +243,18 @@ All items below are drafts for Federico and educator review. Every classroom exa
 - [ ] Fictional Grade 5 English example: A family describes a preferred way of sharing stories; the learner chooses whether to try it in planning a class story.
 
 - [ ] Review steps, Say this, grade range, both lenses, review question and evidence label in `src/data/strategies.ts`.
+
+## Primer drafts
+
+All 10 primers in `multilingual-minded/src/data/primers.ts` need specialist and educator review. Each includes four sections, an adapted fictional classroom example, Try this week, Ask your colleague, an evidence label and its original guidance link.
+
+- [ ] What WIDA levels 2–3 mean in a lesson — check grade/domain qualifications against WIDA Can Do guidance.
+- [ ] Find language demands inside a task.
+- [ ] A low English score is not a learning profile.
+- [ ] Use home languages as a resource.
+- [ ] Consider exposure and opportunity to learn.
+- [ ] Notice planning demands in a lesson.
+- [ ] Review sensory load and the environment.
+- [ ] Keep communication available beyond speech — multilingual AAC specialist review.
+- [ ] Use Universal Design for Learning.
+- [ ] Ask what helps rather than prescribing from a label.

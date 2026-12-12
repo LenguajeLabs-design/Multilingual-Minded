@@ -329,6 +329,7 @@ dialog {
 .bottom-nav {
   display: none;
 }
+.library-evidence-entry { margin-block: 24px; }
 .site-footer {
   display: flex;
   flex-wrap: wrap;

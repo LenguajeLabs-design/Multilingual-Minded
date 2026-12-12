@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { SOURCES } from "../data/content";
+import { resourcesForSource } from "../data/library/catalog";
 import { FINDINGS, MISSING_VOICES } from "../data/research";
 import { EvidenceChip, EvidenceGuide } from "./Evidence";
 import { IconBadge, PageHero, type Tone } from "./Visuals";
@@ -48,17 +50,34 @@ const SUMMARY: { title: string; text: string; icon: LucideIcon; tone: Tone }[] =
   },
 ];
 
-export function HowWeKnow() {
+export function HowWeKnow({ sourceId = "" }: { sourceId?: string }) {
+  useEffect(() => {
+    if (!SOURCES.some((s) => s.id === sourceId)) return;
+    const item = document.getElementById(`source-${sourceId}`);
+    item?.focus({ preventScroll: true });
+    item?.scrollIntoView({ block: "center" });
+  }, [sourceId]);
   const research = SOURCES.filter((s) => s.kind === "Research");
   const guidance = SOURCES.filter((s) => s.kind === "Guidance");
   const list = (items: typeof SOURCES) => (
     <ul className="reference-list">
       {items.map((s) => (
-        <li key={s.id}>
+        <li key={s.id} id={`source-${s.id}`} tabIndex={-1}>
           <a href={s.url} target="_blank" rel="noreferrer">
             {s.org}
           </a>
           . <em>{s.title}.</em> {s.description}
+          {resourcesForSource(s.id).length > 0 && (
+            <p>
+              <a className="text-link" href={`#/library?research=${s.id}`}>
+                Explore related library resources
+              </a>
+              <span className="small-note">
+                {" "}
+                · Further reading, not study validation of a video.
+              </span>
+            </p>
+          )}
         </li>
       ))}
     </ul>
@@ -82,6 +101,13 @@ export function HowWeKnow() {
         ))}
       </div>
       <EvidenceGuide />
+      <p className="reading-column library-evidence-entry">
+        <a className="text-link" href="#/library">
+          Explore the Library
+        </a>{" "}
+        for videos and practical guidance as resources complete editorial
+        review.
+      </p>
       <h2>What the research says</h2>
       <div className="research-list">
         {FINDINGS.map((f) => (

@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   Bookmark,
   BookOpen,
@@ -8,13 +15,21 @@ import {
   Home,
   Info,
   Languages,
+  Library as LibraryIcon,
   MessageCircle,
   Search,
   Users,
   X,
 } from "lucide-react";
 import { flushSync } from "react-dom";
-import { BRAND, MOMENTS, NEEDS, PROMPTS, STATUSES } from "./data/content";
+import {
+  BRAND,
+  MOMENTS,
+  NEEDS,
+  PROMPTS,
+  SOURCES,
+  STATUSES,
+} from "./data/content";
 import { STRATEGIES, ALL_STRATEGIES } from "./data/strategies";
 import { SITUATIONS } from "./data/situations";
 import type { Status } from "./data/types";
@@ -42,6 +57,7 @@ import { Learn } from "./components/Learn";
 import { Meetings } from "./components/Meetings";
 import { useMeetings } from "./lib/meetings";
 import { EvidenceGuide } from "./components/Evidence";
+const Library = lazy(() => import("./components/Library"));
 type Toast = {
   message: string;
   kind: "success" | "warning";
@@ -53,6 +69,7 @@ const navigation = [
   { path: "/plan-together", label: "Plan together", icon: Users },
   { path: "/families", label: "Families", icon: MessageCircle },
   { path: "/learn", label: "Learn", icon: Languages },
+  { path: "/library", label: "Library", icon: LibraryIcon },
 ];
 export default function App() {
   return (
@@ -101,9 +118,14 @@ function Application() {
     const name =
       navigation.find((n) => n.path === route.page)?.label ||
       (route.page === "/evidence" ? "How we know" : "About");
-    document.title = `${drawerStrategy?.title || name} · ${BRAND.name}`;
+    if (route.page !== "/library")
+      document.title = `${drawerStrategy?.title || name} · ${BRAND.name}`;
     if (!route.strategy && previousPage.current !== route.page) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      const referenceDestination =
+        route.page === "/evidence" &&
+        SOURCES.some((s) => s.id === route.sourceId);
+      if (!referenceDestination)
+        window.scrollTo({ top: 0, behavior: "instant" });
       previousPage.current = route.page;
     }
   }, [route.page, drawerStrategy]);
@@ -532,7 +554,20 @@ function Application() {
     );
   else if (displayPage === "/families") page = <Families copy={copy} />;
   else if (displayPage === "/learn") page = <Learn />;
-  else if (displayPage === "/evidence") page = <HowWeKnow />;
+  else if (displayPage === "/library")
+    page = (
+      <Suspense
+        fallback={
+          <p className="workspace container" role="status">
+            Loading library…
+          </p>
+        }
+      >
+        <Library route={route} copy={copy} />
+      </Suspense>
+    );
+  else if (displayPage === "/evidence")
+    page = <HowWeKnow sourceId={route.sourceId} />;
   else page = <About />;
   return (
     <>

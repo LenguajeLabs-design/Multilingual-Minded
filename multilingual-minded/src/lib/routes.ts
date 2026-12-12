@@ -7,16 +7,63 @@ export const PAGES = [
   "/learn",
   "/about",
   "/evidence",
+  "/library",
 ] as const;
-export function parseRoute(hash: string) {
+export interface Route {
+  page: string;
+  strategy: string;
+  situation: string;
+  libraryView: string;
+  resourceId: string;
+  collectionId: string;
+  review: boolean;
+  research: string;
+  sourceId: string;
+}
+export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#/, "") || "/";
-  const match = path.match(/^\/strategies\/([a-z0-9-]+)$/);
-  if (match) return { page: "/strategies", strategy: match[1] };
   const [page, params] = path.split("?");
-  return {
-    page: PAGES.includes(page as (typeof PAGES)[number]) ? page : "/",
+  const search = new URLSearchParams(params);
+  const base = {
     strategy: "",
-    situation: new URLSearchParams(params).get("situation") || "",
+    situation: search.get("situation") || "",
+    libraryView: "discover",
+    resourceId: "",
+    collectionId: "",
+    review: search.get("review") === "1",
+    research: search.get("research") || "",
+    sourceId: search.get("source") || "",
+  };
+  const match = page.match(/^\/strategies\/([a-z0-9-]+)$/);
+  if (match) return { ...base, page: "/strategies", strategy: match[1] };
+  if (page === "/library" || page.startsWith("/library/")) {
+    const watch = page.match(/^\/library\/watch\/([a-z0-9-]+)$/);
+    const collection = page.match(/^\/library\/collections\/([a-z0-9-]+)$/);
+    const view =
+      page === "/library"
+        ? "discover"
+        : page === "/library/collections"
+          ? "collections"
+          : page === "/library/saved"
+            ? "saved"
+            : page === "/library/history"
+              ? "history"
+              : watch
+                ? "watch"
+                : collection
+                  ? "collection"
+                  : "missing";
+    return {
+      ...base,
+      page: "/library",
+      libraryView: view,
+      resourceId: watch?.[1] || "",
+      collectionId: collection?.[1] || "",
+    };
+  }
+  return {
+    ...base,
+    page: PAGES.includes(page as (typeof PAGES)[number]) ? page : "/",
   };
 }
 export function useHashRoute() {

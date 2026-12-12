@@ -8,7 +8,16 @@ export type Moment =
   | "Transitions";
 export type Status = "want" | "trying" | "worked" | "rethink";
 export type SourceId = "wida" | "bell" | "cast";
+export type Evidence = "Direct" | "Indirect" | "Guidance" | "Illustrative";
 export interface Strategy {
+  twoMinute: string;
+  example: {grade: string; subject: string; text: string};
+  sayThis: string;
+  time: "2 min" | "5 min" | "10 min";
+  grades: string;
+  evidence: Evidence[];
+  printable?: "frame-card" | "checklist" | "visual-sequence";
+  reviewStatus: "draft" | "reviewed";
   id: string;
   title: string;
   description: string;

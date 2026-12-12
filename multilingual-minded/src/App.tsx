@@ -37,6 +37,7 @@ import { useSavedState } from "./lib/useSavedState";
 import { Button } from "./components/ui/button";
 import { StrategyCard } from "./components/StrategyCard";
 import { Reflection } from "./components/Reflection";
+import { StrategyDrawer } from "./components/StrategyDrawer";
 import { NoticeHome } from "./components/NoticeHome";
 import { LensProvider, LensSwitch } from "./components/Lens";
 import { StorageNotice } from "./components/StorageNotice";
@@ -86,6 +87,8 @@ function Application() {
   const [moment, setMoment] = useState("");
   const [savedOnly, setSavedOnly] = useState(false);
   const [opened, setOpened] = useState<string[]>([]);
+  const [drawerId,setDrawerId]=useState("");
+  const [showAll,setShowAll]=useState(false);
   const [highlighted, setHighlighted] = useState("");
   const [menu, setMenu] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -141,29 +144,7 @@ function Application() {
   );
   const planCount = STRATEGIES.filter((s) => state.stat[s.id]).length;
   const savedIdeas = STRATEGIES.filter((s) => state.fav.includes(s.id));
-  function jump(id: string) {
-    setQuery("");
-    setNeed("");
-    setMoment("");
-    setSavedOnly(false);
-    setOpened((s) => (s.includes(id) ? s : [...s, id]));
-    setHighlighted(id);
-    clearTimeout(highlightTimer.current);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        const el = document.getElementById(`strategy-${id}`);
-        el?.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-            .matches
-            ? "instant"
-            : "smooth",
-          block: "start",
-        });
-        el?.focus({ preventScroll: true });
-      }),
-    );
-    highlightTimer.current = setTimeout(() => setHighlighted(""), 3000);
-  }
+  function jump(id: string) { setDrawerId(id); }
   function save(id: string) {
     const result = update((s) => ({
       ...s,
@@ -508,7 +489,7 @@ function Application() {
               </span>
             </div>
             <div className="strategy-grid">
-              {filtered.map((s) => (
+              {filtered.slice(0,showAll?filtered.length:9).map((s) => (
                 <StrategyCard
                   key={s.id}
                   strategy={s}
@@ -521,14 +502,11 @@ function Application() {
                   onAddToPlan={() => addToPlan(s.id)}
                   onViewPlan={() => setPlanView("plan")}
                   onStatus={(value) => status(s.id, value)}
-                  onOpen={(open) =>
-                    setOpened((prev) =>
-                      open ? [...prev, s.id] : prev.filter((x) => x !== s.id),
-                    )
-                  }
+                  onOpen={() => jump(s.id)}
                 />
               ))}
             </div>
+            {!showAll && filtered.length>9 && <Button variant="outline" onClick={()=>setShowAll(true)}>Show all {filtered.length}</Button>}
             {!filtered.length && (
               <div className="empty-state">
                 <Search size={28} />
@@ -1000,6 +978,7 @@ function Application() {
           </Button>
         )}
       </div>
+      {drawerId && <StrategyDrawer strategy={STRATEGIES.find(s=>s.id===drawerId)!} saved={state.fav.includes(drawerId)} available={storageAvailable} status={state.stat[drawerId]} onClose={()=>setDrawerId("")} onSave={()=>save(drawerId)} onAdd={()=>addToPlan(drawerId)} onStatus={v=>status(drawerId,v)} copy={copy} />}
       <dialog
         ref={fallbackDialog}
         className="copy-dialog"

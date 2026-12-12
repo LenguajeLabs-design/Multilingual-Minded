@@ -1,0 +1,5 @@
+import { useId } from 'react';
+import type { Evidence } from '../data/types';
+export const EVIDENCE:Record<Evidence,string>={Direct:'Studied learners who are both multilingual and disabled or neurodivergent, on a relevant question. Does not mean “proven”.',Indirect:'Evidence from EAL-only, diagnosis-only or general school populations, or covering only part of the claim.',Guidance:'Professional guidance or a design framework (WIDA, Bell Foundation, CAST, ASHA).',Illustrative:'A local example with no comparison group.'};
+export function EvidenceChip({label}:{label:Evidence}) {const id=useId();return <span className="evidence-chip" tabIndex={0} aria-describedby={id}>{label}<span role="tooltip" id={id}>{EVIDENCE[label]}</span></span>;}
+export function EvidenceGuide(){return <details className="evidence-guide"><summary>How to read the evidence</summary><div>{Object.entries(EVIDENCE).map(([label,text])=><p key={label}><strong>{label}.</strong> {text}</p>)}<p>Most research comes from primary-age learners, often Spanish–English in the US. For ages 11–18, treat suggestions as adaptations to review with students.</p></div></details>;}

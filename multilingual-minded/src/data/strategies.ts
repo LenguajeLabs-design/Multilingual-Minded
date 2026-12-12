@@ -1,5 +1,6 @@
 import type { Strategy } from "./types";
-export const STRATEGIES: Strategy[] = [
+type BaseStrategy = Omit<Strategy,"twoMinute"|"example"|"sayThis"|"time"|"grades"|"evidence"|"printable"|"reviewStatus">;
+const BASE: BaseStrategy[] = [
   {
     id: "first-step",
     title: "Make the first step visible",
@@ -462,4 +463,199 @@ export const STRATEGIES: Strategy[] = [
       "Which format supports comprehension, and which reading skills need separate instruction?",
     sources: ["cast", "wida"],
   },
+
+  {id:"exact-instructions",title:"Say exactly what the task requires",description:"Keep the academic term and model the thinking.",needs:["language","attention"],moment:"During learning",steps:["Name the action and explain an important academic word using an example.","Think aloud through the reasoning the response needs, not only the first action.","Invite an accessible explanation of what the task asks."],frame:"Justify means give a reason and evidence. Which detail supports your idea, and how?",eal:"Explicit task language connects an academic term to the thinking it expresses.",support:"A visible model gives a reference for organizing the expected response.",observe:"Can the learner explain the task and show the reasoning with an accessible response?",sources:["wida","cast"]},
+  {id:"text-navigation",title:"Make the text easier to navigate",description:"Offer layout choices while keeping the reading goal clear.",needs:["literacy","attention"],moment:"Reading & writing",steps:["Offer adjustable spacing, line length and a familiar font.","Ask which layout helps the learner find the next section; retain access to the full text.","Review navigation and comprehension separately. Teach and assess decoding separately when that is the goal."],frame:"Which layout helps you find your place? Show me the part that supports your idea.",eal:"Clear navigation can make headings and the structure of a text easier to discuss.",support:"Layout is an access choice, rather than a reading intervention or a substitute for teaching.",observe:"What changed in navigation, comprehension and decoding? Keep those observations separate.",sources:["cast"]},
+  {id:"language-move",title:"Teach one useful language move through several tasks",description:"Model, rehearse and transfer a purposeful language pattern.",needs:["language","literacy"],moment:"During learning",steps:["Model a move such as comparing, using a few key words and a concrete example.","Revisit the words in several tasks and rehearse with a partner or communication tool.","Apply the move to a new example and check the meaning, with cues as needed."],frame:"Both __ and __ have __. One difference is __. Which example shows that?",eal:"Repeated teaching connects a language pattern to content and meaningful use.",support:"A stable pattern and accessible rehearsal provide a reference while the content changes.",observe:"Can the learner use the move with a fresh example and explain its meaning?",sources:["wida"]},
+  {id:"goal-check",title:"Separate the goal from the response format",description:"Decide what this task is meant to show.",needs:["literacy","communication"],moment:"Getting started",steps:["Write the shared learning goal in one sentence.","Name which demands are part of the goal and which can change.","Offer an accessible response and a follow-up that reveals reasoning."],frame:"Today we are checking your explanation of __. You can show it with __, then tell or show why.",eal:"A clear goal helps distinguish content understanding from the English used to express it.",support:"Flexible response design can preserve challenge while removing unrelated access demands.",observe:"Is the learning goal visible in the response? Which skill needs its own assessment?",sources:["cast","wida"]},
+  {id:"teach-script",title:"Teach reading skills for the language and script",description:"Match explicit instruction to what is being read.",needs:["literacy","language"],moment:"Reading & writing",steps:["Identify the reading skill being taught in this language and script.","Model a small part explicitly with appropriate materials and qualified teaching support.","Keep access to content through other formats while checking the taught skill separately."],frame:"Watch how this part works in this script. Let us practise one example together.",eal:"Literacy experiences across languages inform planning without assuming scripts work alike.",support:"Specific instruction and accessible content serve different learning purposes and can be planned together.",observe:"What can the learner do with the taught skill, and what instruction do they need next?",sources:["wida","cast"]},
+  {id:"family-knowledge",title:"Bring family knowledge into the next lesson",description:"Ask one useful question and agree what to try.",needs:["communication","language"],moment:"Getting started",steps:["Ask which language and interpretation support the family prefers.","Share one descriptive observation and invite an example from their context, without requesting sensitive details.","Ask the learner directly too, then agree one support and a review date."],frame:"We noticed __ during __. What do you notice, and what would you like us to try?",eal:"Family knowledge provides context about language use and opportunities to learn.",support:"Different perspectives help the team plan access without treating one account as a diagnosis.",observe:"What changed after acting on the learner and family's suggestions?",sources:["bell","wida"]},
 ];
+
+const CONCRETE: Record<string, [string,string,string,string]> = {
+  "first-step": [
+    "Show one first action beside the full learning goal, then check in.",
+    "4",
+    "Science",
+    "Before explaining evaporation, the teacher models choosing one observation; the learner sketches an observation before composing the explanation."
+  ],
+  "show-and-say": [
+    "Demonstrate one action while saying it, and leave the cue visible.",
+    "3",
+    "Mathematics",
+    "The teacher demonstrates sorting one shape and leaves the example beside the remaining shapes."
+  ],
+  "preview-words": [
+    "Teach one essential word with an image and use it in the actual task.",
+    "5",
+    "Geography",
+    "The class connects erosion to a photograph and a familiar-language explanation before describing a river bank."
+  ],
+  "rehearse": [
+    "Give a question, thinking time and a choice of rehearsal mode.",
+    "7",
+    "History",
+    "Learners prepare a claim with a trusted partner or typed notes before choosing how to contribute."
+  ],
+  "think-any-language": [
+    "Invite a sketch or note in any useful language, then build a response together.",
+    "6",
+    "Science",
+    "A learner plans a food-chain explanation with bilingual labels before choosing English words for the audience."
+  ],
+  "worked-example": [
+    "Model one reasoning decision and leave the example in reach.",
+    "8",
+    "Mathematics",
+    "The teacher annotates why an equation step is valid; learners apply that decision to a different equation."
+  ],
+  "response-choice": [
+    "Name the goal and offer two accessible response options with a reasoning follow-up.",
+    "4",
+    "Science",
+    "A learner selects an image and uses an established communication system to explain which detail shows a material is waterproof."
+  ],
+  "quiet-choice": [
+    "Offer a voluntary quieter option that keeps the lesson and peers accessible.",
+    "6",
+    "English",
+    "The learner chooses a quieter seat with the same text and a partner check-in; the instruction remains available."
+  ],
+  "now-next": [
+    "Show now and next with a cue the learner understands.",
+    "3",
+    "Art",
+    "The teacher shows the current sketch and the next material; the learner chooses when to ask a question."
+  ],
+  "wait-time": [
+    "Ask one question, pause, and offer a sketch or later contribution.",
+    "5",
+    "Mathematics",
+    "Everyone has thinking time to compare fractions before choosing a private or partner response."
+  ],
+  "task-checklist": [
+    "Co-write three steps and model checking the first.",
+    "7",
+    "Science",
+    "A learner uses a short practical checklist to return to the experiment after collecting equipment."
+  ],
+  "chunk-text": [
+    "Mark a short section and give it one reading purpose.",
+    "6",
+    "History",
+    "The teacher marks a paragraph to find evidence of trade, then connects it back to the full source."
+  ],
+  "flexible-frame": [
+    "Offer one purposeful sentence starter alongside an unframed option.",
+    "5",
+    "Science",
+    "Learners can use a cause-and-effect starter or their own wording to explain a changed shadow."
+  ],
+  "partner-roles": [
+    "Demonstrate two flexible roles and an accessible way to join.",
+    "4",
+    "Geography",
+    "Partners can build an idea or ask a question about a map using speech, notes or their communication tools."
+  ],
+  "check-meaning": [
+    "Invite a first action or example to check your explanation.",
+    "3",
+    "Mathematics",
+    "The learner shows where to begin measuring; the teacher clarifies the starting point privately."
+  ],
+  "word-revisit": [
+    "Use one familiar word in a fresh example with a helpful cue.",
+    "7",
+    "Science",
+    "Learners connect the word absorb to soil after using it with a sponge in an earlier lesson."
+  ],
+  "movement-choice": [
+    "Offer a pause and agree an accessible route back into the task.",
+    "5",
+    "English",
+    "The learner chooses a movement pause and returns to an available model and partner summary."
+  ],
+  "preview-change": [
+    "Explain one upcoming change and check which information is still missing.",
+    "4",
+    "Science",
+    "Within a lesson, the teacher previews moving from observation to discussion; before a library visit, they show where to ask for support."
+  ],
+  "organize-ideas": [
+    "Collect three ideas in any mode, then group two that belong together.",
+    "8",
+    "History",
+    "A learner moves notes into a claim-and-evidence sequence before composing a paragraph."
+  ],
+  "repair-phrase": [
+    "Practise one established cue for asking someone to show or explain again.",
+    "6",
+    "Mathematics",
+    "A learner uses an agreed gesture to ask which part of the diagram a partner means."
+  ],
+  "visual-anchor": [
+    "Keep one labelled diagram in view and refer to it once.",
+    "4",
+    "Science",
+    "The teacher and learner mark the current stage on a simple water-cycle diagram."
+  ],
+  "learner-checkin": [
+    "Ask privately which support to keep, change or stop.",
+    "7",
+    "English",
+    "The learner types that a public prompt feels conspicuous, and the team agrees a private cue."
+  ],
+  "shared-observation": [
+    "Compare one task demand and one support with a colleague.",
+    "6",
+    "Geography",
+    "EAL and learning support colleagues compare the language, noise and planning demands of two map tasks."
+  ],
+  "supported-reread": [
+    "Read or listen to one short passage, then revisit it for meaning.",
+    "5",
+    "History",
+    "The learner hears a source read aloud and points to evidence; decoding is checked in a separate taught task."
+  ],
+  "exact-instructions": [
+    "Explain one academic term and model the reasoning it asks for.",
+    "7",
+    "Science",
+    "The teacher keeps justify in the task, shows a claim with evidence, and asks learners to explain how the evidence fits."
+  ],
+  "text-navigation": [
+    "Offer two familiar layouts and ask which helps navigation.",
+    "8",
+    "English",
+    "The learner chooses wider spacing for a source; comprehension and decoding are reviewed separately."
+  ],
+  "language-move": [
+    "Model one comparison, rehearse it and apply it to a new pair.",
+    "4",
+    "Science",
+    "After comparing two leaves, partners reuse the taught comparison words with two rocks."
+  ],
+  "goal-check": [
+    "Name the goal and identify one response demand that can change.",
+    "6",
+    "Geography",
+    "The goal is explaining a settlement pattern; a learner annotates a map and explains using their communication tool."
+  ],
+  "teach-script": [
+    "Model one taught reading skill in the appropriate language and script.",
+    "3",
+    "Literacy",
+    "The teacher models a script-appropriate reading feature, while another format keeps the class story accessible."
+  ],
+  "family-knowledge": [
+    "Ask one family question and agree one classroom action to review.",
+    "5",
+    "English",
+    "A family describes a preferred way of sharing stories; the learner chooses whether to try it in planning a class story."
+  ]
+};
+
+export const STRATEGIES: Strategy[] = BASE.map(s => {
+ const [twoMinute,grade,subject,text]=CONCRETE[s.id];
+ return {...s,twoMinute,example:{grade:`Grade ${grade}`,subject,text},sayThis:s.frame,time:["preview-words","language-move","worked-example","teach-script"].includes(s.id)?"5 min":"2 min",grades:"Grades 3–8; adapt with the learner",evidence:["Guidance"],printable:s.id==='task-checklist'?'checklist':s.id==='now-next'?'visual-sequence':'frame-card',reviewStatus:"draft"};
+});

@@ -845,7 +845,7 @@ export default function Library({ route, copy }: Props) {
         ) : resources.length ? (
           <>
             {[
-              ["Start Here", resources.filter((r) => r.featured).slice(0, 3)],
+              ["Start here", resources.filter((r) => r.featured).slice(0, 3)],
               [
                 "Recently Added",
                 [...resources]

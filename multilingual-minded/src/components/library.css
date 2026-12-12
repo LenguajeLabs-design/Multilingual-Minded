@@ -682,3 +682,14 @@
     padding-inline: 18px;
   }
 }
+/* Match the site's type system and panels on the lavender canvas. */
+.library-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+.library-discovery,
+.library-source-panel {
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line);
+}

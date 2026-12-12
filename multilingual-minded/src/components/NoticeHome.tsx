@@ -19,6 +19,7 @@ import {
 import { SITUATIONS } from "../data/situations";
 import { STRATEGIES } from "../data/strategies";
 import { LensBlocks, LensSwitch } from "./Lens";
+import { Splash } from "./Splash";
 export const situationIcons = [
   Waypoints,
   Ear,
@@ -129,9 +130,11 @@ export function NoticeHome({
     setActive(-1);
   }
   return (
-    <section className="notice-home container">
+    <>
+    <Splash />
+    <section className="notice-home container" id="notice-tool">
       <div className="page-intro">
-        <h1>What are you noticing today?</h1>
+        <h2 className="tool-title">What are you noticing today?</h2>
         <p>Choose a classroom moment. Find one thing to try together.</p>
       </div>
       <div className="notice-search">
@@ -296,5 +299,6 @@ export function NoticeHome({
         teaching aid, not a diagnosis.
       </p>
     </section>
+    </>
   );
 }

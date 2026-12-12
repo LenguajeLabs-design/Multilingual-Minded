@@ -9,10 +9,11 @@ Practical support where multilingual learning and neurodiversity meet. A shared 
 - **Plan together:** eight optional descriptive look-fors, separate reflections, an eight-step planning meeting, saved meeting summaries and optional copyable AI planning prompts. No learner scores or diagnostic conclusions.
 - **Families:** four conversation starters in English, Simplified Chinese and Korean. Translations require native-speaker review.
 - **Learn:** two tracks of five source-linked primers, with classroom adaptations, Try this week and Ask your colleague.
+- **Library:** source-attributed videos and educational resources, search and combined filters, six collections, local bookmarks and learning history. Candidates are available in a development-only editorial preview; human approval is required before public inclusion. See [LIBRARY.md](LIBRARY.md).
 - **About:** project story and a link to the evidence.
 - **How we know (`#/evidence`):** a plain-language research summary, evidence labels, research findings, missing voices and the full reference list, grouped into research and guidance. Every strategy drawer has a "Where this comes from" section with its sources, labels and an honest note on what the evidence does and doesn't show.
 
-The shared EAL / Both / Learning lens persists between pages and reloads. Strategies open from Home in one or two taps. Hash routes, including `#/strategies/<id>`, work with GitHub Pages. The header plan drawer is available from every page; phone navigation uses five bottom tabs.
+The shared EAL / Both / Learning lens persists between pages and reloads. Strategies open from Home in one or two taps. Hash routes, including `#/strategies/<id>`, work with GitHub Pages. The header plan drawer is available from every page; phone navigation uses six bottom tabs.
 
 ## Run and check
 
@@ -23,6 +24,7 @@ cd multilingual-minded
 npm ci
 npm run dev
 npm test
+npm run validate:library
 npm run build
 npm run preview
 ```
@@ -30,6 +32,10 @@ npm run preview
 Open the Vite URL including `/Multilingual-Minded/`. Tests cover filtering, stored-data resilience, lens persistence, drawers and focus, hash routing and deep links, saved ideas and plan statuses, meeting summaries, the look-fors, evidence categories, printing selection and palette contrast.
 
 Built with Vite, React, TypeScript, Tailwind CSS, a shadcn-style button primitive and Lucide icons. `src/tokens.css` holds the palette: white/light gray, indigo for EAL, cyan for learning support and near-black for shared actions. Inter is self-hosted with its license in `public/fonts/Inter-OFL.txt`. No stock imagery or remote fonts are loaded. QR codes are generated locally by `qrcode-generator`, pinned to **1.4.4**. Print card selects one strategy and includes both lenses, Say this, steps and a QR link. Plans and meeting summaries have separate print outputs for normal A4/Letter printing.
+
+## Library preview
+
+With the development server running, open `/Multilingual-Minded/#/library?review=1` to inspect 24 candidate resources and six collection sequences. Production ignores review parameters and excludes all candidate records. The public library remains in its curation state until a human editor approves resources. [LIBRARY.md](LIBRARY.md) explains publication, the schema, research connections and maintenance; [the QA report](multilingual-minded/docs/LIBRARY_QA.md) records checks and remaining review.
 
 ## Content and review
 
@@ -48,6 +54,7 @@ Use school processes for concerns. No fixed waiting period is required before di
 The app has no backend, accounts, analytics or AI service. Copy buttons write only the selected text; Share explicitly copies a strategy link. Clipboard refusals open a manual-copy dialog. Opening a strategy does not copy anything.
 
 - Existing bookmarks, statuses and reflections keep their original `multilingual-minded.v1` JSON shape `{fav, stat, profs, cur}`. The historical `now-next` ID remains readable, including saved statuses and deep links, with the merged preview content.
+- Library bookmarks, visits, completion and filter preferences use `mm.library.v1`, separately from teaching plans. Clearing library history preserves library bookmarks.
 - Lens preference uses `mm.lens`.
 - Meeting summaries use `mm.meetings.v1`; the current meeting draft uses `mm.meeting-draft.v1`. Draft changes autosave; the final Save action adds or updates a saved meeting.
 

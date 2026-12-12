@@ -1,0 +1,669 @@
+{
+  "verifiedOn": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "baselineMainCommit": "c8dde96ceb0b8032ce9edc70b9c05a52a345bdbc",
+  "automatedTests": {
+    "passed": 73,
+    "files": 16,
+    "libraryTests": 19,
+    "productionBuild": "passed",
+    "candidateExclusion": "24 pending records excluded"
+  },
+  "browser": {
+    "layouts": [
+      {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "bodyWidth": 1440,
+        "gridColumns": "382.656px 382.672px 382.656px",
+        "headerWidth": 1200,
+        "navWidth": 0
+      },
+      {
+        "width": 1024,
+        "scrollWidth": 1024,
+        "bodyWidth": 1024,
+        "gridColumns": "308px 308px 308px",
+        "headerWidth": 960,
+        "navWidth": 0
+      },
+      {
+        "width": 820,
+        "scrollWidth": 820,
+        "bodyWidth": 820,
+        "gridColumns": "240px 240px 240px",
+        "headerWidth": 756,
+        "navWidth": 0
+      },
+      {
+        "width": 768,
+        "scrollWidth": 768,
+        "bodyWidth": 768,
+        "gridColumns": "355px 355px",
+        "headerWidth": 728,
+        "navWidth": 768
+      },
+      {
+        "width": 600,
+        "scrollWidth": 600,
+        "bodyWidth": 600,
+        "gridColumns": "568px",
+        "headerWidth": 568,
+        "navWidth": 600
+      },
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "bodyWidth": 390,
+        "gridColumns": "358px",
+        "headerWidth": 358,
+        "navWidth": 390
+      },
+      {
+        "width": 320,
+        "scrollWidth": 320,
+        "bodyWidth": 320,
+        "gridColumns": "288px",
+        "headerWidth": 288,
+        "navWidth": 320
+      }
+    ],
+    "errors": [],
+    "externalRequests": [],
+    "publicCards": 0,
+    "checks": [
+      "search",
+      "bookmark reload",
+      "detail deep link",
+      "completion",
+      "clear history preserves saves",
+      "collection sequence and refresh",
+      "research reference focus",
+      "existing strategy drawer",
+      "public excludes candidates"
+    ]
+  },
+  "accessibility": {
+    "results": [
+      {
+        "route": "#/library?review=1",
+        "width": 1440,
+        "violations": [],
+        "incomplete": [],
+        "metrics": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "headers": 1,
+          "bottomNav": [
+            {
+              "text": "NoticeStrategiesPlan togetherFamiliesLearnLibrary",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none"
+            }
+          ],
+          "targets": [
+            {
+              "label": "Discover",
+              "width": 86,
+              "height": 44
+            },
+            {
+              "label": "Collections",
+              "width": 100,
+              "height": 44
+            },
+            {
+              "label": "Saved",
+              "width": 67,
+              "height": 44
+            },
+            {
+              "label": "History",
+              "width": 73,
+              "height": 44
+            },
+            {
+              "label": "Save Student Assets",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Collaboration Video",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Language vs. disability: Why are students struggling?",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Student Assets",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Collaboration Video",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 1",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Student Assets",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 1",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 2",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Should we evaluate students in their home language when possible?",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save What role do multilingual families have in the special education identification process?",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Start Here: a guide for parents of autistic kids",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Student Assets",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 2",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instruction and Collaboration to Support Multilingual Learners With Disabilities",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Student Assets",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Collaboration Video",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 1",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 2",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Team",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instruction and Collaboration to Support Multilingual Learners With Disabilities",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Language vs. disability: Why are students struggling?",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Should we evaluate students in their home language when possible?",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Eliminating other factors before we make a referral",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Why collaboration matters when talking about ELLs and special education",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save What role do multilingual families have in the special education identification process?",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Identifying student strengths",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Over- and under-identification of ELLs with disabilities",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Being an EL is not a disability",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Your Dyslexia Toolkit",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save The link between ADHD and executive function explained by a psychologist",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Start Here: a guide for parents of autistic kids",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Universal Design for Learning: Designing Learning Experiences That Engage and Challenge All Students",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save CAST UDL Guidelines",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Multilingual Service Delivery in Audiology and Speech-Language Pathology",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Augmentative and Alternative Communication (AAC)",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Featured Partner: International School of Beijing",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save WIDA Focus Bulletin: Identifying Multilingual Learners With Specific Learning Disabilities",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Why speaking two languages at home can actually benefit a child with autism",
+              "width": 44,
+              "height": 44
+            }
+          ]
+        }
+      },
+      {
+        "route": "#/library/watch/wida-assets?review=1",
+        "width": 390,
+        "violations": [],
+        "incomplete": [],
+        "metrics": {
+          "width": 390,
+          "scrollWidth": 390,
+          "headers": 1,
+          "bottomNav": [
+            {
+              "text": "NoticeStrategiesPlan togetherFamiliesLearnLibrary",
+              "box": {
+                "x": 0,
+                "y": 1031.40625,
+                "width": 390,
+                "height": 68.59375,
+                "top": 1031.40625,
+                "right": 390,
+                "bottom": 1100,
+                "left": 0
+              },
+              "display": "flex"
+            }
+          ],
+          "targets": [
+            {
+              "label": "Discover",
+              "width": 78,
+              "height": 44
+            },
+            {
+              "label": "Collections",
+              "width": 91,
+              "height": 44
+            },
+            {
+              "label": "Saved",
+              "width": 61,
+              "height": 44
+            },
+            {
+              "label": "History",
+              "width": 67,
+              "height": 44
+            },
+            {
+              "label": "Save Collaboration Video",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 1",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instructional Planning Rana Part 2",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Notice",
+              "width": 62,
+              "height": 54
+            },
+            {
+              "label": "Strategies",
+              "width": 62,
+              "height": 54
+            },
+            {
+              "label": "Plan together",
+              "width": 62,
+              "height": 54
+            },
+            {
+              "label": "Families",
+              "width": 62,
+              "height": 54
+            },
+            {
+              "label": "Learn",
+              "width": 62,
+              "height": 54
+            },
+            {
+              "label": "Library",
+              "width": 62,
+              "height": 54
+            }
+          ]
+        }
+      },
+      {
+        "route": "#/library/collections/working-together?review=1",
+        "width": 768,
+        "violations": [],
+        "incomplete": [],
+        "metrics": {
+          "width": 768,
+          "scrollWidth": 768,
+          "headers": 1,
+          "bottomNav": [
+            {
+              "text": "NoticeStrategiesPlan togetherFamiliesLearnLibrary",
+              "box": {
+                "x": 0,
+                "y": 1037,
+                "width": 768,
+                "height": 63,
+                "top": 1037,
+                "right": 768,
+                "bottom": 1100,
+                "left": 0
+              },
+              "display": "flex"
+            }
+          ],
+          "targets": [
+            {
+              "label": "Discover",
+              "width": 84,
+              "height": 44
+            },
+            {
+              "label": "Collections",
+              "width": 103,
+              "height": 44
+            },
+            {
+              "label": "Saved",
+              "width": 67,
+              "height": 44
+            },
+            {
+              "label": "History",
+              "width": 73,
+              "height": 44
+            },
+            {
+              "label": "Save Collaboration Video",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Why collaboration matters when talking about ELLs and special education",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Instruction and Collaboration to Support Multilingual Learners With Disabilities",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Save Featured Partner: International School of Beijing",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "label": "Notice",
+              "width": 125,
+              "height": 48
+            },
+            {
+              "label": "Strategies",
+              "width": 125,
+              "height": 48
+            },
+            {
+              "label": "Plan together",
+              "width": 125,
+              "height": 48
+            },
+            {
+              "label": "Families",
+              "width": 125,
+              "height": 48
+            },
+            {
+              "label": "Learn",
+              "width": 125,
+              "height": 48
+            },
+            {
+              "label": "Library",
+              "width": 125,
+              "height": 48
+            }
+          ]
+        }
+      },
+      {
+        "route": "#/library/saved?review=1",
+        "width": 320,
+        "violations": [],
+        "incomplete": [],
+        "metrics": {
+          "width": 320,
+          "scrollWidth": 320,
+          "headers": 1,
+          "bottomNav": [
+            {
+              "text": "NoticeStrategiesPlan togetherFamiliesLearnLibrary",
+              "box": {
+                "x": 0,
+                "y": 1031.40625,
+                "width": 320,
+                "height": 68.59375,
+                "top": 1031.40625,
+                "right": 320,
+                "bottom": 1100,
+                "left": 0
+              },
+              "display": "flex"
+            }
+          ],
+          "targets": [
+            {
+              "label": "Discover",
+              "width": 77,
+              "height": 44
+            },
+            {
+              "label": "Collections",
+              "width": 91,
+              "height": 44
+            },
+            {
+              "label": "Saved",
+              "width": 62,
+              "height": 44
+            },
+            {
+              "label": "History",
+              "width": 67,
+              "height": 44
+            },
+            {
+              "label": "Notice",
+              "width": 51,
+              "height": 54
+            },
+            {
+              "label": "Strategies",
+              "width": 51,
+              "height": 54
+            },
+            {
+              "label": "Plan together",
+              "width": 51,
+              "height": 54
+            },
+            {
+              "label": "Families",
+              "width": 51,
+              "height": 54
+            },
+            {
+              "label": "Learn",
+              "width": 51,
+              "height": 54
+            },
+            {
+              "label": "Library",
+              "width": 51,
+              "height": 54
+            }
+          ]
+        }
+      },
+      {
+        "route": "#/library",
+        "width": 1440,
+        "violations": [],
+        "incomplete": [],
+        "metrics": {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "headers": 1,
+          "bottomNav": [
+            {
+              "text": "NoticeStrategiesPlan togetherFamiliesLearnLibrary",
+              "box": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none"
+            }
+          ],
+          "targets": [
+            {
+              "label": "Discover",
+              "width": 86,
+              "height": 44
+            },
+            {
+              "label": "Collections",
+              "width": 100,
+              "height": 44
+            },
+            {
+              "label": "Saved",
+              "width": 67,
+              "height": 44
+            },
+            {
+              "label": "History",
+              "width": 73,
+              "height": 44
+            }
+          ]
+        }
+      }
+    ],
+    "keyboard": {
+      "tag": "SELECT",
+      "label": "TopicAll topicsAutism and multilingualismADHD and executive functionDyslexia and multilingual literacyLanguage difference versus learning disabilityAssessment and identificationSpeech, language and communicationInclusive classroom strategiesEAL and learning support collaborationFamilies and home languagesNeurodivergent lived experiencesUniversal Design for LearningResearch into practice",
+      "outline": "rgb(94, 92, 230) solid 3px"
+    },
+    "reducedMotion": true
+  },
+  "production": {
+    "errors": [],
+    "requestedCandidates": [],
+    "externalRequests": [],
+    "publicCards": 0,
+    "collections": 6,
+    "deepLinksAndReload": true
+  }
+}

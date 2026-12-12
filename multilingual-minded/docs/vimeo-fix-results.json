@@ -1,0 +1,79 @@
+{
+  "clips": [
+    {
+      "id": "wida-assets",
+      "title": "Student Assets",
+      "href": "https://wida.wisc.edu/teach/disabilities",
+      "section": "Asset-Based Mindset",
+      "transcript": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Student-Assets-Transcript.pdf"
+    },
+    {
+      "id": "wida-collaboration",
+      "title": "Collaboration Video",
+      "href": "https://wida.wisc.edu/teach/disabilities",
+      "section": "Working Together to Support Multilingual Learners With Disabilities",
+      "transcript": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Collaboration-Video-Transcript.pdf"
+    },
+    {
+      "id": "wida-planning-1",
+      "title": "Instructional Planning Rana Part 1",
+      "href": "https://wida.wisc.edu/teach/disabilities",
+      "section": "Instructional Planning: Addressing Both Language and Disability",
+      "transcript": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Instructional-Planning-Rana-Part-1-Transcript.pdf"
+    },
+    {
+      "id": "wida-planning-2",
+      "title": "Instructional Planning Rana Part 2",
+      "href": "https://wida.wisc.edu/teach/disabilities",
+      "section": "Instructional Planning: Addressing Both Language and Disability",
+      "transcript": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Instructional-Planning-Rana-Part-2-Transcript.pdf"
+    },
+    {
+      "id": "wida-planning-team",
+      "title": "Instructional Planning Team",
+      "href": "https://wida.wisc.edu/teach/disabilities",
+      "section": "Instructional Planning: Addressing Both Language and Disability",
+      "transcript": "https://wida.wisc.edu/sites/default/files/resource/video-transcripts/MLsDis-Instructional-Planning-Team-Video-Transcript.pdf"
+    }
+  ],
+  "pageErrors": [],
+  "phoneOverflow": false,
+  "accessibilityViolations": [],
+  "publisher": {
+    "status": 200,
+    "individualPlayers": [
+      {
+        "title": "Student Assets",
+        "src": "https://player.vimeo.com/video/1109373301?h=0b87f41fb5&badge=0&autopause=0&player_id=0&app_id=58479"
+      },
+      {
+        "title": "Collaboration Video",
+        "src": "https://player.vimeo.com/video/1107424284?h=b20feda902&badge=0&autopause=0&player_id=0&app_id=58479"
+      },
+      {
+        "title": "Instructional Planning Rana Part 1",
+        "src": "https://player.vimeo.com/video/1105833175?h=110836c2cc&badge=0&autopause=0&player_id=0&app_id=58479"
+      },
+      {
+        "title": "Instructional Planning Rana Part 2",
+        "src": "https://player.vimeo.com/video/1109805618?h=91e42f8613&badge=0&autopause=0&player_id=0&app_id=58479"
+      },
+      {
+        "title": "Instructional Planning Team",
+        "src": "https://player.vimeo.com/video/1106453227?h=f98b6eb993&badge=0&autopause=0&player_id=0&app_id=58479"
+      }
+    ],
+    "studentAssetsPlayerText": "Playing in picture-in-picture\nPlay\n00:00\n04:34\nCC/subtitles\nSettings\nSpeed\nFullscreen",
+    "studentAssetsButtons": [
+      "Play",
+      "",
+      "CC/subtitles",
+      "Settings",
+      "Speed",
+      "Fullscreen"
+    ],
+    "playbackStarted": true,
+    "playbackNote": null,
+    "fullPlaybackVerified": false
+  }
+}

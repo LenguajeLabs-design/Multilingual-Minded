@@ -64,6 +64,7 @@ Use complete records shaped like the entries in `candidates.json`. Keep unknown 
 | `id`, `slug`                                                                         | Unique lowercase hyphenated identifiers; keep IDs stable after publication                                          |
 | `title`, `creator`, `publisher`                                                      | Preserve the original title and verified attribution; creator may be null                                           |
 | `sourceUrl`                                                                          | HTTPS link to the individual resource or its original publisher page                                                |
+| `sourceSection` (optional) | Verified visible heading that helps users find an individual video on a shared publisher page |
 | `embedUrl`                                                                           | Null until embedding permission is verified; allowlisted Vimeo or YouTube privacy-enhanced player only              |
 | `thumbnailUrl`                                                                       | Null until an original thumbnail and its permitted use are verified; lazy loaded if supplied                        |
 | `resourceType`, `platform`                                                           | Video, webinar, guide, module or article; platform may be null                                                      |
@@ -83,9 +84,10 @@ Use complete records shaped like the entries in `candidates.json`. Keep unknown 
 | `reviewedBy`, `reviewedOn`                                                           | Human reviewer attribution and exact review date; required for approval                                             |
 | `dateAdded`, `lastVerified`                                                          | Addition date and latest publisher verification date; verification is not approval                                  |
 | `verification`                                                                       | Publisher-page URL, method, factual notes, playback-check flag and embedding-permission status                      |
+| `verification.mediaUrl` (optional) | Original player URL retained for source verification only; it is not the public watch destination |
 | `featured`                                                                           | Editorial starting-point selection, not popularity                                                                  |
 
-All records are validated. Tests also check unique IDs and source links, known taxonomy/reference IDs, collection membership and related-resource links. An approved video or webinar requires a human playback check in addition to review attribution and dates.
+All records are validated. Tests also check unique IDs and individual resource identities (publisher URL plus original title), known taxonomy/reference IDs, collection membership and related-resource links. An approved video or webinar requires a human playback check in addition to review attribution and dates.
 
 ## Editorial workflow
 
@@ -163,3 +165,12 @@ npm run preview
 ## Deferred roadmap
 
 After the first reviewed selection: expand toward 50 approved resources, then 100+ with continuing editorial capacity. Consider community recommendations, contributor submissions, multilingual editorial notes, guided professional learning pathways, downloadable discussion guides, assisted discovery, broken-link monitoring and professional development tracking. None of these future services is implemented in this MVP.
+
+
+## Vimeo watch-link correction — 13 December 2026
+
+The five WIDA clips now open [WIDA’s publisher page](https://wida.wisc.edu/teach/disabilities). Each detail page identifies the verified section heading and the individual video title, with the existing transcript link retained. The original Vimeo player URLs are preserved only as `verification.mediaUrl`.
+
+The previous watch destinations opened `player.vimeo.com` directly. The reported Student Assets error is consistent with [Vimeo’s domain-level privacy restrictions](https://help.vimeo.com/hc/en-us/articles/12425812280081-Troubleshoot-player-error-messages). Library source validation now rejects standalone Vimeo player URLs as watch destinations; shared publisher pages can legitimately contain multiple distinct resources. No embedding permission or full playback approval is inferred from this correction.
+
+See [Vimeo correction checks](multilingual-minded/docs/VIMEO_FIX_QA.md).

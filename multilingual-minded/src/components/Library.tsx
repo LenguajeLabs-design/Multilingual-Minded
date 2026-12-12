@@ -303,9 +303,11 @@ export default function Library({ route, copy }: Props) {
                       : "Read at the original source"}
                   </h2>
                   <p>
-                    {isVideo
-                      ? "The original player and any available captions are provided by the publisher."
-                      : "Open the full resource on the publisher’s website."}
+                    {r.sourceSection
+                      ? `On the ${r.publisher} page, find “${r.sourceSection}” and select “${r.title}”.`
+                      : isVideo
+                        ? "The original player and any available captions are provided by the publisher."
+                        : "Open the full resource on the publisher’s website."}
                   </p>
                   <Button asChild>
                     <a
@@ -313,7 +315,11 @@ export default function Library({ route, copy }: Props) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {isVideo ? "Open video" : "Open resource"}{" "}
+                      {isVideo
+                        ? r.sourceSection
+                          ? `Watch on ${r.publisher}`
+                          : "Open video"
+                        : "Open resource"}{" "}
                       <ExternalLink size={17} />
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>

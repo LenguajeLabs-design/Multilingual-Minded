@@ -141,8 +141,11 @@ it("tracks detail visits separately from completion, shares a route, and keeps e
   expect(document.querySelector("iframe")).toBeNull();
   expect(JSON.parse(values.get(LIBRARY_STORAGE_KEY)!).completed).toEqual([]);
   expect(
-    screen.getByRole("link", { name: /Open video/ }).getAttribute("href"),
-  ).toContain("player.vimeo.com/video/1109373301");
+    screen.getByRole("link", { name: /Watch on WIDA/ }).getAttribute("href"),
+  ).toBe("https://wida.wisc.edu/teach/disabilities");
+  expect(
+    screen.getByText(/find “Asset-Based Mindset” and select “Student Assets”/),
+  ).toBeTruthy();
   expect(
     screen.getByRole("link", { name: /Open publisher transcript/ }),
   ).toBeTruthy();

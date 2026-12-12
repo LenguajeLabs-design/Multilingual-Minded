@@ -5,7 +5,7 @@
     "title": "Student Assets",
     "creator": "Marcela Korman, Ludmila Davison and Desi Peña",
     "publisher": "WIDA",
-    "sourceUrl": "https://player.vimeo.com/video/1109373301?h=0b87f41fb5",
+    "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
     "embedUrl": null,
     "thumbnailUrl": null,
     "resourceType": "video",
@@ -48,15 +48,17 @@
     "reviewedBy": null,
     "reviewedOn": null,
     "dateAdded": "2026-12-12",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "verification": {
       "method": "publisher-page",
       "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
-      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review. On 2026-12-13, the publisher page and individual iframe title were rechecked. Standalone Vimeo navigation showed a privacy restriction for Student Assets, so the watch link now uses WIDA’s page and identifies the visible section. The original player URL is retained only as verification metadata. Playback and permission to embed on Multilingual Minded remain unverified.",
       "mediaPlaybackVerified": false,
-      "embedPermission": "unverified"
+      "embedPermission": "unverified",
+      "mediaUrl": "https://player.vimeo.com/video/1109373301?h=0b87f41fb5"
     },
-    "featured": true
+    "featured": true,
+    "sourceSection": "Asset-Based Mindset"
   },
   {
     "id": "wida-collaboration",
@@ -64,7 +66,7 @@
     "title": "Collaboration Video",
     "creator": "Desi Peña",
     "publisher": "WIDA",
-    "sourceUrl": "https://player.vimeo.com/video/1107424284?h=b20feda902",
+    "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
     "embedUrl": null,
     "thumbnailUrl": null,
     "resourceType": "video",
@@ -95,15 +97,17 @@
     "reviewedBy": null,
     "reviewedOn": null,
     "dateAdded": "2026-12-12",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "verification": {
       "method": "publisher-page",
       "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
-      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review. On 2026-12-13, the publisher page and individual iframe title were rechecked. Standalone Vimeo navigation showed a privacy restriction for Student Assets, so the watch link now uses WIDA’s page and identifies the visible section. The original player URL is retained only as verification metadata. Playback and permission to embed on Multilingual Minded remain unverified.",
       "mediaPlaybackVerified": false,
-      "embedPermission": "unverified"
+      "embedPermission": "unverified",
+      "mediaUrl": "https://player.vimeo.com/video/1107424284?h=b20feda902"
     },
-    "featured": true
+    "featured": true,
+    "sourceSection": "Working Together to Support Multilingual Learners With Disabilities"
   },
   {
     "id": "wida-planning-1",
@@ -111,7 +115,7 @@
     "title": "Instructional Planning Rana Part 1",
     "creator": "Rana Khan",
     "publisher": "WIDA",
-    "sourceUrl": "https://player.vimeo.com/video/1105833175?h=110836c2cc",
+    "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
     "embedUrl": null,
     "thumbnailUrl": null,
     "resourceType": "video",
@@ -148,15 +152,17 @@
     "reviewedBy": null,
     "reviewedOn": null,
     "dateAdded": "2026-12-12",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "verification": {
       "method": "publisher-page",
       "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
-      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review. On 2026-12-13, the publisher page and individual iframe title were rechecked. Standalone Vimeo navigation showed a privacy restriction for Student Assets, so the watch link now uses WIDA’s page and identifies the visible section. The original player URL is retained only as verification metadata. Playback and permission to embed on Multilingual Minded remain unverified.",
       "mediaPlaybackVerified": false,
-      "embedPermission": "unverified"
+      "embedPermission": "unverified",
+      "mediaUrl": "https://player.vimeo.com/video/1105833175?h=110836c2cc"
     },
-    "featured": false
+    "featured": false,
+    "sourceSection": "Instructional Planning: Addressing Both Language and Disability"
   },
   {
     "id": "wida-planning-2",
@@ -164,7 +170,7 @@
     "title": "Instructional Planning Rana Part 2",
     "creator": "Rana Khan",
     "publisher": "WIDA",
-    "sourceUrl": "https://player.vimeo.com/video/1109805618?h=91e42f8613",
+    "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
     "embedUrl": null,
     "thumbnailUrl": null,
     "resourceType": "video",
@@ -199,15 +205,17 @@
     "reviewedBy": null,
     "reviewedOn": null,
     "dateAdded": "2026-12-12",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "verification": {
       "method": "publisher-page",
       "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
-      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review. On 2026-12-13, the publisher page and individual iframe title were rechecked. Standalone Vimeo navigation showed a privacy restriction for Student Assets, so the watch link now uses WIDA’s page and identifies the visible section. The original player URL is retained only as verification metadata. Playback and permission to embed on Multilingual Minded remain unverified.",
       "mediaPlaybackVerified": false,
-      "embedPermission": "unverified"
+      "embedPermission": "unverified",
+      "mediaUrl": "https://player.vimeo.com/video/1109805618?h=91e42f8613"
     },
-    "featured": false
+    "featured": false,
+    "sourceSection": "Instructional Planning: Addressing Both Language and Disability"
   },
   {
     "id": "wida-planning-team",
@@ -215,7 +223,7 @@
     "title": "Instructional Planning Team",
     "creator": null,
     "publisher": "WIDA",
-    "sourceUrl": "https://player.vimeo.com/video/1106453227?h=f98b6eb993",
+    "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
     "embedUrl": null,
     "thumbnailUrl": null,
     "resourceType": "video",
@@ -250,15 +258,17 @@
     "reviewedBy": null,
     "reviewedOn": null,
     "dateAdded": "2026-12-12",
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "verification": {
       "method": "publisher-page",
       "sourceUrl": "https://wida.wisc.edu/teach/disabilities",
-      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review.",
+      "note": "Individual video title, Vimeo player link and English transcript link verified on WIDA’s publisher page. Transcripts are machine generated. Playback, captions, exact duration and permission to embed here have not been verified. Draft editorial notes require human review. On 2026-12-13, the publisher page and individual iframe title were rechecked. Standalone Vimeo navigation showed a privacy restriction for Student Assets, so the watch link now uses WIDA’s page and identifies the visible section. The original player URL is retained only as verification metadata. Playback and permission to embed on Multilingual Minded remain unverified.",
       "mediaPlaybackVerified": false,
-      "embedPermission": "unverified"
+      "embedPermission": "unverified",
+      "mediaUrl": "https://player.vimeo.com/video/1106453227?h=f98b6eb993"
     },
-    "featured": false
+    "featured": false,
+    "sourceSection": "Instructional Planning: Addressing Both Language and Disability"
   },
   {
     "id": "wida-webinar",

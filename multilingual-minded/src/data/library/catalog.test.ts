@@ -10,7 +10,10 @@ describe("editorial publication boundary", () => {
   it("has an initial catalog of at least 20 individual resources with no inferred approval", () => {
     const all = [...candidates, ...published];
     expect(all.length).toBeGreaterThanOrEqual(20);
-    expect(new Set(all.map((r) => r.sourceUrl)).size).toBe(all.length);
+    // A publisher can host several individual videos on one page.
+    expect(new Set(all.map((r) => `${r.sourceUrl}\n${r.title}`)).size).toBe(
+      all.length,
+    );
     expect(new Set(all.map((r) => r.id)).size).toBe(all.length);
     for (const r of candidates) {
       expect(resourceErrors(r), r.id).toEqual([]);
@@ -84,6 +87,39 @@ describe("editorial publication boundary", () => {
         embedUrl: "https://player.vimeo.com/video/123",
       }),
     ).toContain("Embedding requires verified publisher permission");
+  });
+  it("routes Vimeo resources to publisher pages while retaining their individual identity", () => {
+    const clips = candidates.filter(
+      (r) =>
+        r.verification.sourceUrl ===
+          "https://wida.wisc.edu/teach/disabilities" &&
+        r.resourceType === "video",
+    );
+    expect(clips).toHaveLength(5);
+    for (const r of clips) {
+      expect(r.sourceUrl).toBe("https://wida.wisc.edu/teach/disabilities");
+      expect(r).toHaveProperty("sourceSection");
+      expect(r.verification).toHaveProperty("mediaUrl");
+      expect(r.embedUrl).toBeNull();
+    }
+    expect(
+      new Set(
+        clips.map((r) =>
+          "mediaUrl" in r.verification ? r.verification.mediaUrl : "",
+        ),
+      ).size,
+    ).toBe(5);
+    expect(
+      resourceErrors({
+        ...candidates[0],
+        sourceUrl: "https://player.vimeo.com/video/123",
+      }),
+    ).toContain(
+      "sourceUrl must use the publisher page, not a Vimeo embed player",
+    );
+    expect(resourceErrors({ ...candidates[0], sourceSection: "" })).toContain(
+      "sourceSection must be nonempty text when supplied",
+    );
   });
   it("keeps collection and related-resource identifiers valid and reciprocal", () => {
     const ids = new Set([...candidates, ...published].map((r) => r.id));

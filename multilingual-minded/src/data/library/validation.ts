@@ -52,6 +52,12 @@ export function resourceErrors(value: unknown): string[] {
     if (typeof r[key] !== "string" || !slug.test(r[key]))
       errors.push(`${key} must be a slug`);
   if (!safeUrl(r.sourceUrl)) errors.push("sourceUrl must be HTTPS");
+  else if (new URL(r.sourceUrl).hostname === "player.vimeo.com")
+    errors.push(
+      "sourceUrl must use the publisher page, not a Vimeo embed player",
+    );
+  if (r.sourceSection !== undefined && !text(r.sourceSection))
+    errors.push("sourceSection must be nonempty text when supplied");
   for (const key of ["thumbnailUrl", "transcriptUrl"])
     if (r[key] !== null && !safeUrl(r[key]))
       errors.push(`${key} must be HTTPS or null`);
@@ -146,6 +152,8 @@ export function resourceErrors(value: unknown): string[] {
     errors.push("Verification provenance is required");
   if (r.embedUrl && v?.embedPermission !== "publisher-authorized")
     errors.push("Embedding requires verified publisher permission");
+  if (v?.mediaUrl !== undefined && !safeUrl(v.mediaUrl))
+    errors.push("verification.mediaUrl must be HTTPS when supplied");
   if (
     r.captionStatus === "verified" &&
     (!Array.isArray(r.captionLanguages) || !r.captionLanguages.length)

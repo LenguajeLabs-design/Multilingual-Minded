@@ -10,6 +10,8 @@ export interface LibraryResource {
   creator: string | null;
   publisher: string;
   sourceUrl: string;
+  /** A visible heading to help locate this resource on a shared publisher page. */
+  sourceSection?: string;
   embedUrl: string | null;
   thumbnailUrl: string | null;
   resourceType: ResourceType;
@@ -42,6 +44,8 @@ export interface LibraryResource {
   verification: {
     method: "publisher-page";
     sourceUrl: string;
+    /** Original player URL for verification only; never used as the watch link. */
+    mediaUrl?: string;
     note: string;
     mediaPlaybackVerified: boolean;
     embedPermission: "unverified" | "publisher-authorized";

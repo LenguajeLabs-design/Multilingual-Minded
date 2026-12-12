@@ -619,6 +619,7 @@ function Application() {
             From the maker of Scaffold
           </a>
           <p>A teaching aid, not a diagnosis</p>
+          <span className="mono-tag">// v1.0</span>
         </footer>
         <nav className="bottom-nav" aria-label="Main navigation on phones">
           {navigation.map((n) => {

@@ -42,7 +42,8 @@ export function Splash() {
       <div className="splash-glow" aria-hidden="true" />
       <div className="splash-inner container">
         <div className="splash-copy">
-          <p className="splash-kicker">For EAL and learning support teachers</p>
+          <p className="splash-kicker">// Multilingual Minded v1.0</p>
+          <p className="splash-audience">For EAL and learning support teachers</p>
           <h1 id="splash-title">
             Many languages.
             <br />

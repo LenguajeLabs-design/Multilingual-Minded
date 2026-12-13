@@ -21,9 +21,11 @@ Never build on an old branch. `feature/multilingual-minded-library` is already i
 The design on `main` is the one to keep. Reuse it; don't restyle it.
 
 - Colours come from `src/tokens.css`: EAL indigo `#5E5CE6`, learning cyan `#0090C0` (use `#00739A` behind white text), ink `#1D1D1F`, pale lavender page background `--canvas`. No green, brown or orange.
-- Type: Space Grotesk headings (`--font-display`), Jost spaced capitals for menu and main buttons (`--font-label`), IBM Plex Mono for small `//` labels (`--font-mono`), Inter for body text. Fonts are self-hosted with `@fontsource`; don't add remote font links.
-- The home page opens with the indigo and cyan Venn (language, heart and brain icons) and the "What's inside" cards. Keep them.
-- Panels that sit on the lavender background are white with a thin border.
+- Type: Inter for everything, headings included, in sentence case. Weights 400 to 600, no 700+. IBM Plex Mono (`--font-mono`) only for small meta like the version tag. No uppercase spaced labels and no `//` code-style labels. Fonts are self-hosted with `@fontsource`; don't add remote font links.
+- The home page opens with the indigo and cyan Venn (language, heart and brain icons) and the "What's inside" number cards. Keep them. The Venn stays still: no looping animation, no glow behind it.
+- Panels that sit on the lavender background are white with a thin border. No gradient fills, colored glows or colored shadows. Hover is a border or color change, not a lift.
+- The hero headline is one color (ink). Indigo and cyan mean EAL and learning; use them for lens marks, icons and the Venn, not for decoration.
+- Short headings, labels and buttons have no trailing period.
 
 ## Rules that must not break
 

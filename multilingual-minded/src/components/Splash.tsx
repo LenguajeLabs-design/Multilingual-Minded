@@ -67,18 +67,15 @@ export function Splash() {
   );
   return (
     <section className="splash" aria-labelledby="splash-title">
-      <div className="splash-glow" aria-hidden="true" />
       <div className="splash-inner container">
         <div className="splash-copy">
-          <p className="splash-kicker">// Multilingual Minded v1.0</p>
           <p className="splash-audience">For EAL and learning support teachers</p>
           <h1 id="splash-title">
             Many languages.
             <br />
             Different minds.
             <br />
-            <span className="eal-word">Learning</span>{" "}
-            <span className="learning-word">together.</span>
+            Learning together.
           </h1>
           <p className="splash-lead">
             Two specialties, one learner. Find something to try, see it through
@@ -120,14 +117,11 @@ export function Splash() {
         </div>
       </div>
       <div className="container splash-inside">
-        <p className="mono-tag">// What&rsquo;s inside</p>
+        <p className="splash-kicker">What&rsquo;s inside</p>
         <ul className="inside-grid">
-          {INSIDE.map(({ n, label, href, icon: Icon, tone }) => (
+          {INSIDE.map(({ n, label, href, tone }) => (
             <li key={href}>
               <a className={`inside-card tone-${tone}`} href={href}>
-                <span className="inside-icon" aria-hidden="true">
-                  <Icon size={18} />
-                </span>
                 <span className="inside-number">{n}</span>
                 <span className="inside-label">{label}</span>
                 <ArrowRight className="inside-arrow" size={16} aria-hidden="true" />

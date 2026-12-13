@@ -21,31 +21,31 @@ const SUMMARY: { title: string; text: string; icon: LucideIcon; tone: Tone }[] =
   {
     icon: Languages,
     tone: "eal",
-    title: "Take language history seriously.",
+    title: "Take language history seriously",
     text: "A low English score describes one task in one language. Before you interpret a difficulty, ask about exposure, schooling and chances to use each language. Compare like with like; a shared home language alone is not enough.",
   },
   {
     icon: House,
     tone: "eal",
-    title: "Keep family languages available.",
+    title: "Keep family languages available",
     text: "Research with autistic children shows no harm from using more than one language. That is a reason not to impose English-only routines. It does not prescribe how much of each language to use.",
   },
   {
     icon: Compass,
     tone: "both",
-    title: "Teach the language and keep the thinking demanding.",
+    title: "Teach the language and keep the thinking demanding",
     text: "Name the content goal and the language students need. Model one example, teach a few useful words repeatedly, rehearse, then apply the same language to a new task.",
   },
   {
     icon: MessagesSquare,
     tone: "learning",
-    title: "Separate access from learning.",
+    title: "Separate access from learning",
     text: "Let the learning goal decide what counts as a response. Keep the learner’s own way of communicating available all lesson. Quiet sitting or a fast transition is not evidence of understanding.",
   },
   {
     icon: Users,
     tone: "both",
-    title: "Plan together without treating roles as the same.",
+    title: "Plan together without treating roles as the same",
     text: "EAL explains language demands and opportunity to learn. Learning support identifies access barriers. The classroom teacher brings the curriculum, and the learner and family bring what they know. Agree one goal, one access change, one language support and a review date.",
   },
 ];

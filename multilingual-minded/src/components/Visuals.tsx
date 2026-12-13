@@ -44,15 +44,6 @@ export function PageHero({
 }) {
   return (
     <header className={`page-hero tone-${tone}`}>
-      <svg
-        className="page-hero-art"
-        viewBox="0 0 400 240"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <circle cx="160" cy="120" r="110" fill="var(--eal)" fillOpacity="0.13" />
-        <circle cx="250" cy="120" r="110" fill="var(--learning)" fillOpacity="0.12" />
-      </svg>
       <span className="page-hero-icon" aria-hidden="true">
         <Icon size={24} />
       </span>

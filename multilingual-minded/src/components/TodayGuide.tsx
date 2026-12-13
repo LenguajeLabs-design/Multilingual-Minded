@@ -125,7 +125,7 @@ export function TodayGuide({
       id="today-guide"
       aria-labelledby="today-title"
     >
-      <p className="guide-kicker">// Start here</p>
+      <p className="guide-kicker">Start here</p>
       <h2 id="today-title">What brings you here today?</h2>
       <p className="guide-lead">
         Choose the one that fits best. We’ll take you to the right place.

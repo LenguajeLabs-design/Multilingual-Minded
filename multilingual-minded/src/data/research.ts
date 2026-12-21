@@ -1,10 +1,11 @@
-import type { Evidence } from "./types";
+import type { Evidence, ReviewStatus } from "./types";
 export interface Finding {
   title: string;
   text: string;
   label: Evidence;
   qualifier?: string;
   links: { title: string; url: string }[];
+  reviewStatus?: ReviewStatus;
 }
 export const FINDINGS: Finding[] = [
   {
@@ -17,6 +18,18 @@ export const FINDINGS: Finding[] = [
         url: "https://doi.org/10.1177/13623613221147780",
       },
     ],
+  },
+  {
+    title: "Quiet in a new language is not the same as selective mutism.",
+    text: "Studies cited by Toppelberg and colleagues reported selective mutism several times more often in children from immigrant, language-minority families. During a silent period, children may still talk in their home language. With selective mutism, silence can affect every language in certain settings. Getting this wrong can lead to too much or too little support.",
+    label: "Indirect",
+    links: [
+      {
+        title: "Toppelberg et al. 2005",
+        url: "https://doi.org/10.1097/01.chi.0000157549.87078.f8",
+      },
+    ],
+    reviewStatus: "draft",
   },
   {
     title: "Test scores can mislead even in the home language",

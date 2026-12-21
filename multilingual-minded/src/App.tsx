@@ -12,9 +12,9 @@ import {
   Check,
   ChevronRight,
   Copy,
+  GraduationCap,
   Home,
   Info,
-  Languages,
   Library as LibraryIcon,
   MessageCircle,
   Search,
@@ -39,6 +39,8 @@ import { useSavedState } from "./lib/useSavedState";
 import { useHashRoute } from "./lib/routes";
 import { Button } from "./components/ui/button";
 import { NoticeHome } from "./components/NoticeHome";
+import { Splash } from "./components/Splash";
+import { TodayGuide } from "./components/TodayGuide";
 import { LensProvider, LensSwitch } from "./components/Lens";
 import { StrategyCard } from "./components/StrategyCard";
 import { StrategyDrawer, strategyText } from "./components/StrategyDrawer";
@@ -55,6 +57,7 @@ import { IconBadge, PageHero, VennMark, type Tone } from "./components/Visuals";
 import { Bookmark as PlanBookmark, SearchCheck, Sparkles } from "lucide-react";
 import { Lightbulb as HeroLightbulb, Users as HeroUsers } from "lucide-react";
 import { Learn } from "./components/Learn";
+import { PRIMERS } from "./data/primers";
 import { Meetings } from "./components/Meetings";
 import { emptyMeeting, useMeetings } from "./lib/meetings";
 import { EvidenceGuide } from "./components/Evidence";
@@ -72,7 +75,7 @@ const navigation = [
   { path: "/strategies", label: "Strategies", icon: BookOpen },
   { path: "/plan-together", label: "Plan together", icon: Users },
   { path: "/families", label: "Families", icon: MessageCircle },
-  { path: "/learn", label: "Learn", icon: Languages },
+  { path: "/learn", label: "Learn", icon: GraduationCap },
   { path: "/library", label: "Library", icon: LibraryIcon },
 ].filter((item) => item.path !== "/library" || SHOW_LIBRARY);
 export default function App() {
@@ -86,6 +89,7 @@ function Application() {
   const meetings = useMeetings();
   const { state, storageAvailable, update } = useSavedState();
   const { route, navigate } = useHashRoute();
+  const navPage = route.page === "/notice" ? "/" : route.page;
   const [query, setQuery] = useState(""),
     [need, setNeed] = useState(""),
     [moment, setMoment] = useState(""),
@@ -144,19 +148,21 @@ function Application() {
   useEffect(() => () => clearTimeout(toastTimer.current), []);
   useEffect(() => {
     const name =
-      navigation.find((n) => n.path === route.page)?.label ||
+      navigation.find((n) => n.path === navPage)?.label ||
       (route.page === "/evidence" ? "How we know" : "About");
     if (route.page !== "/library")
       document.title = `${drawerStrategy?.title || name} · ${BRAND.name}`;
     if (!route.strategy && previousPage.current !== route.page) {
-      const referenceDestination =
-        route.page === "/evidence" &&
-        SOURCES.some((s) => s.id === route.sourceId);
-      if (!referenceDestination)
+      const anchoredDestination =
+        (route.page === "/evidence" &&
+          SOURCES.some((s) => s.id === route.sourceId)) ||
+        (route.page === "/learn" &&
+          PRIMERS.some((p) => p.id === route.primerId));
+      if (!anchoredDestination)
         window.scrollTo({ top: 0, behavior: "instant" });
       previousPage.current = route.page;
     }
-  }, [route.page, drawerStrategy]);
+  }, [route.page, route.sourceId, route.primerId, navPage, drawerStrategy]);
   useEffect(() => {
     if (copyFallback) {
       fallbackDialog.current?.showModal();
@@ -249,9 +255,9 @@ function Application() {
     navigate(returnPage.current, true);
   }
   /** Move to a page and, once it has rendered, bring a section into view. */
-  function go(path: string, anchor?: string) {
+  function go(path: string, anchor?: string, focusId?: string) {
     navigate(path);
-    if (anchor) window.setTimeout(() => scrollToSection(anchor), 80);
+    if (anchor) window.setTimeout(() => scrollToSection(anchor, focusId), 80);
   }
   function openPlan(view: PlanView = "plan") {
     if (route.strategy) navigate("/strategies", true);
@@ -327,13 +333,21 @@ function Application() {
   let page: ReactNode;
   if (displayPage === "/")
     page = (
+      <>
+        <Splash onNotice={() => go("/notice", "notice-tool", "notice-search")} />
+        <TodayGuide
+          onGo={go}
+          planCount={planCount}
+          savedCount={savedIdeas.length}
+          onOpenPlan={() => openPlan()}
+        />
+      </>
+    );
+  else if (displayPage === "/notice")
+    page = (
       <NoticeHome
         onStrategy={openStrategy}
         onAll={(id) => navigate(`/strategies?situation=${id}`)}
-        onGo={go}
-        planCount={planCount}
-        savedCount={savedIdeas.length}
-        onOpenPlan={() => openPlan()}
       />
     );
   else if (displayPage === "/strategies")
@@ -345,13 +359,9 @@ function Application() {
         )}
         <p className="start-hint">
           Not sure where to start?{" "}
-          <button
-            type="button"
-            className="text-link"
-            onClick={() => go("/", "notice-tool")}
-          >
+          <a className="text-link" href="#/notice">
             Start from a classroom moment
-          </button>
+          </a>
         </p>
         <LensSwitch />
         {!storageAvailable && <StorageNotice onRetry={retrySave} />}
@@ -583,7 +593,8 @@ function Application() {
       </section>
     );
   else if (displayPage === "/families") page = <Families copy={copy} />;
-  else if (displayPage === "/learn") page = <Learn />;
+  else if (displayPage === "/learn")
+    page = <Learn key={route.primerId} primerId={route.primerId} />;
   else if (displayPage === "/library")
     page = (
       <Suspense
@@ -633,7 +644,7 @@ function Application() {
                 <a
                   key={n.path}
                   href={`#${n.path}`}
-                  aria-current={route.page === n.path ? "page" : undefined}
+                  aria-current={navPage === n.path ? "page" : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate(n.path);
@@ -693,7 +704,7 @@ function Application() {
               <a
                 key={n.path}
                 href={`#${n.path}`}
-                aria-current={route.page === n.path ? "page" : undefined}
+                aria-current={navPage === n.path ? "page" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate(n.path);

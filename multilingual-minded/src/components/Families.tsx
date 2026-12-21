@@ -13,6 +13,18 @@ import {
 import { IconBadge, PageHero } from "./Visuals";
 import { FAMILY_TRANSLATIONS } from "../data/familyTranslations";
 import { Button } from "./ui/button";
+type FamilyLanguage = keyof typeof FAMILY_TRANSLATIONS;
+const LANGUAGES: Record<
+  FamilyLanguage,
+  { name: string; avoid: string; copy: string }
+> = {
+  en: { name: "English", avoid: "Avoid", copy: "Copy conversation starter" },
+  "zh-Hans": { name: "简体中文", avoid: "避免", copy: "复制对话提示" },
+  ko: { name: "한국어", avoid: "피할 표현", copy: "대화 문구 복사" },
+  ja: { name: "日本語", avoid: "避けたいこと", copy: "話し合いの例文をコピー" },
+  de: { name: "Deutsch", avoid: "Vermeiden", copy: "Gesprächsimpuls kopieren" },
+};
+
 type Stage = "open" | "explore" | "listen" | "agree";
 // Index matches the order of starters in every language.
 const STAGE_OF: Stage[] = [
@@ -29,32 +41,32 @@ const STAGE_OF: Stage[] = [
 ];
 const STAGES: Record<
   Stage,
-  { icon: LucideIcon; label: Record<string, string>; hint: string }
+  { icon: LucideIcon; label: Record<FamilyLanguage, string>; hint: string }
 > = {
   open: {
     icon: Sun,
-    label: { en: "Open", "zh-Hans": "开场", ko: "시작" },
+    label: { en: "Open", "zh-Hans": "开场", ko: "시작", ja: "始める", de: "Beginnen" },
     hint: "Begin with strengths.",
   },
   explore: {
     icon: MessageCircleQuestion,
-    label: { en: "Explore", "zh-Hans": "了解", ko: "알아보기" },
+    label: { en: "Explore", "zh-Hans": "了解", ko: "알아보기", ja: "知る", de: "Nachfragen" },
     hint: "Ask about languages, home and a moment you noticed.",
   },
   listen: {
     icon: Ear,
-    label: { en: "Listen", "zh-Hans": "倾听", ko: "듣기" },
+    label: { en: "Listen", "zh-Hans": "倾听", ko: "듣기", ja: "耳を傾ける", de: "Zuhören" },
     hint: "Leave room for their questions.",
   },
   agree: {
     icon: Handshake,
-    label: { en: "Agree", "zh-Hans": "商定", ko: "정하기" },
+    label: { en: "Agree", "zh-Hans": "商定", ko: "정하기", ja: "一緒に決める", de: "Vereinbaren" },
     hint: "One small next step and how to stay in touch.",
   },
 };
 export function Families({ copy }: { copy: (s: string) => void }) {
-  const [language, setLanguage] =
-    useState<keyof typeof FAMILY_TRANSLATIONS>("en");
+  const [language, setLanguage] = useState<FamilyLanguage>("en");
+  const labels = LANGUAGES[language];
   return (
     <section className="workspace container">
       <PageHero
@@ -73,14 +85,14 @@ export function Families({ copy }: { copy: (s: string) => void }) {
         role="group"
         aria-label="Conversation language"
       >
-        {(["en", "zh-Hans", "ko"] as const).map((v, i) => (
+        {(Object.keys(LANGUAGES) as FamilyLanguage[]).map((v) => (
           <button
             key={v}
             lang={v}
             aria-pressed={language === v}
             onClick={() => setLanguage(v)}
           >
-            {["English", "简体中文", "한국어"][i]}
+            {LANGUAGES[v].name}
           </button>
         ))}
       </div>
@@ -113,20 +125,11 @@ export function Families({ copy }: { copy: (s: string) => void }) {
             <blockquote>{f.say}</blockquote>
             <p className="small-note avoid-note">
               <Ban size={15} aria-hidden="true" />
-              {language === "en"
-                ? "Avoid"
-                : language === "ko"
-                  ? "피할 표현"
-                  : "避免"}
-              : {f.avoid}
+              {labels.avoid}: {f.avoid}
             </p>
             <Button variant="outline" onClick={() => copy(f.say)}>
               <Copy size={17} />
-              {language === "en"
-                ? "Copy conversation starter"
-                : language === "ko"
-                  ? "대화 문구 복사"
-                  : "复制对话提示"}
+              {labels.copy}
             </Button>
           </article>
         ))}

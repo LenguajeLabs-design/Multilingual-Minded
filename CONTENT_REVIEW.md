@@ -330,3 +330,39 @@ Caveats to keep visible:
 - TrUDL (Cioè-Peña; Padía et al.) is conceptual guidance, not trial-tested.
 
 New draft strategy cards (5): act-early, daily-word-routine, plan-trudl, language-load-first, keep-home-language. All marked draft.
+
+## Selective mutism and autism drafts
+
+- [ ] Primer “Silent period or selective mutism?” (`silent-period-or-sm`). Ask a specialist to review the distinction across languages and settings, the first-month wording and the advice on next steps.
+- [ ] Primer “Autism across languages and cultures” (`autism-across-languages`). Review the limits of the research by Gilhuber, Raulston & Galley (2023). Sections 3 (strong interests) and 4 (repeated phrases) are professional guidance only.
+- [ ] Situation “Talks at home, not at school” (`silent-at-school`). Review the two lenses, the family question and the advice to keep pressure off speaking.
+- [ ] Strategy “Take the pressure off speaking” (`take-pressure-off`). Review the classroom adjustments, fictional example and source note. The mapping uses SMIRA and Toppelberg et al. (2005), with Indirect + Guidance evidence.
+- [ ] Finding “Quiet in a new language is not the same as selective mutism.” Review the Indirect label, the prevalence wording and the settings covered by the cited paper.
+- [ ] Source SMIRA (`smira`). Review the organisation entry and its school guidance used in the primer.
+- [ ] Source Toppelberg, Tabors, Coggins, Lum & Burger (2005) (`toppelberg-2005`). The article and PubMed record confirm DOI `10.1097/01.chi.0000157549.87078.f8`.
+- [ ] Source Johnson & Wintgens (2016) (`johnson-wintgens-2016`). The second edition was verified in SMIRA’s bibliography and Routledge’s catalogue. The entry is a print reference.
+
+## Japanese and German family starter drafts
+
+Ask native speakers to review the title, starter and Avoid line for meaning, register and school context. Review the translated stage labels and Copy and Avoid controls alongside the starters.
+
+- [ ] Japanese: Begin with what the learner brings
+- [ ] Japanese: Ask about language in context
+- [ ] Japanese: Ask about reading and stories at home
+- [ ] Japanese: Ask what helps at home
+- [ ] Japanese: Describe a moment, invite a perspective
+- [ ] Japanese: Make room for questions and worries
+- [ ] Japanese: Ask about earlier support
+- [ ] Japanese: Invite anything they have wondered about
+- [ ] Japanese: Agree one small next step
+- [ ] Japanese: Agree how to stay in touch
+- [ ] German: Begin with what the learner brings
+- [ ] German: Ask about language in context
+- [ ] German: Ask about reading and stories at home
+- [ ] German: Ask what helps at home
+- [ ] German: Describe a moment, invite a perspective
+- [ ] German: Make room for questions and worries
+- [ ] German: Ask about earlier support
+- [ ] German: Invite anything they have wondered about
+- [ ] German: Agree one small next step
+- [ ] German: Agree how to stay in touch

@@ -1,4 +1,4 @@
-import type { Need, Moment, SourceId, Status } from "./types";
+import type { Need, Moment, ReviewStatus, SourceId, Status } from "./types";
 export const BRAND = {
   name: "Multilingual Minded",
   subtitle:
@@ -45,9 +45,10 @@ export const SOURCES: {
   id: SourceId;
   title: string;
   org: string;
-  url: string;
+  url?: string;
   description: string;
   kind: SourceKind;
+  reviewStatus?: ReviewStatus;
 }[] = [
   {
     id: "wida",
@@ -361,6 +362,35 @@ export const SOURCES: {
     description:
       "Parent reports for 394 UK primary children: English structural language skill was the main predictor of ADHD-related behaviour ratings.",
     kind: "Research",
+  },
+  {
+    id: "smira",
+    org: "SMIRA (Selective Mutism Information & Research Association)",
+    title: "Selective mutism information and guidance",
+    url: "https://www.selectivemutism.org.uk/",
+    description:
+      "Guidance for schools and families on reducing pressure to speak and making it easier to take part.",
+    kind: "Guidance",
+    reviewStatus: "draft",
+  },
+  {
+    id: "toppelberg-2005",
+    org: "Toppelberg, Tabors, Coggins, Lum & Burger (2005)",
+    title: "Differential diagnosis of selective mutism in bilingual children",
+    url: "https://doi.org/10.1097/01.chi.0000157549.87078.f8",
+    description:
+      "Journal of the American Academy of Child & Adolescent Psychiatry, 44(6), 592–595. The authors discuss how specialists distinguish selective mutism from a quiet period in a new language.",
+    kind: "Research",
+    reviewStatus: "draft",
+  },
+  {
+    id: "johnson-wintgens-2016",
+    org: "Johnson & Wintgens (2016)",
+    title: "The Selective Mutism Resource Manual, 2nd ed.",
+    description:
+      "Speechmark/Routledge. A practical handbook on recognising and supporting selective mutism at home and at school.",
+    kind: "Guidance",
+    reviewStatus: "draft",
   },
   {
     id: "mlrc",

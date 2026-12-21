@@ -47,7 +47,7 @@ const INTENTS: Intent[] = [
     icon: House,
     tone: "eal",
     title: "I’m talking with a family",
-    desc: "Conversation starters in English, Chinese and Korean.",
+    desc: "Conversation starters in five languages.",
   },
   {
     id: "learn",
@@ -86,13 +86,11 @@ const ROLES: { id: string; label: string; lens: Lens; note: string }[] = [
 ];
 
 export function TodayGuide({
-  onNotice,
   onGo,
   planCount,
   savedCount,
   onOpenPlan,
 }: {
-  onNotice: () => void;
   onGo: (path: string, anchor?: string) => void;
   planCount: number;
   savedCount: number;
@@ -102,7 +100,7 @@ export function TodayGuide({
   const [asking, setAsking] = useState(false);
   function choose(id: string) {
     setAsking(false);
-    if (id === "noticing") onNotice();
+    if (id === "noticing") onGo("/notice");
     else if (id === "planning") onGo("/strategies");
     else if (id === "colleague") onGo("/plan-together", "plan-meeting");
     else if (id === "family") onGo("/families");

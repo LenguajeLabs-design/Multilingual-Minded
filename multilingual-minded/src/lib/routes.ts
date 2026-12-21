@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 export const PAGES = [
   "/",
+  "/notice",
   "/strategies",
   "/plan-together",
   "/families",
@@ -19,6 +20,7 @@ export interface Route {
   review: boolean;
   research: string;
   sourceId: string;
+  primerId: string;
 }
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#/, "") || "/";
@@ -33,6 +35,7 @@ export function parseRoute(hash: string): Route {
     review: search.get("review") === "1",
     research: search.get("research") || "",
     sourceId: search.get("source") || "",
+    primerId: search.get("primer") || "",
   };
   const match = page.match(/^\/strategies\/([a-z0-9-]+)$/);
   if (match) return { ...base, page: "/strategies", strategy: match[1] };

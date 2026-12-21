@@ -42,12 +42,31 @@ describe("where each strategy comes from", () => {
     }
   });
 
-  it("gives every source a link, a plain description and a type", () => {
+  it("gives sources a plain description and link or a print reference", () => {
     for (const s of SOURCES) {
-      expect(s.url).toMatch(/^https:\/\//);
+      if (s.id === "johnson-wintgens-2016") {
+        expect(s.url).toBeUndefined();
+        expect(s.description).toContain("Speechmark/Routledge");
+      } else {
+        expect(s.url).toMatch(/^https:\/\//);
+      }
       expect(s.description.length).toBeGreaterThan(20);
       expect(["Research", "Guidance"]).toContain(s.kind);
     }
+  });
+
+  it("maps the draft speaking strategy to selective mutism sources and classroom guidance", () => {
+    const mapping = SOURCE_MAP["take-pressure-off"];
+    expect(mapping).toEqual({
+      sources: ["smira", "toppelberg-2005"],
+      evidence: ["Indirect", "Guidance"],
+      sourceNote:
+        "Classroom adjustments only. Structured programmes such as sliding-in are planned with a specialist.",
+    });
+    expect(STRATEGIES.find((s) => s.id === "take-pressure-off")).toMatchObject({
+      ...mapping,
+      reviewStatus: "draft",
+    });
   });
 
   it("shows sources, labels and a How we know link in the strategy drawer", () => {

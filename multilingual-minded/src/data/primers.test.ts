@@ -2,22 +2,18 @@ import { describe, expect, it } from "vitest";
 import { PRIMERS } from "./primers";
 
 describe("plain-language primers", () => {
-  it("keeps every reading sentence, weekly action and colleague question under 20 words", () => {
+  it.each(PRIMERS)("keeps every sentence under 20 words in $id", (primer) => {
     const sentences = new Intl.Segmenter("en", { granularity: "sentence" });
-    for (const primer of PRIMERS) {
-      const passages = [
-        ...primer.sections.map((s) => s.text),
-        primer.tryThis,
-        primer.ask,
-      ];
-      for (const passage of passages)
-        for (const { segment } of sentences.segment(passage)) {
-          const words = segment.trim().split(/\s+/).filter(Boolean);
-          expect(words.length, `${primer.id}: ${segment.trim()}`).toBeLessThan(
-            20,
-          );
-        }
-    }
+    const passages = [
+      ...primer.sections.map((s) => s.text),
+      primer.tryThis,
+      primer.ask,
+    ];
+    for (const passage of passages)
+      for (const { segment } of sentences.segment(passage)) {
+        const words = segment.trim().split(/\s+/).filter(Boolean);
+        expect(words.length, segment.trim()).toBeLessThan(20);
+      }
   });
   it("retains limits on interpretation, learner choice and access while content remains draft", () => {
     const required: Record<string, string[]> = {
@@ -51,6 +47,17 @@ describe("plain-language primers", () => {
       labels: [
         "either can decline sensitive questions",
         "doesn’t confirm or rule out a need",
+      ],
+      "silent-period-or-sm": [
+        "every language at school",
+        "Don't count the first month at a new school",
+        "with a specialist",
+        "doesn’t confirm or rule out a need",
+      ],
+      "autism-across-languages": [
+        "Few studies included children with intellectual disability or complex communication needs",
+        "what is usual in the learner’s home and community",
+        "Keep the learning goal the same",
       ],
     };
     for (const primer of PRIMERS) {

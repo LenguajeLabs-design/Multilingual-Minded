@@ -55,7 +55,7 @@ it("opens without touching the clipboard, traps keyboard focus and restores it a
   expect(document.activeElement).toBe(opener);
 });
 it("every strategy has reviewable concrete content and a calibrated evidence label", () => {
-  expect(STRATEGIES).toHaveLength(35);
+  expect(STRATEGIES).toHaveLength(36);
   for (const s of STRATEGIES) {
     expect(s.twoMinute.length).toBeGreaterThan(30);
     expect(s.example.text.length).toBeGreaterThan(50);

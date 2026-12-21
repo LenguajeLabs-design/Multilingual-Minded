@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChartColumn,
   Clock,
   ClipboardList,
   GraduationCap,
+  Brain,
   House,
   ListChecks,
   MessageSquare,
+  MessageCircleOff,
   Search,
   Shapes,
   Tag,
@@ -25,13 +27,23 @@ const PRIMER_ICONS: Record<string, LucideIcon> = {
   aac: MessageSquare,
   udl: Shapes,
   labels: Tag,
+  "silent-period-or-sm": MessageCircleOff,
+  "autism-across-languages": Brain,
 };
 import { PRIMERS } from "../data/primers";
 import { useLens, LensSwitch, type Lens } from "./Lens";
 import { EvidenceChip, EvidenceGuide } from "./Evidence";
-export function Learn() {
+export function Learn({ primerId = "" }: { primerId?: string }) {
   const { lens } = useLens();
   const [other, setOther] = useState<Lens | null>(null);
+  const primer = PRIMERS.find((p) => p.id === primerId);
+  const otherTrack = lens === "eal" ? "learning" : "eal";
+  useEffect(() => {
+    if (!primer) return;
+    const summary = document.getElementById(`primer-${primer.id}`);
+    summary?.focus({ preventScroll: true });
+    summary?.scrollIntoView({ block: "center" });
+  }, [primer]);
   const track = (v: "eal" | "learning") => (
     <section className={`primer-track ${v}`} key={v}>
       <div className="track-heading">
@@ -46,15 +58,13 @@ export function Learn() {
             ? "For learning support colleagues"
             : "For EAL colleagues"}
         </p>
+        <p className="track-duration">5-minute planning reads</p>
       </div>
       {PRIMERS.filter((p) => p.track === v).map((p) => (
-        <details className="primer" key={p.id}>
-          <summary>
+        <details className="primer" key={p.id} open={p === primer || undefined}>
+          <summary id={`primer-${p.id}`}>
             <IconBadge icon={PRIMER_ICONS[p.id] || GraduationCap} tone={v} />
-            <span className="primer-summary-text">
-              {p.title}
-              <span>5-minute planning read</span>
-            </span>
+            <span>{p.title}</span>
           </summary>
           <div>
             {p.evidence.map((e) => (
@@ -82,6 +92,13 @@ export function Learn() {
             >
               {p.source.label}
             </a>
+            {p.relatedSourceId && (
+              <p className="small-note">
+                <a className="text-link" href={`#/evidence?source=${p.relatedSourceId}`}>
+                  Related evidence in How we know
+                </a>
+              </p>
+            )}
           </div>
         </details>
       ))}
@@ -94,6 +111,9 @@ export function Learn() {
         title="Learn from the other perspective"
         desc="Short readings to use with a real lesson and a colleague."
       />
+      <p className="start-hint">
+        <a className="text-link" href="#/evidence">How we know</a>
+      </p>
       <LensSwitch />
       <div className={`primer-tracks ${lens === "both" ? "both" : ""}`}>
         {lens === "both" ? (
@@ -104,8 +124,8 @@ export function Learn() {
         ) : (
           <>
             {track(lens)}
-            {other === lens ? (
-              track(lens === "eal" ? "learning" : "eal")
+            {other === lens || primer?.track === otherTrack ? (
+              track(otherTrack)
             ) : (
               <button className="other-lens" onClick={() => setOther(lens)}>
                 Show {lens === "eal" ? "learning" : "EAL"} lens

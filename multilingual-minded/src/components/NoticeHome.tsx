@@ -8,6 +8,7 @@ import {
   Focus,
   HelpCircle,
   MessageCircle,
+  MessageCircleOff,
   MoveRight,
   Search,
   Shuffle,
@@ -15,43 +16,93 @@ import {
   Users,
   Waypoints,
   Plus,
+  type LucideIcon,
 } from "lucide-react";
+import { PRIMERS } from "../data/primers";
 import { SITUATIONS } from "../data/situations";
 import { STRATEGIES } from "../data/strategies";
 import { LensBlocks, LensSwitch } from "./Lens";
-import { Splash } from "./Splash";
-import { TodayGuide } from "./TodayGuide";
-import { scrollToSection } from "../lib/scroll";
 import { IconBadge, NEED_VISUAL } from "./Visuals";
 import { Eye, House as FamilyIcon, Lightbulb } from "lucide-react";
-export const situationIcons = [
-  Waypoints,
-  Ear,
-  MessageCircle,
-  BookOpen,
-  FileText,
-  BookOpen,
-  Users,
-  Focus,
-  Shuffle,
-  Volume2,
-  HelpCircle,
-  Brain,
-];
+const SITUATION_LABELS: Record<
+  string,
+  { icon: LucideIcon; short: string; description: string; searchTerms?: string }
+> = {
+  starting: {
+    icon: Waypoints,
+    short: "Getting started",
+    description: "Find a clear first action while keeping the full learning goal visible.",
+  },
+  instructions: {
+    icon: Ear,
+    short: "Instructions",
+    description: "Check the message, memory demands and available cues.",
+  },
+  quiet: {
+    icon: MessageCircle,
+    short: "Sharing ideas",
+    description: "Explore preparation time and ways to communicate ideas.",
+  },
+  "silent-at-school": {
+    icon: MessageCircleOff,
+    short: "Quiet at school",
+    description: "Compare where the learner talks and offer ways to join in without speaking.",
+    searchTerms: "silent selective mutism doesn’t speak",
+  },
+  words: {
+    icon: BookOpen,
+    short: "New words",
+    description: "Teach useful words through meaningful, repeated use.",
+  },
+  writing: {
+    icon: FileText,
+    short: "Starting writing",
+    description: "Separate ideas, organisation and the language of writing.",
+    searchTerms: "can't start writing blank freezes",
+  },
+  reading: {
+    icon: BookOpen,
+    short: "Reading",
+    description: "Keep content accessible while teaching specific reading skills.",
+  },
+  group: {
+    icon: Users,
+    short: "Group work",
+    description: "Make roles, interaction language and participation options clear.",
+    searchTerms: "freezes group work",
+  },
+  attention: {
+    icon: Focus,
+    short: "Attention",
+    description: "Review the task and environment with the learner.",
+  },
+  change: {
+    icon: Shuffle,
+    short: "Changes",
+    description: "Offer an accessible preview and a route to support.",
+  },
+  busy: {
+    icon: Volume2,
+    short: "Busy room",
+    description: "Ask which environmental conditions help or hinder access.",
+  },
+  help: {
+    icon: HelpCircle,
+    short: "Asking for help",
+    description: "Make an established help or pause cue easy to use.",
+  },
+  different: {
+    icon: Brain,
+    short: "Across settings",
+    description: "Compare demands and supports across contexts.",
+  },
+};
 export function NoticeHome({
   onStrategy,
   onAll,
-  onGo = () => {},
-  planCount = 0,
-  savedCount = 0,
-  onOpenPlan = () => {},
 }: {
   onStrategy: (id: string) => void;
   onAll?: (id: string) => void;
-  onGo?: (path: string, anchor?: string) => void;
-  planCount?: number;
-  savedCount?: number;
-  onOpenPlan?: () => void;
 }) {
   const [selected, setSelected] = useState(SITUATIONS[0].id);
   const [more, setMore] = useState(false);
@@ -59,36 +110,8 @@ export function NoticeHome({
   const [active, setActive] = useState(-1);
   const [show, setShow] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  const chipLabels = [
-    "Getting started",
-    "Instructions",
-    "Sharing ideas",
-    "New words",
-    "Starting writing",
-    "Reading",
-    "Group work",
-    "Attention",
-    "Changes",
-    "Busy room",
-    "Asking for help",
-    "Across settings",
-  ];
   const situation = SITUATIONS.find((s) => s.id === selected)!;
-  const descriptions: Record<string, string> = {
-    starting:
-      "Find a clear first action while keeping the full learning goal visible.",
-    instructions: "Check the message, memory demands and available cues.",
-    quiet: "Explore preparation time and ways to communicate ideas.",
-    words: "Teach useful words through meaningful, repeated use.",
-    writing: "Separate ideas, organisation and the language of writing.",
-    reading: "Keep content accessible while teaching specific reading skills.",
-    group: "Make roles, interaction language and participation options clear.",
-    attention: "Review the task and environment with the learner.",
-    change: "Offer an accessible preview and a route to support.",
-    busy: "Ask which environmental conditions help or hinder access.",
-    help: "Make an established help or pause cue easy to use.",
-    different: "Compare demands and supports across contexts.",
-  };
+  const primers = PRIMERS.filter((p) => situation.primerIds?.includes(p.id));
   const normalize = (v: string) => v.toLowerCase().replace(/[’']/g, "");
   const words = normalize(q).trim().split(/\s+/).filter(Boolean);
   const matches = (s: string) => words.every((w) => normalize(s).includes(w));
@@ -99,8 +122,7 @@ export function NoticeHome({
             s.title,
             s.language,
             s.learning,
-            s.id === "writing" ? "can't start writing blank freezes" : "",
-            s.id === "group" ? "freezes group work" : "",
+            SITUATION_LABELS[s.id].searchTerms,
           ].join(" "),
         ),
       ).slice(0, 5)
@@ -142,18 +164,9 @@ export function NoticeHome({
     setActive(-1);
   }
   return (
-    <>
-    <Splash />
-    <TodayGuide
-      onNotice={() => scrollToSection("notice-tool", "notice-search")}
-      onGo={onGo}
-      planCount={planCount}
-      savedCount={savedCount}
-      onOpenPlan={onOpenPlan}
-    />
     <section className="notice-home container" id="notice-tool">
       <div className="page-intro">
-        <h2 className="tool-title">What are you noticing today?</h2>
+        <h1>What are you noticing today?</h1>
         <p>Choose a classroom moment. Find one thing to try together.</p>
       </div>
       <div className="notice-search">
@@ -243,8 +256,8 @@ export function NoticeHome({
         role="group"
         aria-label="Classroom situations"
       >
-        {SITUATIONS.slice(0, more ? 12 : 6).map((s, i) => {
-          const Icon = situationIcons[i];
+        {(more ? SITUATIONS : SITUATIONS.slice(0, 6)).map((s) => {
+          const { icon: Icon, short } = SITUATION_LABELS[s.id];
           return (
             <button
               key={s.id}
@@ -254,7 +267,7 @@ export function NoticeHome({
             >
               <Icon size={20} />
               <span className="chip-full">{s.title}</span>
-              <span className="chip-short">{chipLabels[i]}</span>
+              <span className="chip-short">{short}</span>
             </button>
           );
         })}
@@ -267,7 +280,7 @@ export function NoticeHome({
       <div className="notice-panel" aria-live="polite">
         <div className="panel-intro">
           <h2>{situation.title}</h2>
-          <p>{descriptions[situation.id]}</p>
+          <p>{SITUATION_LABELS[situation.id].description}</p>
         </div>
         <LensBlocks
           situation
@@ -324,6 +337,22 @@ export function NoticeHome({
               </h3>
               <p>{situation.family}</p>
             </div>
+            {primers.length > 0 && (
+              <div className="family-ask">
+                <h3 className="icon-heading">
+                  <IconBadge icon={BookOpen} tone="learning" size={16} /> Learn more
+                </h3>
+                <ul>
+                  {primers.map((p) => (
+                    <li key={p.id}>
+                      <a className="text-link" href={`#/learn?primer=${p.id}`}>
+                        {p.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -332,6 +361,5 @@ export function NoticeHome({
         teaching aid, not a diagnosis.
       </p>
     </section>
-    </>
   );
 }

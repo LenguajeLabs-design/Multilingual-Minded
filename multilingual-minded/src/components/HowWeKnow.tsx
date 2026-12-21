@@ -63,9 +63,13 @@ export function HowWeKnow({ sourceId = "" }: { sourceId?: string }) {
     <ul className="reference-list">
       {items.map((s) => (
         <li key={s.id} id={`source-${s.id}`} tabIndex={-1}>
-          <a href={s.url} target="_blank" rel="noreferrer">
-            {s.org}
-          </a>
+          {s.url ? (
+            <a href={s.url} target="_blank" rel="noreferrer">
+              {s.org}
+            </a>
+          ) : (
+            s.org
+          )}
           . <em>{s.title}.</em> {s.description}
           {resourcesForSource(s.id).length > 0 && (
             <p>

@@ -90,4 +90,10 @@ it("shows family conversation stages", () => {
   render(<App />);
   const strip = screen.getByRole("list", { name: "A conversation in four parts" });
   expect(within(strip).getAllByRole("listitem")).toHaveLength(4);
+  fireEvent.click(screen.getByRole("button", { name: "日本語" }));
+  expect(screen.getByRole("heading", { name: "お子さんの得意なことから話す" })).toBeTruthy();
+  expect(screen.getAllByRole("button", { name: "話し合いの例文をコピー" })).toHaveLength(10);
+  fireEvent.click(screen.getByRole("button", { name: "Deutsch" }));
+  expect(screen.getByRole("heading", { name: "Mit den Stärken des Kindes beginnen" })).toBeTruthy();
+  expect(screen.getAllByRole("button", { name: "Gesprächsimpuls kopieren" })).toHaveLength(10);
 });

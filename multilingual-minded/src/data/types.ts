@@ -43,8 +43,12 @@ export type SourceId =
   | "cioe-pena"
   | "padia"
   | "howard-parents"
+  | "smira"
+  | "toppelberg-2005"
+  | "johnson-wintgens-2016"
   | "sharma";
 export type Evidence = "Direct" | "Indirect" | "Guidance" | "Illustrative";
+export type ReviewStatus = "draft" | "reviewed";
 export interface Strategy {
   twoMinute: string;
   example: { grade: string; subject: string; text: string };
@@ -53,7 +57,7 @@ export interface Strategy {
   grades: string;
   evidence: Evidence[];
   printable?: "frame-card" | "checklist" | "visual-sequence";
-  reviewStatus: "draft" | "reviewed";
+  reviewStatus: ReviewStatus;
   id: string;
   title: string;
   description: string;
@@ -76,6 +80,8 @@ export interface Situation {
   strategies: string[];
   watch: string;
   family: string;
+  primerIds?: string[];
+  reviewStatus?: ReviewStatus;
 }
 export interface Profile {
   id: string;

@@ -1097,6 +1097,38 @@ const ROUND_TWO: Strategy[] = [
   },
 ];
 STRATEGIES.push(...ROUND_TWO);
+STRATEGIES.push({
+  id: "take-pressure-off",
+  title: "Take the pressure off speaking",
+  description: "Make it possible to join the lesson without speaking aloud.",
+  needs: ["communication", "language"],
+  moment: "Discussion",
+  steps: [
+    "Tell the learner privately that they don’t have to talk to take part.",
+    "Make pointing, writing or the learner’s usual communication tools part of everyday participation.",
+    "Respond to the learner’s idea. Avoid praise that draws attention to talking.",
+    "Offer a seat near a trusted peer or adult if the learner would like that.",
+  ],
+  frame: "You can join in without talking. You can point, write or show me.",
+  sayThis: "You can join in without talking. You can point, write or show me.",
+  eal: "Offer ways to show understanding using pictures, gestures or writing in any language.",
+  support:
+    "Keep response choices available all lesson. A trusted person nearby can help the learner feel at ease.",
+  observe:
+    "Which ways of taking part felt comfortable to the learner? In which group or activity?",
+  sources: ["smira", "toppelberg-2005"],
+  twoMinute:
+    "Privately offer a way to answer without speaking, then accept it as part of the task.",
+  example: {
+    grade: "Grade 4",
+    subject: "Science",
+    text: "During a water cycle discussion, a learner sits beside a trusted partner and uses arrows to show where water goes. The teacher responds to the explanation on the diagram.",
+  },
+  time: "2 min",
+  grades: "Grades 3–8; adapt with the learner",
+  evidence: ["Indirect", "Guidance"],
+  reviewStatus: "draft",
+});
 // Where each strategy comes from: an editorial mapping of the sources that inform it.
 // It does not claim that these studies tested the strategy itself. Draft: needs review.
 export const SOURCE_MAP: Record<
@@ -1124,6 +1156,12 @@ export const SOURCE_MAP: Record<
     evidence: ["Indirect", "Guidance"],
     sourceNote:
       "AAC research supports aided communication for autistic children with minimal speech. It studied specific interventions, not every response format suggested here.",
+  },
+  "take-pressure-off": {
+    sources: ["smira", "toppelberg-2005"],
+    evidence: ["Indirect", "Guidance"],
+    sourceNote:
+      "Classroom adjustments only. Structured programmes such as sliding-in are planned with a specialist.",
   },
   "quiet-choice": { sources: ["dyer", "cast"], evidence: ["Indirect", "Guidance"] },
   "wait-time": { sources: ["cast", "bell"], evidence: ["Guidance"] },

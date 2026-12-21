@@ -36,6 +36,22 @@ export const SITUATIONS: Situation[] = [
     watch:
       "Compare whole-class response with a trusted partner and another communication option. Quietness alone does not explain the cause.",
     family: "When and with whom does your child most enjoy sharing ideas?",
+    primerIds: ["silent-period-or-sm", "autism-across-languages"],
+  },
+  {
+    id: "silent-at-school",
+    title: "Talks at home, not at school",
+    language:
+      "The learner may be in a normal quiet period while English develops.",
+    learning:
+      "Silence in every language at school, lasting beyond the first month, may point to anxiety about speaking.",
+    strategies: ["take-pressure-off", "response-choice", "wait-time"],
+    watch:
+      "Notice with whom and in which languages the learner talks. Compare home, the playground and class. Don’t push for speech.",
+    family:
+      "Where, with whom and in which languages does your child talk most easily?",
+    primerIds: ["silent-period-or-sm"],
+    reviewStatus: "draft",
   },
   {
     id: "words",

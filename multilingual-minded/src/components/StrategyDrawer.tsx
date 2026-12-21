@@ -174,9 +174,13 @@ export function StrategyDrawer({
               const source = SOURCES.find((x) => x.id === id)!;
               return (
                 <li key={id}>
-                  <a href={source.url} target="_blank" rel="noreferrer">
-                    {source.org}
-                  </a>
+                  {source.url ? (
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                      {source.org}
+                    </a>
+                  ) : (
+                    source.org
+                  )}
                   <span> · {source.kind}.</span> {source.description}
                 </li>
               );

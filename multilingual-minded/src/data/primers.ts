@@ -1,4 +1,4 @@
-import type { Evidence } from "./types";
+import type { Evidence, SourceId } from "./types";
 export interface Primer {
   id: string;
   track: "eal" | "learning";
@@ -7,6 +7,7 @@ export interface Primer {
   tryThis: string;
   ask: string;
   source: { label: string; url: string };
+  relatedSourceId?: SourceId;
   evidence: Evidence[];
   reviewStatus: "draft";
 }
@@ -321,6 +322,72 @@ export const PRIMERS: Primer[] = [
     ask: "What does this learner say is useful in this task, and what are we assuming from a category?",
     source: bell,
     evidence: ["Guidance"],
+    reviewStatus: "draft",
+  },
+  {
+    id: "silent-period-or-sm",
+    track: "learning",
+    title: "Silent period or selective mutism?",
+    sections: [
+      {
+        title: "Know the silent period",
+        text: "Many learners stay quiet while a new language builds. They often listen closely. They may still talk in their home language with family and friends. This quiet period is usually temporary.",
+      },
+      {
+        title: "Notice when silence goes beyond language",
+        text: "Selective mutism is an anxiety condition. The child talks freely in some places but not in others. Look for silence in every language at school, even with home-language peers. Notice if the silence lasts at least a month. Pay attention to whether it continues beyond the first month of school.",
+      },
+      {
+        title: "Take the pressure off",
+        text: "Don’t ask the learner to speak, and don’t bargain for words. Tell them they can join in without talking. Keep nonverbal ways to answer open all lesson.",
+      },
+      {
+        title: "Plan next steps with the right people",
+        text: "If you see these signs, talk with the family and the learning support team. Plan structured steps such as sliding-in with a specialist. A classroom review doesn’t confirm or rule out a need.",
+      },
+    ],
+    tryThis:
+      "Ask the family where, with whom and in which languages the child talks. Compare this with school.",
+    ask: "Is this learner quiet in English only, or quiet in every language at school?",
+    source: {
+      label: "SMIRA: the selectively mute child in school",
+      url: "https://www.selectivemutism.org.uk/info-the-sm-child-in-school/",
+    },
+    relatedSourceId: "toppelberg-2005",
+    evidence: ["Indirect", "Guidance"],
+    reviewStatus: "draft",
+  },
+  {
+    id: "autism-across-languages",
+    track: "learning",
+    title: "Autism across languages and cultures",
+    sections: [
+      {
+        title: "Keep family languages",
+        text: "Research finds no sign that using more than one language harms autistic children’s language. Few studies included children with intellectual disability or complex communication needs. Families are sometimes told to use only one language. Schools should encourage families to keep using their languages.",
+      },
+      {
+        title: "Separate culture from communication differences",
+        text: "Norms for eye contact, turn-taking and talking to adults differ between cultures. Check what is usual in the learner’s home and community. Don’t read a cultural norm as a sign of autism.",
+      },
+      {
+        title: "Use strong interests as a way in",
+        text: "Many autistic learners have deep interests. A topic they care about can help them try new words and share more. Keep the learning goal the same.",
+      },
+      {
+        title: "Notice repeated phrases",
+        text: "Some learners repeat phrases they have heard, in one or more languages. Repeated phrases can communicate something. Ask the family and any speech therapist what the phrases might mean.",
+      },
+    ],
+    tryThis:
+      "Ask the learner or family about one interest. Use it in one task this week and notice what changes.",
+    ask: "What here comes from culture or language, and what might the learner need beyond that?",
+    source: {
+      label: "Gilhuber, Raulston & Galley (2023)",
+      url: "https://doi.org/10.1177/13623613221147780",
+    },
+    relatedSourceId: "gilhuber",
+    evidence: ["Direct", "Guidance"],
     reviewStatus: "draft",
   },
 ];

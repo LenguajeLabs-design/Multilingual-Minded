@@ -1,4 +1,8 @@
 import { FAMILY } from "./content";
+import type { ReviewStatus } from "./types";
+
+type FamilyStarter = (typeof FAMILY)[number] & { reviewStatus?: ReviewStatus };
+
 export const FAMILY_TRANSLATIONS = {
   en: FAMILY,
   "zh-Hans": [
@@ -105,4 +109,128 @@ export const FAMILY_TRANSLATIONS = {
       avoid: "학생에게 가족을 위해 통역을 하게 하는 것.",
     },
   ],
-};
+  ja: [
+    {
+      title: "お子さんの得意なことから話す",
+      say: "お子さんは__が好きで、__のときに力を発揮していると感じました。ご家庭では、どんなことが得意で、何に興味を持っていますか？",
+      avoid: "困っていることを並べるところから話を始めること。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "場面ごとのことばの使い方を聞く",
+      say: "お子さんは、相手によってどのようなことばを使いますか？ そのことばで、どんな話をしたり、何を読んだり、どんなことをしたりするのが好きですか？",
+      avoid: "英語の力だけで、お子さんの力全体を判断すること。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "家庭での読み書きやお話について聞く",
+      say: "お子さんは、ほかのことばで読んだり書いたり、お話を聞いたりしますか？ お子さんにとって、どんなことがやりやすく、どんなことが難しいですか？",
+      avoid: "英語で難しいことは、ほかのことばでも同じように難しいと決めつけること。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "家庭で役立っている工夫を聞く",
+      say: "ご家庭で、お子さんが気持ちを落ち着けたり、集中したりするのに役立つことはありますか？ 学校でも試せそうなことはありますか？",
+      avoid: "学校でうまくいく方法は家庭でもうまくいく、またはその逆だと決めつけること。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "具体的な場面を伝え、家庭での様子を聞く",
+      say: "__のとき、__という様子が見られました。__を試したところ、こうした変化がありました。ご家庭でも似た様子が見られますか？ それとも違いますか？",
+      avoid: "授業で一度見た様子だけで、お子さんにレッテルを貼ったり、結論を出したりすること。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "質問や心配事を聞く時間を取る",
+      say: "学校生活について、お子さんやご家族が心配していることはありますか？ 私たちにもっと知っておいてほしいことはありますか？",
+      avoid: "学校からの話だけで面談を終え、ご家族が話す時間を取らないこと。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "これまでに受けた支援について聞く",
+      say: "学び方はお子さんによってさまざまです。これまで、学校や学校外で、学習、発話、ことば、集中などについて支援を受けたことはありますか？ 役に立ったことで、これからも続けられそうなことはありますか？",
+      avoid: "診断を尋ねたり、特定の診断をほのめかしたりすること。ご家族自身のことばで話してもらいましょう。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "これまでに気になったことを聞く",
+      say: "ご家庭や以前の学校で、お子さんの学び方について気づいたことがあるかもしれません。気になっていたことや、学校でも様子を見てほしいことはありますか？ 話しやすいことだけで大丈夫です。",
+      avoid: "詳しい話を無理に求めたり、学校の専門用語で説明してもらおうとしたりすること。ご家族には考える時間が必要な場合や、よく知っている相手のほうが話しやすい場合があります。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "次に試す小さな一歩を一緒に決める",
+      say: "__を試して、__に一緒に振り返りたいと思います。私たちに知っておいてほしいことはありますか？ 一緒に話し合いたいことはありますか？",
+      avoid: "家庭で使っていることばを使わないようお願いすること。",
+      reviewStatus: "draft",
+    },
+    {
+      title: "今後の連絡方法を一緒に決める",
+      say: "どのような方法で、どのことばで連絡を取り合うのがよいですか？ 次回の面談では通訳がいると話しやすいですか？",
+      avoid: "お子さんにご家族の通訳を頼むこと。",
+      reviewStatus: "draft",
+    },
+  ],
+  de: [
+    {
+      title: "Mit den Stärken des Kindes beginnen",
+      say: "Uns ist aufgefallen, dass Ihr Kind gerne __ und bei __ gut zurechtkommt. Welche Stärken und Interessen beobachten Sie zu Hause?",
+      avoid: "Das Gespräch mit einer Liste von Schwierigkeiten beginnen.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Nach Sprachen in verschiedenen Situationen fragen",
+      say: "Welche Sprachen verwendet Ihr Kind mit welchen Personen? Worüber spricht Ihr Kind in diesen Sprachen gern, und was liest oder macht es gern?",
+      avoid: "Englischkenntnisse als Maßstab für die Fähigkeiten des Kindes nehmen.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Nach Lesen und Geschichten zu Hause fragen",
+      say: "Liest oder schreibt Ihr Kind in einer anderen Sprache oder hört es Geschichten in einer anderen Sprache? Was fällt ihm dabei leicht, und was fällt ihm schwerer?",
+      avoid: "Annehmen, dass Schwierigkeiten im Englischen in allen Sprachen gleichermaßen auftreten.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Fragen, was zu Hause hilft",
+      say: "Was hilft Ihrem Kind zu Hause, zur Ruhe zu kommen, sich zu konzentrieren oder ruhig zu bleiben? Gibt es etwas, das wir auch in der Schule ausprobieren könnten?",
+      avoid: "Davon ausgehen, dass dieselben Dinge in der Schule und zu Hause helfen.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Eine Situation beschreiben und nach der Sicht der Familie fragen",
+      say: "Während __ ist uns __ aufgefallen. Wir haben __ ausprobiert und danach diese Veränderung bemerkt. Kommt Ihnen das bekannt vor oder erleben Sie es zu Hause anders?",
+      avoid: "Aus einer einzelnen Beobachtung im Unterricht voreilige Schlüsse über das Kind ziehen oder es abstempeln.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Raum für Fragen und Sorgen lassen",
+      say: "Gibt es etwas in der Schule, das Ihnen oder Ihrem Kind Sorgen macht? Was sollten wir besser verstehen?",
+      avoid: "Nur über die Schule berichten und der Familie keine Zeit zum Erzählen lassen.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Nach früherer Unterstützung fragen",
+      say: "Jedes Kind lernt auf seine Weise. Hat Ihr Kind schon einmal Unterstützung bekommen, etwa beim Lernen, Sprechen, beim Sprachgebrauch oder bei der Konzentration? Das kann in der Schule oder außerhalb gewesen sein. Gab es etwas, das geholfen hat und das wir weiterführen könnten?",
+      avoid: "Nach einer Diagnose fragen oder eine vermuten. Lassen Sie die Familie in eigenen Worten erzählen.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Nach früheren Beobachtungen fragen",
+      say: "Manchmal fällt Familien zu Hause oder an einer früheren Schule etwas darüber auf, wie ihr Kind lernt. Ist Ihnen etwas aufgefallen, oder gibt es etwas, worauf wir achten sollten? Erzählen Sie nur so viel, wie Sie möchten.",
+      avoid: "Auf Einzelheiten drängen oder Fachsprache erwarten. Vielleicht braucht die Familie Zeit oder möchte lieber mit einer vertrauten Person sprechen.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Einen kleinen nächsten Schritt vereinbaren",
+      say: "Wir würden gerne __ ausprobieren und am __ gemeinsam darauf zurückschauen. Was sollten wir wissen? Welche Fragen möchten Sie mit uns besprechen?",
+      avoid: "Die Familie bitten, ihre Familiensprache nicht mehr zu verwenden.",
+      reviewStatus: "draft",
+    },
+    {
+      title: "Vereinbaren, wie wir in Kontakt bleiben",
+      say: "Wie und in welcher Sprache möchten Sie mit uns in Kontakt bleiben? Wäre es für Sie hilfreich, wenn beim nächsten Gespräch jemand dolmetscht?",
+      avoid: "Das Kind bitten, für seine Familie zu dolmetschen.",
+      reviewStatus: "draft",
+    },
+  ],
+} satisfies Record<string, FamilyStarter[]>;

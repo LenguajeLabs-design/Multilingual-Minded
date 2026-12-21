@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -12,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FAMILY, QUESTIONS, SOURCES } from "../data/content";
+import { FAMILY_TRANSLATIONS } from "../data/familyTranslations";
 import { STRATEGIES } from "../data/strategies";
 import { useLens, type Lens } from "./Lens";
 import { scrollToSection } from "../lib/scroll";
@@ -27,33 +27,20 @@ const LOOK_FORS = QUESTIONS.length;
 const INSIDE: { n: number; label: string; href: string; icon: LucideIcon; tone: string }[] = [
   { n: STRATEGIES.length, label: "Strategies to try", href: "#/strategies", icon: Lightbulb, tone: "eal" },
   { n: LOOK_FORS, label: "Look-fors to notice", href: "#/plan-together", icon: ScanSearch, tone: "both" },
-  { n: FAMILY.length, label: "Family starters, 3 languages", href: "#/families", icon: MessagesSquare, tone: "learning" },
+  { n: FAMILY.length, label: `Family starters, ${Object.keys(FAMILY_TRANSLATIONS).length} languages`, href: "#/families", icon: MessagesSquare, tone: "learning" },
   { n: SOURCES.length, label: "Research sources", href: "#/evidence", icon: BookOpenCheck, tone: "eal" },
 ];
 
 /** Opening section on Home: the two-lens Venn motif, which also sets the lens. */
-export function Splash() {
+export function Splash({ onNotice }: { onNotice: () => void }) {
   const { lens, setLens } = useLens();
-  const focusTimer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(focusTimer.current), []);
   function start(next?: Lens) {
     if (!next) {
       scrollToSection("today-guide", "intent-first");
       return;
     }
     setLens(next);
-    const tool = document.getElementById("notice-tool");
-    const reducedMotion =
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    tool?.scrollIntoView({
-      behavior: reducedMotion ? "instant" : "smooth",
-      block: "start",
-    });
-    const focusSearch = () =>
-      document.getElementById("notice-search")?.focus({ preventScroll: true });
-    window.clearTimeout(focusTimer.current);
-    if (reducedMotion) focusSearch();
-    else focusTimer.current = window.setTimeout(focusSearch, 450);
+    onNotice();
   }
   const lensButton = (value: Lens, label: string, className: string) => (
     <button

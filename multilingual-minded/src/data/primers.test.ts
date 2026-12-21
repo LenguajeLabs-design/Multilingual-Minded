@@ -50,7 +50,7 @@ describe("plain-language primers", () => {
       ],
       "silent-period-or-sm": [
         "every language at school",
-        "beyond the first month of school",
+        "Don't count the first month at a new school",
         "with a specialist",
         "doesn’t confirm or rule out a need",
       ],

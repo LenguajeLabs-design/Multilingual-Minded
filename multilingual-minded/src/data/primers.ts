@@ -335,7 +335,7 @@ export const PRIMERS: Primer[] = [
       },
       {
         title: "Notice when silence goes beyond language",
-        text: "Selective mutism is an anxiety condition. The child talks freely in some places but not in others. Look for silence in every language at school, even with home-language peers. Notice if the silence lasts at least a month. Pay attention to whether it continues beyond the first month of school.",
+        text: "Selective mutism is an anxiety condition. The child talks freely in some places but not in others. Look for silence in every language at school, even with home-language peers. Notice if the silence lasts over a month. Don't count the first month at a new school.",
       },
       {
         title: "Take the pressure off",
@@ -364,7 +364,7 @@ export const PRIMERS: Primer[] = [
     sections: [
       {
         title: "Keep family languages",
-        text: "Research finds no sign that using more than one language harms autistic children’s language. Few studies included children with intellectual disability or complex communication needs. Families are sometimes told to use only one language. Schools should encourage families to keep using their languages.",
+        text: "Research finds no sign that using more than one language harms autistic children’s language. Few studies included children with intellectual disability or complex communication needs. Families are sometimes told to use only one language. Schools should not repeat that advice.",
       },
       {
         title: "Separate culture from communication differences",

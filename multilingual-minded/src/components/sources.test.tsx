@@ -102,6 +102,9 @@ describe("where each strategy comes from", () => {
     expect(screen.getByText(/Last reviewed/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Suggest a source" })).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "How we know" }).length).toBeGreaterThan(0);
+    const assessment = screen.getByText("Specialist assessment").closest("article")!;
+    expect(assessment.textContent).toContain("checking a skill, teaching it, and checking it again");
+    expect(within(assessment).getByRole("link", { name: "Hunt et al. 2022" })).toBeTruthy();
   });
 });
 

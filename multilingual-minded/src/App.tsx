@@ -67,7 +67,7 @@ type Toast = {
   kind: "success" | "warning";
   action?: { label: string; view: PlanView };
 };
-// The Library menu item appears once at least one resource is approved.
+// The desktop Library menu item appears once at least one resource is approved.
 // It always shows in local development so editors can review candidates.
 const SHOW_LIBRARY = PUBLIC_RESOURCES.length > 0 || import.meta.env.DEV;
 const navigation = [
@@ -78,6 +78,7 @@ const navigation = [
   { path: "/learn", label: "Learn", icon: GraduationCap },
   { path: "/library", label: "Library", icon: LibraryIcon },
 ].filter((item) => item.path !== "/library" || SHOW_LIBRARY);
+const phoneNavigation = navigation.filter((item) => item.path !== "/library");
 export default function App() {
   return (
     <LensProvider>
@@ -687,6 +688,7 @@ function Application() {
           >
             How we know
           </a>
+          <a href="#/library">Library</a>
           <a href="mailto:hello@federicoorozco.co">hello@federicoorozco.co</a>
           <a href="mailto:hello@federicoorozco.co?subject=Multilingual%20Minded%20feedback">
             Send feedback
@@ -698,7 +700,7 @@ function Application() {
           <span className="mono-tag">v1.0</span>
         </footer>
         <nav className="bottom-nav" aria-label="Main navigation on phones">
-          {navigation.map((n) => {
+          {phoneNavigation.map((n) => {
             const Icon = n.icon;
             return (
               <a

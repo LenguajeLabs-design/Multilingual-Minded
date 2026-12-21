@@ -213,7 +213,7 @@ it("shows ordered available collection resources and handles unavailable deep li
   ).toBeTruthy();
 });
 
-it("integrates Library into both app navigations and supports browser history", async () => {
+it("offers Library on desktop and through About and the footer while keeping five phone tabs", async () => {
   render(<App />);
   await screen.findByRole("heading", { name: "All resources 3" });
   expect(
@@ -221,14 +221,18 @@ it("integrates Library into both app navigations and supports browser history", 
       .getByRole("link", { name: "Library" })
       .getAttribute("aria-current"),
   ).toBe("page");
-  expect(
-    within(
-      screen.getByRole("navigation", { name: "Main navigation on phones" }),
-    ).getByRole("link", { name: "Library" }),
-  ).toBeTruthy();
+  const phone = within(screen.getByRole("navigation", { name: "Main navigation on phones" }));
+  expect(phone.getAllByRole("link")).toHaveLength(5);
+  expect(phone.queryByRole("link", { name: "Library" })).toBeNull();
+  const footer = within(screen.getByRole("link", { name: "About" }).closest("footer")!);
+  expect(footer.getByRole("link", { name: "Library" }).getAttribute("href"))
+    .toBe("#/library");
   fireEvent.click(screen.getByRole("link", { name: "Saved" }));
   // Native anchors dispatch hashchange in jsdom, just as in a browser.
   await screen.findByRole("heading", { name: "Your saved resources" });
+  fireEvent.click(footer.getByRole("link", { name: "About" }));
+  fireEvent.click(screen.getByRole("link", { name: "Explore the Library" }));
+  await screen.findByRole("heading", { name: "All resources 3" });
   fireEvent.click(screen.getAllByRole("link", { name: "Strategies" })[0]);
   expect(screen.getByRole("heading", { name: "Find a strategy" })).toBeTruthy();
 });

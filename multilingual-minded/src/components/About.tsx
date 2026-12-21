@@ -41,6 +41,11 @@ export function About() {
             Read How we know
           </a>
         </p>
+        <p>
+          <a className="text-link" href="#/library">
+            Explore the Library
+          </a>
+        </p>
       </article>
     </section>
   );

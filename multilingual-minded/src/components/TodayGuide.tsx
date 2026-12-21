@@ -5,6 +5,7 @@ import {
   Eye,
   GraduationCap,
   House,
+  Library,
   Lightbulb,
   Microscope,
   Users,
@@ -63,6 +64,13 @@ const INTENTS: Intent[] = [
     title: "I want to check the research",
     desc: "What we know, and how strongly.",
   },
+  {
+    id: "library",
+    icon: Library,
+    tone: "both",
+    title: "I want to explore the Library",
+    desc: "Browse collections and find resources as they are reviewed.",
+  },
 ];
 const ROLES: { id: string; label: string; lens: Lens; note: string }[] = [
   {
@@ -105,6 +113,7 @@ export function TodayGuide({
     else if (id === "colleague") onGo("/plan-together", "plan-meeting");
     else if (id === "family") onGo("/families");
     else if (id === "evidence") onGo("/evidence");
+    else if (id === "library") onGo("/library");
     else if (id === "learn") setAsking(true);
   }
   function pickRole(role: (typeof ROLES)[number]) {

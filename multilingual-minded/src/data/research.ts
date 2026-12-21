@@ -49,7 +49,7 @@ export const FINDINGS: Finding[] = [
   {
     title:
       "Response to classroom support helps planning but cannot diagnose or rule out disability.",
-    text: "",
+    text: "Hunt and colleagues reviewed a specialist approach to assessing language difficulties in multilingual children. It involves checking a skill, teaching it, and checking it again.",
     label: "Direct",
     qualifier: "Specialist assessment",
     links: [

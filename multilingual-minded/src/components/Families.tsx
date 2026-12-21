@@ -16,14 +16,43 @@ import { Button } from "./ui/button";
 type FamilyLanguage = keyof typeof FAMILY_TRANSLATIONS;
 const LANGUAGES: Record<
   FamilyLanguage,
-  { name: string; avoid: string; copy: string }
+  { name: string; englishName: string; avoid: string; copy: string }
 > = {
-  en: { name: "English", avoid: "Avoid", copy: "Copy conversation starter" },
-  "zh-Hans": { name: "简体中文", avoid: "避免", copy: "复制对话提示" },
-  ko: { name: "한국어", avoid: "피할 표현", copy: "대화 문구 복사" },
-  ja: { name: "日本語", avoid: "避けたいこと", copy: "話し合いの例文をコピー" },
-  de: { name: "Deutsch", avoid: "Vermeiden", copy: "Gesprächsimpuls kopieren" },
+  en: {
+    name: "English",
+    englishName: "English",
+    avoid: "Avoid",
+    copy: "Copy conversation starter",
+  },
+  "zh-Hans": {
+    name: "简体中文",
+    englishName: "Simplified Chinese",
+    avoid: "避免",
+    copy: "复制对话提示",
+  },
+  ko: {
+    name: "한국어",
+    englishName: "Korean",
+    avoid: "피할 표현",
+    copy: "대화 문구 복사",
+  },
+  ja: {
+    name: "日本語",
+    englishName: "Japanese",
+    avoid: "避けたいこと",
+    copy: "話し合いの例文をコピー",
+  },
+  de: {
+    name: "Deutsch",
+    englishName: "German",
+    avoid: "Vermeiden",
+    copy: "Gesprächsimpuls kopieren",
+  },
 };
+const LANGUAGE_CODES = Object.keys(FAMILY_TRANSLATIONS) as FamilyLanguage[];
+const LANGUAGE_LIST = new Intl.ListFormat("en").format(
+  LANGUAGE_CODES.map((code) => LANGUAGES[code].englishName),
+);
 
 type Stage = "open" | "explore" | "listen" | "agree";
 // Index matches the order of starters in every language.
@@ -80,12 +109,15 @@ export function Families({ copy }: { copy: (s: string) => void }) {
         the learner directly in their preferred mode too; either may decline
         sensitive questions.
       </p>
+      <p className="small-note">
+        Conversation starters are available in {LANGUAGE_LIST}.
+      </p>
       <div
         className="language-switch"
         role="group"
         aria-label="Conversation language"
       >
-        {(Object.keys(LANGUAGES) as FamilyLanguage[]).map((v) => (
+        {LANGUAGE_CODES.map((v) => (
           <button
             key={v}
             lang={v}

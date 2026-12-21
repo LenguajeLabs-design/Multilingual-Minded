@@ -2,6 +2,9 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "../App";
+import { FAMILY, QUESTIONS, SOURCES } from "../data/content";
+import { FAMILY_TRANSLATIONS } from "../data/familyTranslations";
+import { STRATEGIES } from "../data/strategies";
 beforeEach(() => {
   vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {} });
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
@@ -19,7 +22,15 @@ it("opens Home with the splash and puts the picker behind the classroom card", (
   expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(
     "Learning together.",
   );
-  expect(screen.getByRole("link", { name: /Family starters, 5 languages/ })).toBeTruthy();
+  const cards = [
+    [STRATEGIES.length, "Strategies to try"],
+    [QUESTIONS.length, "Look-fors to notice"],
+    [FAMILY.length, `Family starters, ${Object.keys(FAMILY_TRANSLATIONS).length} languages`],
+    [SOURCES.length, "Research sources"],
+  ] as const;
+  for (const [count, label] of cards) {
+    expect(screen.getByRole("link", { name: `${count} ${label}` })).toBeTruthy();
+  }
   expect(screen.queryByRole("heading", { name: "What are you noticing today?" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: /Something happened in class/ }));
   expect(window.location.hash).toBe("#/notice");

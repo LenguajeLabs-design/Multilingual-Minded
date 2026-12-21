@@ -34,6 +34,9 @@ it("asks what brings the teacher here and routes each choice", () => {
   expect(screen.getByRole("heading", { name: "What brings you here today?" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: /talking with a family/ }));
   expect(window.location.hash).toBe("#/families");
+  fireEvent.click(screen.getAllByRole("link", { name: "Notice" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: /explore the Library/ }));
+  expect(window.location.hash).toBe("#/library");
 });
 
 it("asks for a role before Learn and starts on the other perspective", () => {
@@ -85,9 +88,12 @@ it("suggests what to do next from a strategy", () => {
   expect(window.location.hash).toMatch(/^#\/strategies\/(?!first-step)/);
 });
 
-it("shows family conversation stages", () => {
+it("lists the five existing family languages and shows conversation stages", () => {
   window.history.replaceState(null, "", "#/families");
   render(<App />);
+  expect(screen.getByText(
+    "Conversation starters are available in English, Simplified Chinese, Korean, Japanese, and German.",
+  )).toBeTruthy();
   const strip = screen.getByRole("list", { name: "A conversation in four parts" });
   expect(within(strip).getAllByRole("listitem")).toHaveLength(4);
   fireEvent.click(screen.getByRole("button", { name: "日本語" }));

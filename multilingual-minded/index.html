@@ -8,6 +8,7 @@
       name="description"
       content="Practical classroom support where multilingual learning and neurodiversity meet. A shared resource for EAL and learning support teachers."
     />
+    <meta name="author" content="Federico Orozco" />
     <title>Multilingual Minded — Language. Learning. Together.</title>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
@@ -29,9 +30,32 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://lenguajelabs-design.github.io/Multilingual-Minded/social-preview.jpg" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Multilingual Minded",
+      "url": "https://lenguajelabs-design.github.io/Multilingual-Minded/",
+      "description": "Practical strategies, shared planning and family conversations for multilingual learners who may also be neurodivergent. Free for teachers.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://federicoorozco.co/#person",
+        "name": "Federico Orozco",
+        "url": "https://federicoorozco.co/"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // A link to an inner page shouldn't flash the home page before the app starts.
+      if (/^#\/./.test(location.hash)) document.getElementById("root").replaceChildren();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -687,6 +687,7 @@ function Application() {
           >
             How we know
           </a>
+          <a href="https://federicoorozco.co/">Created by Federico Orozco</a>
           <a href="mailto:hello@federicoorozco.co">hello@federicoorozco.co</a>
           <a href="mailto:hello@federicoorozco.co?subject=Multilingual%20Minded%20feedback">
             Send feedback

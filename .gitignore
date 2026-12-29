@@ -6,3 +6,4 @@ dist/
 *.docx
 *review*.docx
 evidence-matrix*
+.prerender/
